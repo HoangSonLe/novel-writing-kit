@@ -1,0 +1,386 @@
+# 03 — Kiến Trúc Trường Thiên
+
+> Cách dựng một bộ truyện **chạy bền hàng trăm đến hàng nghìn chương** mà không loãng, không mâu thuẫn, không để Main vô địch: quy mô, nhịp độ, arc, kiến trúc bí mật, hệ sức mạnh, chiến đấu, dàn nhân vật, thế lực và thế giới sống. Các con số trong file này là **mặc định đã kiểm chứng** ở bộ đầu tay; bộ mới được phép đổi, nhưng ghi lý do vào mục "Ghi đè luật chung" của `thiet-lap-co-ban.md`.
+
+---
+
+## 1. Quy mô & cấu trúc
+
+### 1.1. Thang quy mô (gợi ý — chọn ở Giai đoạn 0)
+
+| Mức | Tên | Số chương (≈3.000 chữ) | Cấu trúc | Hợp với |
+| :-: | :--- | :--- | :--- | :--- |
+| **0** | Truyện vừa | 30–100 | 1 Quyển · 2–4 Hồi | Thử giọng, thể loại mới, truyện một vụ án |
+| **1** | Trường thiên gọn | 150–400 | 2–3 Quyển | Một hành trình rõ đầu–cuối, ít tầng bí mật |
+| **2** | Trường thiên thế giới sống | 600–1.000 | 4–6 Quyển · 20–25 Hồi | Thế giới nhiều tầng, chuyển thể series nhiều mùa |
+| **3** | Siêu trường thiên | 1.000+ | 6+ Quyển hoặc nhiều Bộ cùng Verse | Chỉ khi Mức 2 đã chạy ổn và còn kho bí mật đủ dày |
+
+Quy mô lớn **không** làm truyện hay hơn. Chọn mức nhỏ nhất đủ chứa tháp bí mật (Mục 4) và lộ trình mở khóa (Mục 3).
+
+### 1.2. Thang đơn vị
+
+```text
+Bộ (Verse) → Quyển (Arc lớn, 100–250 ch.) → Hồi (Sub-arc, 25–35 ch.) → Chặng (7–10 ch.) → Chương (1 beat chính)
+```
+
+| Đơn vị | Phải có | File |
+| :--- | :--- | :--- |
+| **Quyển** | Mục tiêu đóng arc + 1–2 cơ chế mới + mắt xích nhân quả sang quyển sau | `lo-trinh-cac-arc.md` |
+| **Hồi** | Mục tiêu đóng Hồi, bối cảnh chính, đối thủ chính, ngân sách nhân vật cảnh nền / biến số | `dan-khung-qX-hoiY.md` (khung đầu file) |
+| **Chặng** | Một cụm sự kiện có mở–thắt–mở; tên Chặng; khoảng thời gian trong truyện | `dan-khung-qX-hoiY.md` (`## Chặng N`) |
+| **Chương** | Tên, POV, beats; sau khi viết đánh dấu **ĐÃ VIẾT** | `dan-khung-qX-hoiY.md` (mục đánh số) |
+
+**Ngân sách độ tuổi và thời gian:** ghi từ đầu tổng số năm câu chuyện trải qua và tuổi các nhân vật trụ cột ở mỗi Quyển. Truyện trải hàng chục năm thì thời gian phải *thấy được* qua mùa, sự già đi, đổi thế hệ.
+
+---
+
+## 2. Nhịp độ toàn truyện
+
+### 2.1. Tỉ lệ thế giới sống (mặc định 30 / 40 / 30)
+
+| Phần | Nội dung | Vì sao |
+| :-: | :--- | :--- |
+| **~30%** | Đời sống, không khí giai cấp, chuyện riêng nhân vật phụ (ăn, chợ, sửa vặt, nghe tin đồn) | Để áp lực và quan hệ tự hình thành; không có nó, cao trào không có gì để mất |
+| **~40%** | Điều tra, sinh tồn, tích lũy năng lực, dựng vỏ bọc | Thân truyện; nơi người đọc thấy Main thông minh |
+| **~30%** | Đấu trí 2–3 tầng, bùng nổ cao trào | Phần thưởng |
+
+Đổi tỉ lệ theo thể loại (trinh thám có thể 20/55/25; hành động 20/35/45) nhưng ghi lại trong `story-bible.md`.
+
+### 2.2. Nhịp co giãn (*Elastic Pacing*)
+
+- **Chậm** — đầu Chặng mới hoặc sau biến cố lớn: vài ngày đời thường thật có chủ đích trước khi đẩy biến cố.
+- **Trung** — điều tra, chuẩn bị: căng dần bằng từng manh mối lệch chuẩn nhỏ trong đời thường.
+- **Nhanh** — cao trào, truy đuổi, phản săn: câu ngắn, dứt khoát, ít tính từ.
+
+Cấm lướt sự kiện kiểu tóm tắt kịch bản ở bất kỳ nhịp nào.
+
+### 2.3. Nhịp trong một Hồi (khuôn tham khảo 4 Chặng)
+
+| Chặng | Chức năng |
+| :-: | :--- |
+| 1 | Hậu quả Hồi trước + đời sống + gieo áp lực mới |
+| 2 | Leo thang; **một trận bị đánh úp** hoặc mất thế (Main bị động) |
+| 3 | Đổi không gian; chuẩn bị bài bản; một biến số phá kế hoạch |
+| 4 | Cao trào đóng Hồi; trả giá; mở móc sang Hồi sau |
+
+---
+
+## 3. Thiết kế arc
+
+### 3.1. Bốn tiêu chí bắt buộc của mọi arc
+
+1. **Động cơ bức bách.** Main không bao giờ "đi dạo gặp chuyện". Mỗi bước vào arc mới xuất phát từ đồng hồ đếm ngược, người cần bảo vệ, nợ máu/truy nã, hoặc manh mối sống còn để tiến cấp.
+2. **Mục tiêu đóng arc cụ thể.** Người đọc biết rõ Main cần đoạt gì hoặc phá cục diện nào.
+3. **Mở khóa đúng lúc.** Mỗi Quyển chỉ thêm **1–2 lớp luật chơi mới**, vừa khít nấc sức mạnh hiện tại.
+4. **Mắt xích nhân quả.** Kết quả và cái giá của Quyển N là nguyên nhân trực tiếp đẩy sang Quyển N+1.
+
+### 3.2. Bảng lộ trình mở khóa (mẫu cột)
+
+| Quyển | Thời lượng & tuổi | Mốc sức mạnh & danh tính | Cơ chế mở khóa ở Quyển này |
+| :-: | :--- | :--- | :--- |
+| Q1 | ~x năm · Main x–y tuổi | Bậc khởi điểm → … · danh tính thật | 2–4 cơ chế nền, gắn nguồn cảm hứng |
+| … | … | … | … |
+
+Mỗi cơ chế ghi nguồn DNA (xem [01](./01-thiet-luat-cot-loi.md) Mục 4) để biết đang mượn tinh thần của ai và tránh mượn trùng.
+
+### 3.3. Kiểm toán lỗ hổng tương lai — 5 trục
+
+Mỗi lần chốt dàn khung một Hồi (và sau mỗi Chặng), soát 5 trục cho các Chặng còn lại:
+
+1. **Tài nguyên sống còn** (thuốc, tiền, đạn, lương thực) — đủ đến đâu, khi nào cạn, nguồn kế tiếp là gì.
+2. **Tuổi tác & thời gian** — mốc lịch, mùa, lễ hội, tuổi các nhân vật.
+3. **Động cơ ở lại / rời đi** — vì sao Main còn ở bối cảnh này.
+4. **Tồn kho & vật tư (No-Asspull)** — món nào phải gieo trước trận nào.
+5. **Đáp án nội bộ & phục bút** — câu trả lời thật của mọi bí ẩn đang mở, và phục bút nào trả ở đâu.
+
+---
+
+## 4. Kiến trúc tri thức & bí mật
+
+### 4.1. Tháp bí mật
+
+Chia chân tướng thế giới thành **3–5 tầng**, mỗi tầng lộ ở một chặng Quyển. Mỗi tầng phải **lật nghĩa** tầng dưới, không chỉ thêm thông tin.
+
+| Tầng | Nội dung | Lộ khi |
+| :-: | :--- | :--- |
+| 1 | Lịch sử chính thống mà dân thường tin | Đầu Q1 |
+| 2 | Mặt tối kinh tế–quyền lực đằng sau lịch sử ấy (và vì sao nó *cũng có lý*) | Cuối Q1 → Q2 |
+| 3 | Sự thật lịch sử bị xóa | Giữa truyện |
+| 4 | Chân lý tối hậu + câu hỏi đạo đức cuối cùng của tác phẩm | Quyển cuối |
+
+**Phản diện hai mặt:** tầng 2 nên cho thấy chính sách áp bức vừa là công cụ cai trị vừa là *hàng rào sinh tồn thật*. Khi cả kẻ áp bức lẫn kẻ phá vòng vây đều có bi kịch và cái giá, thế giới hết một màu.
+
+### 4.2. Phân tầng hiểu biết theo nhân vật
+
+Gắn mỗi nhân vật với một **tầng hiểu biết** (0 = dân thường … 5 = tồn tại cổ xưa), ghi trong bảng xưng hô và hồ sơ. Nhân vật **không được nói hoặc nghĩ** điều vượt tầng của mình.
+
+**Ngoại lệ theo vị trí (*Role Clearance Override*):** người cấp thấp vẫn có thể biết lệch tầng *một mảng chuyên biệt* nhờ chức vụ (thủ thư biết chữ cổ, quản đốc biết đường dây hàng lậu, nhân chứng thảm họa biết hiểm họa). Ghi rõ mảng nào, vì sao, và họ **không** biết gì.
+
+### 4.3. Năm kênh xuất xứ tri thức (luôn kèm cái giá)
+
+Không ai "tự nhiên mà biết". Mọi mảnh tri thức Loại 2 đi qua một trong 5 kênh:
+
+| # | Kênh | Cái giá điển hình |
+| :-: | :--- | :--- |
+| 1 | Truyền thừa, cổ thư | Bị truy tội, mất bộ phận cơ thể, đổi tài nguyên sống |
+| 2 | Điều tra thực địa, lời khai | Thời gian, nguy hiểm, lộ thân phận |
+| 3 | Trực giác từ chính hệ sức mạnh (khi tiến cấp) | Sốt, chảy máu, ảo thanh, mất kiểm soát |
+| 4 | Tiếng vọng nguyền rủa, lời mớ kẻ điên | Nửa thật nửa độc, ô nhiễm, mất ký ức ngắn |
+| 5 | Đặc quyền chức vụ có khóa | Bị trói bằng lời thề hoặc giám sát sinh tử |
+
+Luật viết đi kèm (giấu tên trước nguồn, neo thứ bậc lần đầu, giải thích một lần): [02](./02-ky-thuat-van-chuong.md) Mục 5.
+
+### 4.4. Khóa máy kiểm
+
+Liệt kê thuật ngữ Loại 2 của từng Quyển vào `loreLeaksByVolume` trong `novel-audit.config.json` — tool sẽ chặn nếu chúng lọt vào chương trước thời điểm mở.
+
+---
+
+## 5. Hệ sức mạnh
+
+Mẫu trống: [mau/he-thong-suc-manh.md](./mau/he-thong-suc-manh.md).
+
+### 5.1. Giới hạn trong trận (không có "thanh mana")
+
+Thay vì "hết năng lượng thì ngồi hồi", khóa sức mạnh bằng **tải tích lũy + ngưỡng**:
+
+- Mỗi lần dùng năng lực đẩy **tải** lên theo tần suất. Về lý thuyết vẫn gồng được, nhưng vượt **ngưỡng** sẽ trượt qua **3 nấc mất kiểm soát**: (1) triệu chứng còn cứu được → (2) biến dị vĩnh viễn một phần → (3) mất hẳn nhân tính.
+- **Xả tải gắn với kinh tế:** cách hạ tải (thuốc, nghỉ ngơi, nghi thức) tốn tiền hoặc tài nguyên khan hiếm → sức mạnh kéo theo áp lực đời sống.
+- **Vật dẫn & lời thề:** nhiều năng lực cần vật chuẩn bị trước (đạn, thuốc, bùa) — nối thẳng vào luật No-Asspull (Mục 6). Ràng buộc tự đặt càng khắt khe thì tải càng thấp và uy lực càng cao.
+
+### 5.2. Khan hiếm & bảo toàn
+
+- Nguồn sức mạnh **hữu hạn**, không tự sinh thêm. Càng lên cao càng khan hiếm → động cơ xung đột tự nhiên (săn đồng đạo, tranh di tích).
+- Đỉnh tháp có **số ghế cố định**: ghế đã kín thì muốn lên phải lật đổ người đang ngồi.
+- Cái chết của kẻ mạnh để lại **dấu vết lên thực tại** (vùng dị thường tạm thời) → không thể giết người cấp cao một cách lặng lẽ.
+
+### 5.3. Cân bằng & khắc chế (chống Main vô địch)
+
+- **Không hệ nào toàn năng.** Mỗi hệ có sân nhà và **ít nhất 2 hệ khắc chế cứng**. Lập bảng 4 cột: *Hệ · Sân nhà · Khắc chế tốt · Bị khắc chế bởi*.
+- **Kết quả trận = Chuẩn bị × Thông tin × Địa hình × Khắc chế × Ràng buộc**, không phải "cao hơn nửa bậc là thắng".
+- **Ghi rõ điểm yếu chí mạng của Main** ngay từ đầu, và cho Main thua chiến thuật thật vì những điểm yếu ấy.
+
+### 5.4. Chênh lệch phi tuyến
+
+Khoảng cách giữa hai bậc **nở rộng dần** khi lên cao:
+
+| Vùng | Chênh lệch mỗi bậc | Lật kèo được không |
+| :--- | :--- | :--- |
+| Thấp | ~1,5–2× (chiến thuật) | Được, chênh 1 bậc nhờ khắc chế + chuẩn bị + đọc vị |
+| Giữa | Nhảy từ kỹ năng cá nhân sang kiểm soát môi trường | Khó; cần khắc chế cứng + bẫy nhiều tầng |
+| Ranh giới loài | Một bước rộng hơn mọi bước trước cộng lại | Không, nếu đối đầu trực diện |
+| Đỉnh | Mỗi bậc là một tầng tồn tại | Không |
+
+**Bốn khe sống còn** khi kẻ yếu buộc phải đối mặt kẻ hơn ≥ 2 bậc (đối đầu trực diện = chết trong một nhịp thở):
+
+1. Kẻ mạnh **ngại bung toàn lực** vì tự hại mình hoặc để lại dấu vết.
+2. Kẻ mạnh chỉ cử **phân thân, tay sai**, hoặc đang bị thương.
+3. **Luật lệ, giao kèo, chính trị** trói tay kẻ mạnh.
+4. Kẻ yếu không cần thắng — chỉ cần **trốn, câu giờ, đổi mục tiêu ván cờ**.
+
+### 5.5. Hậu cần không dịch chuyển tức thời
+
+Thế giới rộng thì phải giải bài toán đường xa bằng **kênh thực tế**: ngân hàng/thư tín ký gửi, tuyến giao thông có mùa, chợ đen đổi hàng, săn tài nguyên tại chỗ, khai quật di tích địa phương. Mỗi kênh có phí, độ trễ và để lại dấu vết.
+
+### 5.6. Chiều sâu bộ kỹ năng & Đúc quy tắc cá nhân (chống cảm giác yếu/khô và lặp trận)
+
+Giữ trần phá hủy ở bậc thấp chặt chẽ là cần thiết để bảo vệ đấu trí, nhưng **không được để hệ thống bị khô hoặc nghèo chiêu**:
+
+- **Bộ công cụ 3 mảnh thay vì "1 bậc = 1 chiêu":** Mỗi bậc (đặc biệt bậc thấp–trung) nên mở khóa **1 năng lực lõi + 2 tiểu kỹ năng thực chiến/cơ động/bổ trợ** (cộng dồn từ các bậc dưới). Tránh nhốt cả một bậc vào kỹ năng nghề nghiệp hậu trường mà thiếu công cụ ứng chiến tại chỗ — sức hấp dẫn của bậc thấp nằm ở **độ linh hoạt ghép combo**, không phải sức phá hủy thô.
+- **Ràng buộc cá nhân đúc "Quy tắc riêng" (chống cộng chỉ số phẳng):** Điều kiện tự trói không chỉ đổi lấy `%` sát thương hay xuyên giáp, mà nên vận hành **2 tầng**: *(1) giảm tải/tăng lực đẩy* và *(2) đúc một cơ chế/quy tắc chiến đấu độc bản* mang dấu ấn cá nhân (nối cộng hưởng vật, đóng dấu truy vết, tráo trạng thái nhỏ…) — tạo *Zero Mirror-Match* thật sự.
+- **Tầng kỹ nghệ nền dùng chung (Shared Craft Layer):** Ngoài kỹ năng riêng từng nhánh, nên có một tầng kỹ nghệ phổ thông tiêu hao vật liệu thật và tải tích lũy (cảm ứng nền, vật phẩm dùng một lần, nghi thức thực địa nhỏ, kỹ nghệ thuần hóa/ép quá tải bảo vật) với trần hỗ trợ rõ ràng — vừa giúp nhân vật lấp điểm mù của nhánh mình, vừa nối thẳng chiến đấu vào kinh tế chợ đen/học thuật.
+- **Cân bằng tỷ lệ mô tả:** Không để tài liệu hệ thống viết 70% luật phạt nhưng chỉ mô tả năng lực mỗi bậc trong 1 dòng cộc lốc — sẽ khiến chính tác giả thấy hệ thống bị bóp nghẹt và khó dựng cảnh mãn nhãn.
+
+---
+
+## 6. Chiến đấu & điện ảnh hóa
+
+### 6.1. Luật No-Asspull — chuẩn bị 4 bước
+
+Cấm sắp thua mới rút ra món đồ chưa từng nhắc tới. Mọi đạo cụ, đường rút, góc sáng phải **có trên trang trước trận**.
+
+1. **Trinh sát & đọc vị:** quan sát tật, dấu vết, nguồn gốc để suy ra hệ sức mạnh, ràng buộc và tử huyệt đối thủ.
+2. **Địa hình, thời tiết, giờ giấc:** gió, nước, độ dốc, điểm mù ánh sáng, giờ đổi ca — biến bối cảnh thành bẫy.
+3. **Cảnh chế tác + Plan A/B + đường bỏ vỏ bọc:** cho thấy quá trình chuẩn bị trên trang.
+4. **Mồi & ép bài tẩy:** kéo đối thủ vào sân nhà hoặc ép họ dùng át chủ bài trước.
+
+### 6.2. Tỉ lệ 45 / 35 / 20 (chống một màu)
+
+| Tỉ lệ | Loại trận | Bắt buộc |
+| :-: | :--- | :--- |
+| ~45% | Main chủ động chuẩn bị 4 bước | — |
+| ~35% | Main **bị phục kích / sập bẫy ngược / không kịp chuẩn bị** | Thua thế thật, mất vật tư, bị thương hoặc lộ chỗ trú; chỉ ứng biến bằng đồ mang sẵn và địa hình |
+| ~20% | Hỗn chiến đa phe, biến số ngoài dự tính | Phá kế hoạch của cả hai bên |
+
+- **Cấm lặp mô-típ** (vd: "mua đồ → dựng bẫy phòng kín → dụ địch vào") hai trận liên tiếp.
+- **Phản mưu độc lập:** mọi nhân vật phụ chủ chốt đều tự giăng mồi ngược, cài dự phòng, soi sơ hở vỏ bọc của Main.
+
+### 6.3. Thang hoành tráng theo tầng sức mạnh
+
+| Tầng | Quy mô | Ngôn ngữ hình ảnh |
+| :-: | :--- | :--- |
+| 1 · *Tactical Noir* | Ngõ, kho, hầm. Không nổ nhà. | Ánh sáng cắt bóng tối, bẫy cơ học domino, âm thanh cắt gắt |
+| 2 · *Tactical Supernatural* | Một khu phố, dinh thự, đoàn tàu | Bẻ cong môi trường thực + đọc vị giữa giao tranh |
+| 3 · *Reality-Warping* | Một quận đến cả thành phố | Xung đột khái niệm. **Bắt buộc *Scale Anchoring*:** đo sức mạnh qua dư chấn lên người thường và vật quen thuộc |
+| 4 · *Mythic Cosmic* | Cả thành, cả vùng, quy luật kỷ nguyên | Đo sức kinh khủng qua việc chính những kẻ mạnh nhất cũng run sợ |
+
+Mỗi giai đoạn giữ đúng **trần quy mô** của mình — không để Quyển 1 có trận phá thành.
+
+### 6.4. Bốn quy tắc dựng cảnh trên trang
+
+1. **Establishing shot:** khoảng cách, cao độ, hướng gió, nguồn sáng, lối thoát ngay đầu cảnh.
+2. **Setup → Clash & Counter → Cost & Aftermath:** đối thủ luôn phản đòn thông minh; mọi thắng lợi trả giá thật.
+3. **Âm thanh & đa giác quan:** mùi, âm cơ khí, nhịp câu ngắn ở cao trào.
+4. **Chọn sẵn trận mẫu:** khi chốt luật chiến đấu, chỉ định ngay trận đầu tiên sẽ áp dụng đầy đủ để làm chuẩn cho các trận sau.
+
+---
+
+## 7. Dàn nhân vật
+
+Mẫu trống: [mau/ho-so-nhan-vat.md](./mau/ho-so-nhan-vat.md).
+
+### 7.1. Hồ sơ 5 chiều (cho nhân vật xuyên truyện và nhân vật chủ chốt của Quyển đang viết)
+
+| Trường | Nội dung |
+| :--- | :--- |
+| Phạm vi arc | Xuất hiện từ đâu đến đâu, vai trò ở mỗi Quyển |
+| Giao diện, mùi & tật | Vóc dáng, nét mặt/sẹo, trang phục, 1 mùi, 1–2 tật — khớp Model Sheet ở Sổ Cái |
+| Hoàn cảnh & quá khứ | Chỉ những gì *tác động lên hành động hiện tại* |
+| Tính cách nhiều chiều | Ít nhất một mâu thuẫn nội tại |
+| Động cơ ngầm & giới hạn đạo đức | Muốn gì thật; điều gì không bao giờ làm (và khi nào sẽ phá) |
+| Tầm hiểu biết | Tầng 0–5 + ngoại lệ vai trò (Mục 4.2) |
+| Giọng thoại & xưng hô | Từ vựng, nhịp câu, xưng hô với từng nhóm (xem [02](./02-ky-thuat-van-chuong.md) Mục 2) |
+
+### 7.2. Trưởng thành theo giai đoạn
+
+Chia hành trình Main thành **3 giai đoạn trưởng thành** (vd: còn do dự học sinh tồn → thành thạo cắt lỗ → kẻ cầm cờ). Mỗi giai đoạn có cách ra quyết định và giọng nội tâm khác nhau.
+
+### 7.3. Đa danh tính (nếu Main dùng vỏ bọc)
+
+- Tối đa **2 danh tính hoạt động mỗi Quyển**; cả truyện khoảng 4 gương mặt + 1 kênh liên lạc ẩn danh.
+- Mỗi danh tính có **chế độ**: *Spotlight* (công khai, nổi bật) hoặc *Shadow* (kín, giật dây).
+- Bảng danh tính: `# · Danh tính · Chế độ & giai đoạn · Giao diện/tật/năng lực vỏ bọc · Mục đích`.
+
+### 7.4. Cách B — dàn nhân vật theo vòng đời thật
+
+- Mỗi Quyển có **3–5 nhân vật địa phương** gắn với bối cảnh Quyển đó, sống vòng đời thật (già đi, chết, rời đi).
+- **1–2 cuộc tái ngộ** sau 8–15 năm trong truyện cho nhân vật cũ — đắt hơn giữ họ đi theo Main suốt.
+- Hồ sơ 5 chiều đầy đủ **chỉ** cho nhân vật xuyên truyện + nhân vật Quyển đang viết. Quyển sau chỉ cần **khung vai trò** (*Role Blueprint*):
+
+| Mã | Khung vai trò | Tầng giai cấp & thế lực | Chức năng kịch tính & nguồn cảm hứng |
+| :-: | :--- | :--- | :--- |
+
+Mỗi khung vai trò phải có: **tầng hiểu biết + ngoại lệ vai trò + 1–2 lớp mưu tính riêng + điểm neo trong thứ bậc thế lực**.
+
+### 7.5. Đặt tên
+
+- **Chống đồng âm khi nghe TTS:** hai nhân vật cùng xuất hiện không có tên nghe giống nhau (khóa bằng `homophonePairs` trong config).
+- Ưu tiên **tên một từ** dễ nhớ cho nhân vật phụ; mỗi nhân vật có một "móc nhớ" (tật, mùi, câu cửa miệng) — *Memorable Cast*.
+- Thống nhất một quy chuẩn đặt tên (vd: tên người kiểu Tây + thuật ngữ Hán–Việt 2–4 âm tiết) và ghi vào `story-bible.md`.
+
+### 7.6. Chống cảm giác "main xuyên không" & "Ông thầy vạn năng" *(Anti-Mentor-Ex-Machina)*
+
+Khi nhân vật chính bản địa có thân phận thấp nhưng nắm kiến thức, lý trí hoặc kỹ năng vượt mặt bằng giai cấp, **tuyệt đối không chỉ giải thích bằng câu kể *“học từ sư phụ hồi nhỏ”* hay trông chờ plot twist ở Quyển sau cứu lại** — độc giả sẽ mất niềm tin ngay ở 10 chương đầu:
+
+- **Cho thấy vết sẹo học việc *(Show the Scar, Not Just the Answer)*:** Thay vì kể tóm tắt *"thầy từng dạy"*, rải các mảnh ký ức giác quan ngắn (`3–5` dòng) về **lần làm hỏng, vết bỏng/đòn phạt, mùi vị xưởng học việc và một câu thoại sống của người thầy** đúng lúc kỹ năng đó được dùng — không nhồi chương hồi tưởng dài làm chậm nhịp mở truyện.
+- **Giữ ngôn ngữ tư duy & phản xạ đúng thời đại:** Nội tâm nhân vật bản địa dùng từ vựng nghề nghiệp/thời đại của họ (tránh từ khóa kỹ sư hiện đại quá sạch mùi thời đại như *xác suất, biến số, tối ưu hóa, hệ thống*), đồng thời vẫn còn quán tính cảm xúc, nỗi sợ vô thức của thế giới đó.
+- **Chừa điểm mù ngoài chuyên môn & giữ độ chai lì khớp tiểu sử *(chống sửa quá tay)*:** Main giỏi đúng mảng được đào tạo, có thể lúng túng hoặc hớ ở mảng ngoài nghề, nhưng **tuyệt đối không hạ độ lỳ thành phản xạ yếu vía** (run gối, khô họng lạc giọng, mềm lòng sến) nếu tiểu sử đã là kẻ **trưởng thành sớm** từ đáy xã hội/chiến tranh; khi đó căng thẳng chỉ lộ qua tín hiệu thể lý cực kín và thái độ thực dụng tỉnh táo.
+
+---
+
+## 8. Phân bổ chống loãng & trớ trêu bi kịch
+
+### 8.1. Ma trận cảnh nền & biến số (*Grounding Cast* & *Chaos Friction*)
+
+- Cả truyện chỉ khoảng **6 nhân vật cảnh nền** và **6–7 biến số phá kịch bản**, mỗi cái **khác hệ**, rải ~**1 điểm mỗi 1–2 Hồi**.
+- **Để trắng `0`** ở các Hồi cao trào kết Quyển và đại chiến đỉnh.
+- Mỗi nhân vật cảnh nền chỉ lên hình **1–3 nhịp ngắn** (3–6 câu) cách nhau nhiều chương.
+- Quy mô điểm nhấn **tiến hóa theo tầm vóc Main** (cò buôn tầng đáy ở đầu truyện → quản gia quý tộc ở giữa → một người thường vô danh đắt giá nhất ở cuối).
+- Bảng phân bổ đặt trong `lo-trinh-cac-arc.md`, cột: `Quyển/Hồi · Grounding · Chaos · Nhịp & chủ đích`.
+
+Kho kiểu biến số (chọn, không lặp): đồng đội tạm thời hoảng loạn / tham công / ba hoa / trắc ẩn sai chỗ · phản bội thực dụng / phản bội vì sợ bị thủ tiêu trước / bán đứng giá rẻ · kẻ vô danh vô kỷ luật (lính bỏ ca, hàng dỏm, hiểu lầm dây chuyền) · đám đông hoảng loạn · thế lực thứ ba phá bàn cờ.
+
+### 8.2. Trớ trêu bi kịch có nhân quả
+
+- Cả bộ chỉ **3–4 cú đảo ngược chấp niệm lớn**, gắn vào nút kết Quyển hoặc tuyến nhân vật trụ cột.
+- Kho mô-típ: kẻ ích kỷ nhất hy sinh vì lẽ lớn · người mong sum họp nhất trường tồn trong cô độc · kẻ mưu mô nhất bị chính mưu kế hại · người giữ đức tin nhất bị vùi trong dối trá · người muốn chết nhất phải sống · kẻ kiêu hãnh nhất phải cúi đầu · người nhỏ tuổi nhất đứng trước hàng bia mộ thế hệ trước.
+- **Ba rào chắn chống bán thảm:** (1) bi kịch là hệ quả tất yếu của lựa chọn và luật thế giới; (2) liều lượng ít, có người tốt sống sót thật, có chiến thắng và hơi ấm thật; (3) Main không thoi thóp triền miên, không phá mỏ neo cảm xúc vô nghĩa.
+- **Ranh giới đỏ của từng bộ** (vd: cấm một mô-típ cụ thể trên tuyến Main ↔ người thân) ghi ngay dưới bảng bi kịch.
+
+---
+
+## 9. Thế lực & cấp bậc
+
+Mẫu trống: [mau/he-thong-the-luc.md](./mau/he-thong-the-luc.md).
+
+### 9.1. Trục xung đột
+
+Liệt kê **4–6 trục xung đột** giữa các phe (tôn giáo vs nhà nước, tài phiệt vs chấp pháp, chính thống vs phi chính thống…). Mỗi phe có lý lẽ sinh tồn riêng — không có phe "ác vì ác".
+
+### 9.2. Thế giới sống
+
+- Mỗi Hồi chỉ **2–4 thế lực** lên sân khấu; tối đa **1 đối thủ chính + 1 ẩn số**.
+- Thế lực ngoài màn hình vẫn vận động: thể hiện dư chấn qua **giá cả, cáo thị, tin đồn, tái ngộ**.
+- Sau mỗi Quyển, cập nhật bảng **"Trạng thái các thế lực"** trong Sổ Cái.
+
+### 9.3. Chức danh & cấp bậc
+
+1. **Ngân sách thuật ngữ:** cả bộ khoảng 15–20 chức danh riêng; mỗi Quyển thêm **3–4** thuật ngữ mới.
+2. **Ưu tiên từ phổ thông** (trưởng xưởng, đội trưởng, quản sự) thay vì nặn từ riêng cho mọi cấp.
+3. **Giới thiệu đúng lúc:** chức danh chỉ xuất hiện khi câu chuyện chạm tới, kèm neo thứ bậc lần đầu.
+4. **Linh hoạt nhưng không sửa quá khứ:** được thêm chức danh mới, không được đổi chức danh đã xuất bản.
+
+Bảng: `Mốc mở · Thế lực · Cấp bậc thấp → cao · Tầng & thực quyền`. Nhóm nhỏ, hội kín, băng đảng **không cần** bảng cấp bậc cứng — chỉ cần "ai ra lệnh, ai trả tiền".
+
+---
+
+## 10. Thế giới sống
+
+Đặt trong `story-bible.md` Mục 3–4 của từng bộ.
+
+### 10.1. Trục tư tưởng
+
+Chọn **một trục tư tưởng chủ đạo** của thế giới (vd: tri thức bị độc quyền, tự do đổi lấy an toàn, ký ức bị viết lại). Kiểm bằng 3 câu hỏi:
+
+1. Ai được lợi từ trật tự hiện tại, và họ duy trì nó bằng công cụ gì?
+2. Vì sao thế giới chưa sụp — trật tự này *giải quyết* được vấn đề thật nào?
+3. Kẻ phá vòng vây phải trả cái giá gì?
+
+### 10.2. Lịch sử theo kỷ nguyên
+
+3–4 kỷ nguyên, mỗi kỷ có: biến cố mở, biến cố khép, thứ còn sót lại ở hiện tại (phế tích, từ ngữ, tập tục). Kỷ hiện tại phải có **phiên bản chính thống** (tầng 1 tháp bí mật) khác với sự thật.
+
+### 10.3. Lịch pháp
+
+- Chọn cấu trúc năm **dễ đọc khi nghe TTS** (vd: 12 tháng × 30 ngày + vài ngày lễ ngoài tháng) và ghi `maxDayPerMonth` vào config.
+- Dùng **số tháng** trong dẫn truyện; tên tháng dân gian chỉ làm màu trong thoại người già.
+- Gắn mỗi mùa với: thời tiết, hoạt động kinh tế, nguy hiểm, giá cả.
+- Tuần, giờ giấc phân tầng theo giai cấp (tầng trên giờ chính xác, tầng dưới theo tiếng chuông hoặc ca làm).
+
+### 10.4. Địa lý & quy mô
+
+Kích thước lục địa, quy ước đơn vị đo, **thời gian di chuyển** giữa các điểm chính theo từng phương tiện, vùng chưa ai vượt qua (để mở cho phần sau).
+
+### 10.5. Tầng lớp xã hội
+
+Bảng 4–6 tầng: `Tầng · Tỉ lệ & đại diện · Đặc quyền, không gian & công cụ trói buộc`. Mỗi tầng có **công cụ trói buộc** cụ thể (thẻ cấp phát, hộ khẩu, nợ) — đó là nguồn xung đột. Cách show trên trang: [02](./02-ky-thuat-van-chuong.md) Mục 6.
+
+### 10.6. Văn hóa & đời sống
+
+| Hạng mục | Số lượng gợi ý |
+| :--- | :--- |
+| Lễ hội gắn mùa | 4 (mỗi mùa một), mỗi lễ có nghi thức và một chi tiết cho tầng trên, một cho tầng dưới |
+| Nhóm phong tục & kiêng kỵ | 3 (tang lễ; đặt tên–hôn lễ–đồng dao; kiêng kỵ nghề nghiệp) |
+| Mảng đời sống thực tế | 5: lương thực & nước · bệnh nghề nghiệp & kinh tế tận dụng · truyền tin & giải trí · khẩu ngữ & câu chửi · màu trang phục & hạ tầng |
+| Tia lửa ấm | 3–4 chi tiết hy vọng nhỏ, gieo từ khoảng Hồi 2 |
+
+Khóa sẵn trong World Bible nhưng **chỉ lồng khi câu chuyện chạm tới**, không viết thành chương giới thiệu.
+
+---
+
+## 11. Quá khứ bất biến (*Immutable Past*)
+
+1. Mọi chi tiết đã xuất bản (hướng phố, vết sẹo, số đạn đã bắn, tuổi, chức danh) **không được đổi** ở chương sau nếu không có biến cố giải thích ngay trong mạch truyện.
+2. Khi phát hiện mâu thuẫn giữa dàn khung và canon đã viết: **canon thắng**, sửa dàn khung (đồng bộ ngược).
+3. Khi buộc phải đổi luật cốt lõi: dừng và hỏi tác giả (*Ask-Before-Override*), rồi ghi quyết định vào `story-bible.md` Mục 7.
+4. Đưa sự thật bất biến quan trọng vào `immutableTraits` và `outlineAudit.lockedFacts` trong config để tool canh.

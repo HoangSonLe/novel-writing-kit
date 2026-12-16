@@ -1,0 +1,190 @@
+# 02 — Kỹ Thuật Văn Chương & Vệ Sinh Văn Bản
+
+> Mọi thứ diễn ra **bên trong một chương**: trình bày, xưng hô, bộ lọc mùi AI, kỹ thuật dựng cảnh, cách đưa tri thức lên trang, giọng văn. Phần kỷ luật thực thi chi tiết (5 kỷ luật bung dàn ý, quy trình 5 bước) sống ở [Skill viết chương](../skills/sang-tac-va-bien-tap-tieu-thuyet.md); file này tóm tắt, bổ sung các luật Skill chưa có và chỉ ra khóa cấu hình tool tương ứng.
+
+---
+
+## 1. Trình bày & vệ sinh văn bản
+
+Chuẩn này tối ưu cho đọc trên điện thoại và **đọc bằng giọng máy (TTS) tiếng Việt**. Phần lớn đã có cổng kiểm trong `audit-novel-chapter.py` (khóa `tts` trong config).
+
+| Hạng mục | Luật | Khóa config / cổng |
+| :--- | :--- | :--- |
+| **Lời thoại** | Chọn **một** kiểu cho cả bộ và giữ 100%: ngoặc kép cong `“...”` (khuyên dùng) hoặc gạch đầu dòng `—`. Luôn có dấu kết câu (`.` `?` `!` `…`) trước dấu đóng ngoặc, tách rõ lời thoại với dẫn chuyện. Ví dụ: `“Trà nguội rồi.” Bà đặt chén xuống. “Uống đi hay đổ đi?”` | `tts.dialogueStyle`, `forbidStraightQuotes` |
+| **Dấu ba chấm** | Dùng ký tự `…`, không gõ ba dấu chấm rời. | `forbidAsciiEllipsis` |
+| **Dấu gạch chéo** | Cấm `/` trong thân chương (TTS đọc thành "trên"). | `forbidSlash` |
+| **Ngày tháng** | Nếu buộc phải nêu (trích công văn, đại lễ) thì viết bằng chữ; cấm `12/3`, cấm chữ số Ả Rập cho ngày tháng trong thân chương. Sổ Cái và `Continuity Delta` mới dùng dạng số `DD/MM/năm`. | `style.max*` (Mục 3.3) |
+| **Markdown thừa** | Trong thân chương: **cấm** `*...*` bọc tên riêng, địa danh, tổ chức, chức danh (viết hoa là đủ); **cấm** `**đậm**` và `` `backtick` ``. In nghiêng chỉ cho: tượng thanh ngắn, suy nghĩ nội tâm cần tách, câu kinh văn hoặc văn bản trích dẫn. | `checkProperNounItalics`, `allowedItalics` |
+| **Ngắt cảnh** | Đổi thời điểm hoặc địa điểm trong chương: dùng dòng `* * *` rồi một câu neo không gian–thời gian. | — |
+| **Nối mạch N → N+1** | Chương sau bắt tiếp trực tiếp hậu quả hoặc hành động cuối chương trước. Cấm nhảy cóc bỏ qua bước chuẩn bị, trao đồ, kiểm tra an toàn diễn ra "ngoài màn hình". | Tinh đọc tay |
+| **Tên chương** | 3–6 chữ, giàu hình ảnh hoặc không khí, không ghép hai vế bằng `&` hay `/`, không lộ trước bước ngoặt. | `length.titleMinWords`, `titleMaxWords`, `forbidTitleChars` |
+| **Độ dài** | Chốt một khoảng số chữ cho cả bộ (ví dụ 2.800–3.500) và giữ đều. | `length.minWords`, `maxWords` |
+| **Khối hậu trường** | Cuối mỗi chương, dưới đường `---`, có khối `Continuity Delta` 3 dòng (xem [04](./04-quy-trinh-va-checklist.md) Mục B). Mọi ngày–giờ chính xác chỉ sống ở đây. | Cổng Delta |
+| **Xuất ebook** | Không biên dịch ebook trong lúc đang viết chương; chỉ chạy khi tác giả yêu cầu. | — |
+
+---
+
+## 2. Hệ xưng hô
+
+Xưng hô là thứ làm lộ "văn dịch" nhanh nhất. Chốt ngay ở Giai đoạn 0, ghi vào `story-bible.md` và khóa bằng `pronouns` trong config.
+
+### 2.1. Nguyên tắc chung (mọi thể loại)
+
+1. **Một hệ duy nhất cho cả bộ.** Không trộn hệ Tây cận đại với họ hàng làng quê Việt (`cháu – bác`, `chú` gọi người dưng) trong cùng một thế giới.
+2. **Cấm cặp lệch ngữ vực `tôi – ngươi`.** Một người hoặc xưng `ta – ngươi` (cổ, trên–dưới, phi nhân) hoặc `tôi – ông/anh/cậu` (hiện đại, ngang hàng lạnh). Không ghép nửa nọ nửa kia.
+3. **Xưng hô đi theo quan hệ, không đi theo cảm xúc nhất thời.** Kẻ thù kề dao không gọi nhau `anh – em` thân mật; lạnh lùng thì dùng `tôi – ông/anh` kèm gọi thẳng họ tên.
+4. **Tách tầng bằng xưng hô.** Dành riêng `ta – ngươi` cho tầng phi nhân, thần tính hoặc quyền lực tuyệt đối để người đọc *nghe* thấy ranh giới giữa phàm và phi phàm.
+5. **Nhân vật có thể đổi xưng hô — nhưng phải là một biến cố.** Một nhân vật giữ vỏ bọc hiền từ rồi hạ sang `ta – ngươi` khi lộ mặt thật là một cú nhấn kịch tính; ghi lại trong bảng xưng hô.
+6. **Bảng xưng hô là bảng khóa.** Mỗi nhân vật chính một dòng: gọi ai, xưng gì, với kẻ thù thế nào, ngoại lệ nào (mẫu ở [mau/story-bible.md](./mau/story-bible.md)).
+
+### 2.2. Ba hệ mẫu
+
+**Hệ A — Phương Tây cận đại / Gothic / Dark fantasy** (preset `dark-fantasy-quy-bi`)
+
+| Quan hệ | Xưng hô |
+| :--- | :--- |
+| Ruột thịt, vợ chồng, người thân nhất | `anh – em` |
+| Đời thường, xã giao, người lớn quen biết | `tôi – ông / bà / cậu / cô / anh` + họ hoặc tên kiểu Tây |
+| Trẻ nhỏ gọi người già | có thể `cháu – ông / bà` |
+| Đối đầu lạnh, quan chức, điều tra viên | `tôi – ông / anh / cậu`, gọi thẳng họ |
+| Lưu manh, cò mồi, chửi thề tầng đáy | `tao – mày` |
+| Tôn giáo (nếu có) | dưới gọi `Cha`, `Ngài`, `Thưa Đức …`; giáo sĩ giảng đạo `ta – con / các con` |
+| Phi nhân, thần tính, tồn tại cổ xưa | **chỉ tầng này** mới `ta – ngươi` |
+
+**Hệ B — Cổ trang / Tiên hiệp / Đông phương** (preset `co-trang-tien-hiep`)
+
+| Quan hệ | Xưng hô |
+| :--- | :--- |
+| Ngang hàng xa lạ | `tại hạ – các hạ`, `ta – ngươi` (khi đối đầu) |
+| Sư môn | `đệ tử – sư phụ`, `sư huynh / sư tỷ – sư đệ / sư muội` |
+| Quan trường | `hạ quan – đại nhân`, `bổn quan` |
+| Hoàng thất | `trẫm`, `bổn cung`, `nô tài / thần` |
+| Thân mật | `huynh – muội`, `ta – nàng / chàng` |
+
+Vùng cấm: từ hiện đại và Tây hóa (*ok, logic, phần trăm, nhún vai*), từ convert máy.
+
+**Hệ C — Đô thị / Đời thường Việt Nam** (preset `do-thi-viet-nam`)
+
+Dùng hệ họ hàng tự nhiên của tiếng Việt (`anh – em`, `cô – cháu`, `bác – cháu`, `mày – tao` bạn thân), lược chủ ngữ trong khẩu ngữ, phân vùng miền nếu cần. Vùng cấm: thoại dịch phim Mỹ (*"Chết tiệt, anh bạn"*, *"Ôi Chúa ơi"* khi nhân vật không theo đạo).
+
+---
+
+## 3. Danh sách đen khử mùi AI & văn dịch
+
+Bản đầy đủ có ví dụ: [Skill §IV](../skills/sang-tac-va-bien-tap-tieu-thuyet.md). Ở đây là bản tra nhanh.
+
+### 3.1. Vũ khí phải giữ (đừng xóa nhầm)
+
+- Quy ước thoại đã chọn (Mục 1): dùng **cú pháp thoại thuần Việt** (dấu chấm/hỏi/than kết câu trong ngoặc kép + *Action Beat* tách câu kiểu `“...” Minh đặt ly xuống.`); **cấm** cú pháp thoại dịch sát tiếng Anh đặt dấu phẩy trong ngoặc rồi gắn động từ nói (`“...,” Minh nói khẽ`, `“...,” hắn đáp gọn`).
+- Câu ngắn tách dòng ở điểm rơi cao trào, câu cụt, câu bỏ lửng, phép điệp có chủ ý — nhưng **không xé vụn** văn kể thường thành chuỗi 1 câu/đoạn liên tiếp và không liệt kê đánh số kiểu báo cáo (`Một: / Hai: / Ba:`) trong thân văn kể.
+
+### 3.2. Bảy nhóm phải cắt
+
+| # | Nhóm | Dấu hiệu | Sửa thành |
+| :-: | :--- | :--- | :--- |
+| 1 | **Đoạn kết răn dạy, tiên tri** | "Đêm buông xuống mang theo bao bí mật…", "Mọi thứ chỉ mới bắt đầu…", "Và khoảnh khắc ấy, cô hiểu rằng…" | Xóa. Dừng ở câu hành động hoặc câu thoại ngay trước đó. |
+| 2 | **Đối lập làm dáng** | "Không chỉ là X, mà còn là Y", "Đó không phải X — đó là Y", ba tính từ đối xứng ở mọi đoạn tả | Nói thẳng một ý; tả bằng một chi tiết đắt. |
+| 3 | **Sáo ngữ cơ thể văn Âu–Mỹ** | thở ra hơi mình không biết đang nín; đốt ngón tay trắng bệch; ớn lạnh dọc sống lưng; không khí đặc quánh cắt được bằng dao; tim muốn nhảy khỏi lồng ngực | Một cử chỉ cụ thể, riêng của nhân vật này. |
+| 4 | **Sáo ngữ convert Trung** | hít một ngụm khí lạnh; lạnh hừ một tiếng; khóe miệng nhếch đường cong tà mị; ánh mắt lóe tinh mang; đồng tử co rút | Như trên. |
+| 5 | **Bệnh văn dịch tiếng Việt** | danh hóa "việc…", "sự…"; trạng ngữ "một cách…"; bị động gượng "được nhìn thấy bởi"; lặp "anh ấy / cô ấy" | Câu chủ động, động từ mạnh, lược đại từ khi đã rõ. |
+| 6 | **Gồng triết lý** | uống ngụm nước cũng suy tư nhân sinh | Tả gọn đúng hành động. Để ý nghĩa đến từ tích lũy, không từ câu cảm thán. |
+| 7 | **Mùi nhật ký ngày–giờ** | mở cảnh bằng "Tám giờ sáu phút tối ngày hai mươi ba…"; nhân vật nói "tối mười bảy ấy" | Xem 3.3. |
+
+### 3.3. Ba tầng thời gian (luật bắt buộc)
+
+Các ngưỡng dưới đây nằm trong khóa `style` của config (preset `dark-fantasy-quy-bi` bật sẵn; preset khác để `-1` là tắt — nên tự bật lại).
+
+| Tầng | Được ghi gì | Giới hạn cơ học |
+| :--- | :--- | :--- |
+| **Hậu trường** (`Continuity Delta`, Sổ Cái) | Ngày–giờ chính xác tuyệt đối | Không giới hạn |
+| **Lời thoại** | Thời gian tương đối và tên biến cố: "đêm nay", "hai hôm nữa", "trận dưới cống", "đêm bão sập cổng". Chỉ miễn trừ khi đọc công văn, biên bản hoặc gọi tên đại lễ. | `maxDialogueCalendarDates = 0` |
+| **Văn kể & mở cảnh** | Ánh sáng, thời tiết, tiếng chuông, nhịp sinh hoạt, mức cạn lương thực | `maxTimestampOpeners ≤ 1`, `maxExactMinuteClocks ≤ 1`, `maxBodyCalendarDates ≤ 1` |
+
+---
+
+## 4. Kỹ thuật văn — bản đồ tra nhanh
+
+Nguồn chuẩn: [Skill §I–III](../skills/sang-tac-va-bien-tap-tieu-thuyet.md).
+
+| Kỹ thuật | Một câu nhớ | Lỗi điển hình nó chữa |
+| :--- | :--- | :--- |
+| **Bung cảnh (*Scene Expansion*)** | Một beat dàn ý = một cảnh sống có không gian, ma sát, thoại, hậu quả. | Chương đọc như tóm tắt kịch bản. |
+| **Cách ly POV + cắt cảnh song song** | Nhân vật chỉ biết những gì POV của họ đã thấy; cắt cảnh phụ (300–600 chữ, tách bằng `* * *`) cho độc giả biết trước nhưng nhân vật thì không. | Main "tình cờ nghe lỏm"; nhân vật biết điều chưa ai nói. |
+| **Zero Idiot-Ball** | Mọi đối thủ hành động tối ưu trong giới hạn thông tin, nỗi sợ, lòng tham, cái tôi của họ. | Phản diện ngu để Main thắng. |
+| **Cliffhanger có kiểm soát** | Dừng đúng beat cuối dàn ý; móc câu bằng hành động hoặc thông tin, không bằng lời tiên tri. | Chương lố sang beat của chương sau; câu kết răn dạy. |
+| **Dừng hỏi theo ngưỡng** | Chỉ hỏi tác giả khi gãy khung sườn; chi tiết vặt thì tự quyết theo canon rồi đồng bộ ngược dàn khung. | Hỏi lặt vặt; hoặc tự lấp liếm lỗ cấu trúc. |
+| **Khoảng cách tâm thức / lời nửa trực tiếp** | Kéo xa khi nén thời gian, zoom sát nhịp thở khi sinh tử; nhuộm lời kể bằng từ vựng của nhân vật POV. | "Hắn nghĩ rằng…" lặp liên tục. |
+| **Giác quan có chọn lọc** | Không gian lọc qua mắt nghề nghiệp của POV (thợ săn để ý hướng gió, thương nhân để ý chất vải). | Tả cảnh kiểu bách khoa; gán nhãn cảm xúc. |
+| **Thoại hai tầng + action beat** | Người thật nói lảng, hỏi ngược, im lặng. Thay "nói lạnh lùng" bằng một hành động đi kèm. Che tên người nói vẫn nhận ra ai. | Thoại toạc 100%; mọi nhân vật cùng một giọng. |
+| **Phân tầng trí tuệ** | 3 tầng: số đông bản năng · khôn vặt có nghề · Main/phản diện lớn ứng biến khi vỡ kịch bản. | "Cả thế giới 200 IQ" hoặc "cả thế giới ngu". |
+| **Bộ chuyển hệ thể loại** | Khóa từ vựng và nhịp câu theo hệ (cổ trang · gothic · đô thị Việt · trinh thám · sci-fi) trước khi viết. | Lẫn "đan điền" vào thế giới Tây; "ok" vào cổ trang. |
+
+---
+
+## 5. Đưa tri thức thế giới lên trang
+
+Kiến trúc tri thức (phân tầng, kênh xuất xứ, tháp bí mật) ở [03](./03-kien-truc-truong-thien.md) Mục 4. Đây là luật **viết**.
+
+1. **Tách hai loại kiến thức.**
+   - *Loại 1 — thường thức công khai:* lịch sử chính thống, thiết chế, tiền tệ, nghề nghiệp mà dân thường đều biết. Được lồng **2–3 câu dẫn truyện** ngay lần đầu câu chuyện chạm tới, theo đúng phiên bản đại chúng (kể cả khi phiên bản đó sai — giữ "lớp sương" để cú lật sau mạnh hơn).
+   - *Loại 2 — tri thức ẩn theo mạch truyện:* chân tướng lịch sử, cơ chế sức mạnh sâu, bí mật thế lực. Không bao giờ vào dẫn truyện thường thức; chỉ lộ qua kênh xuất xứ hợp lệ và đúng tầng hiểu biết của nhân vật POV. Khóa bằng `loreLeaksByVolume` trong config.
+2. **Neo thứ bậc khi chạm lần đầu.** Chức danh, phẩm trật, tổ chức công khai lần đầu đóng vai trò trong cảnh → 1–3 câu (dẫn truyện hoặc va chạm quyền lực) cho người đọc biết nó **đứng trên ai, dưới ai, nắm thực quyền gì**. Theo dõi trong *Reader-Facing Lore Tracker* (Bảng 5 Sổ Cái).
+3. **Neo hình 3 mức — Chống lặp thẻ ngoại hình (*Anti-Stat-Block Repetition*):**
+   - *Cấm tuyệt đối (Stat-Block):* Sau lần lên hình đầu tiên (1–2 câu neo vóc dáng, tuổi ước lượng, nét mặt/sẹo, trang phục, mùi/tật), **cấm** đọc lại tuổi tác, liệt kê cụm 2–3 đặc điểm tĩnh liên tiếp khi diện mạo không đổi, hoặc nhắc chi tiết ẩn ngoài tầm nhìn POV.
+   - *Giữ có tiết chế (Active Leitmotif):* Chỉ nhắc **tối đa 1 chi tiết** khi nó gắn vào **động từ hành động, tín hiệu đảo chiều tâm lý hoặc nhận diện điện ảnh** (vd: ngừng búng đồng xu khi hoảng, đẩy kính soi vật chứng, mùi đặc trưng báo nguy trong bóng tối) — không dùng làm tính từ trang trí.
+   - *Mỏ neo tái xuất:* Chỉ khi nhân vật **vắng mặt dài (>= 15 chương)** hoặc **có thay đổi thật sự về ngoại hình/diện mạo** (bị thương, gầy đi, đổi áo, già đi sau time-skip) mới chấm phá lại 1 nét ngắn để kéo hình ảnh về cho độc giả dài kỳ.
+4. **Giấu tên trước nguồn.** Tên chuyên biệt của một khái niệm Loại 2 chỉ được dùng **sau khi** nó đến qua một kênh hợp lệ. Trước đó, cả nhân vật lẫn lời kể cận POV chỉ mô tả bằng hình dạng hoặc cảm giác ("mảnh kim loại nóng dưới xương ức", "thứ thuốc không rõ gốc").
+5. **Giải thích một lần (*One-Time Exposition*).** Đã định nghĩa rõ một lần thì lần sau chỉ gọi tên và cho thấy hệ quả. Không kẹp `—` định nghĩa lại; chỉ bổ sung khi có tầng thông tin mới.
+6. **Không infodump & quy tắc 2 nhóm đạo cụ/năng lực.** Lịch sử, địa lý, kinh tế, luật sức mạnh chỉ hé ra khi va chạm với hành động. Với đạo cụ/năng lực, **luôn khóa công dụng, giới hạn và điểm mù trong World Bible TRƯỚC khi viết cảnh đối đầu** (cấm để Main thoát nạn rồi vài chương sau mới bịa luật vá lỗi):
+   - *Khí cụ chính quy / luật đấu trí công khai:* cho lộ tự nhiên qua hành động & kết quả ngay lần đầu dùng (hoặc 1–2 câu độc thoại nghề nghiệp) — không dựng "thuộc hạ ngốc" hỏi mồi để sếp giảng bài.
+   - *Di vật bị nguyền / dị tượng / bài tẩy phản diện:* cấm giải thích thẳng bằng thoại; chỉ tả hiện tượng và cái giá/tác dụng phụ để nhân vật và độc giả tự ghép mảnh sau va chạm thực chiến.
+7. **Ngân sách thuật ngữ.** Mỗi quyển chỉ giới thiệu khoảng 3–4 thuật ngữ mới; ưu tiên dùng từ phổ thông ("trưởng xưởng", "đội trưởng") thay vì nặn từ riêng cho mọi thứ.
+
+---
+
+## 6. Giai cấp, đời sống & khẩu ngữ trên trang
+
+1. **Show giai cấp bằng giác quan, không giảng xã hội học.** Địa vị hiện qua: màu và độ sáng ánh đèn, mùi không khí, khẩu phần ăn, chất lượng thuốc men, màu quần áo, chất liệu đồ dùng, ngôn ngữ và tật hành vi. Một tầng lớp có ít nhất 3 dấu hiệu giác quan riêng ghi trong `story-bible.md`.
+2. **Khẩu ngữ bản địa thay câu dịch phim.** Mỗi thế giới cần một kho nhỏ: 2 câu chào tạm biệt theo tầng lớp, 2–3 câu chửi thề hoặc cảm thán, 2–3 thành ngữ sinh ra từ chính điều kiện sống của thế giới đó. Câu chửi phải "mọc" từ đời sống nhân vật (người làm lò chửi bằng tro và than, dân chài chửi bằng gió và nước).
+3. **Đời sống có chủ đích.** Cảnh ăn uống, mua bán, sửa vặt không phải để lấp chữ: mỗi cảnh đời thường phải làm ít nhất một việc — dựng quan hệ, gieo manh mối, cho thấy áp lực kinh tế, hoặc làm nền tương phản cho biến cố sắp tới.
+4. **Tia lửa ấm.** Truyện u ám vẫn cần những chi tiết nhỏ cho thấy con người còn giữ phẩm giá (một tục chia sẻ không hỏi tên, một chậu cây giữ được qua mùa rét, một câu châm ngôn lì lợm của tầng dưới). Đây là thuốc chống "mỏi u ám" — xem [01](./01-thiet-luat-cot-loi.md) Thiết Luật 8.
+
+---
+
+## 7. Viết kinh dị và cảnh rợn (dùng cho mọi thể loại có yếu tố sợ)
+
+1. **Cấm tính từ rỗng phóng đại.** Không "nỗi kinh hoàng không thể diễn tả", "sự điên loạn tột cùng".
+2. **Tả bằng sai lệch lạnh của vật lý và ký ức.** Cầu thang quen bảy bậc nay thành chín bậc; nhân vật bỗng quên cách viết chữ đầu tên người thân; tiếng bước chân vang trước khi gót chạm đất.
+3. **Tĩnh trước, rợn sau.** Mở bằng thứ bình thường (tách trà nguội, tiếng đồng hồ, ánh đèn vàng) rồi thả **một** chi tiết sai quy luật.
+4. **Điên có lý lẽ riêng.** Kẻ mất trí không gào thét vô nghĩa; hành vi kỳ quái của họ phản chiếu một quy luật có thật của thế giới — và có thể là manh mối.
+5. **Nhận thức không đáng tin (dùng tiết chế).** Một cảnh hội thoại tự nhiên, rồi một chi tiết lệch (bóng đổ ngược, nhắc chuyện chưa từng xảy ra) khiến người đọc lạnh gáy nhận ra nãy giờ có gì đó sai.
+6. **Tài nguyên đếm ngược.** Nỗi sợ thật đến từ việc đếm được: số đạn, số liều thuốc, số giờ đèn dầu, số người còn lại.
+7. **Vũ trụ thờ ơ mạnh hơn ác nhân căm ghét.** Thảm họa lớn nhất thường không nhắm vào ai — chỉ là thứ gì đó cựa mình.
+
+---
+
+## 8. Đoạn văn mẫu khóa giọng (*Voice Sample*)
+
+Mỗi bộ có **một** đoạn 150–300 chữ trong `story-bible.md` Mục 2, viết trước chương 1. Khi Skill gặp đoạn mẫu, nhịp câu và thói quen dùng từ trong đó được ưu tiên cao nhất.
+
+Một đoạn mẫu tốt chứa đủ:
+
+- [ ] **Không khí vật chất** của thế giới qua 2–3 giác quan (mùi, chất liệu, ánh sáng).
+- [ ] **Một hành động nghề nghiệp** của Main cho thấy họ là ai mà không cần giới thiệu.
+- [ ] **Một dấu hiệu thế giới quan** (thiết chế, tín ngưỡng, nỗi sợ chung) lồng tự nhiên.
+- [ ] **Một câu ngắn tách dòng** cho thấy nhịp nhấn của giọng văn.
+- [ ] **Một bí mật hoặc áp lực** cài nhẹ — đủ để người đọc muốn đọc câu tiếp.
+- [ ] **Cách Main phản ứng với áp lực** bằng hành động tiết chế, không bằng cảm thán.
+- [ ] Không có câu nào trong danh sách đen Mục 3.
+
+Khung gợi ý:
+
+> [Câu mở: thời tiết hoặc ánh sáng + một mùi đặc trưng của thế giới.] [Câu hai: một chất liệu cụ thể đang bị thời tiết đó làm gì.]
+>
+> [Tên Main] [hành động nghề nghiệp bằng tay, có dụng cụ cụ thể]. [Chi tiết thị giác trên dụng cụ.] [Âm thanh của thiết chế/tín ngưỡng vang lên; người ngoài phố phản ứng theo tập tục.]
+>
+> [Câu ngắn tách dòng: thứ không ai để ý nhưng người đọc cần thấy.]
+>
+> [Main kiểm tra một bí mật cá nhân; dấu hiệu nó đang thay đổi.]
+>
+> [Main không phản ứng bằng cảm xúc. Họ làm một việc nhỏ, chính xác, rồi tránh khỏi tầm mắt của quyền lực.]

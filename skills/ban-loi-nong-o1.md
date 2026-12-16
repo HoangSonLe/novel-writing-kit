@@ -1,0 +1,68 @@
+# Skill — Bản Lõi Nóng Viết Chương Tiểu Thuyết (O(1) Hot-Path Card)
+
+> **Vai trò:** Bản nén kỷ luật thực thi (~2.400 token) dùng **khi viết từng chương cho bộ truyện đã có World Bible & `--context-pack`**. Mọi lý thuyết đầy đủ, bộ chuyển 5 thể loại và mẫu khởi tạo bộ mới giữ nguyên tại nguồn gốc [Sáng tác và biên tập tiểu thuyết từ dàn ý](./sang-tac-va-bien-tap-tieu-thuyet.md).
+
+---
+
+## 1. Năm Kỷ Luật Vàng (Bắt buộc mọi chương)
+
+1. **Bung cảnh sống, cấm tua nhanh dàn ý:** Diễn từng beat thành chuỗi **Neo giác quan lọc qua POV → Hành động vật lý → Đối thoại hai tầng (Subtext) + Action Beats → Hệ quả**. Cấm tóm tắt xong sự kiện rồi độn độc thoại nội tâm rỗng.
+2. **Cách ly POV & Cắt cảnh song song điện ảnh (*Cinematic Cutaway*):**
+   - Nhân vật chỉ biết đúng những gì mình trực tiếp chứng kiến hoặc suy luận được đến khoảnh khắc đó; không đọc suy nghĩ nhân vật ngoài POV.
+   - Khi dàn ý có cảnh cắt song song (`300–600` chữ, tách bằng `* * *`, neo không gian/thời gian ở dòng đầu): chiếu thẳng phòng kín nhân vật phụ/phản diện (không cho Main nghe lỏm); khi quay lại Main, cách ly tri thức 100%.
+3. **Cấm hạ trí / hàng trí & chống RLHF (*Zero Idiot-Ball*):**
+   - Mọi nhân vật đều sắc bén đúng sân nhà, nghi ngờ tin hời, kiểm chéo dấu vết, không tin lời ba hoa, không nói nhiều lúc thắng thế, không thả Main vô lý, không quên đòn cũ.
+   - Main thắng phải trả giá, dựa trên thông tin bất đối xứng thật hoặc xung đột lợi ích phe phái; cấm lặp mô-típ Main dựng phòng kín dụ địch 2 trận liền. Không hòa giải xung đột vội vàng.
+   - Giữ phân tầng 3 lớp trí tuệ (đám đông bản năng / kẻ có nghề thực dụng / cao thủ đọc toàn cục); giữ độ thưa *Grounding Cast* & *Chaos Friction* đúng ngân sách dàn khung; không bán thảm công nghiệp (*Zero Misery Porn*).
+4. **Điểm dừng cứng & Cliffhanger:** Dừng **chính xác ở beat cuối của chương**, tuyệt đối không lấn sang chương sau. Kết bằng **hành động, câu thoại lật thông tin, phát hiện bất thường hoặc áp lực mới** — cấm tuyệt đối đoạn kết triết lý/tổng kết cảm xúc.
+5. **Ngưỡng hỏi (*Ask-Before-Override*):** Chỉ dừng hỏi tác giả khi gặp **mâu thuẫn lớn làm gãy khung sườn** (phá World Bible, hệ sức mạnh, kinh tế, số phận/tình tiết đã xuất bản). Chi tiết nhỏ/chuyển cảnh vặt không phá canon → tự xử lý khớp canon rồi ghi chú đồng bộ ngược dàn khung.
+
+---
+
+## 2. Văn Chương, Khử Mùi AI & Vệ Sinh TTS
+
+- **Kỹ thuật viết:** Co giãn khoảng cách tâm thức (*Psychic Distance*), dùng lời nửa trực tiếp thay cho lặp *"hắn nghĩ rằng..."*; tả bằng giác quan nghề nghiệp thay vì gán nhãn cảm xúc; dùng *Action Beats* thay trạng từ (*"nói một cách lạnh lùng"*); **cú pháp thoại thuần Việt** (dấu chấm/hỏi/than trong ngoặc + *Action Beat* tách câu kiểu `“...” Minh đặt ly xuống.`; **CẤM** cú pháp thoại dịch tiếng Anh đặt dấu phẩy trong ngoặc rồi kẹp động từ nói `“...,” X khàn giọng nói`); **mật độ đoạn văn đầm** (3–5 câu/đoạn gom giác quan + hành động + tâm lý, không xé vụn 1 câu/dòng liên tiếp ngoài khoảnh khắc cao trào và không liệt kê đánh số `Một:/Hai:/Ba:` kiểu checklist); phân hóa giọng thoại & tật nói từng người; **phân tầng biết chữ** (dân tầng dưới mù chữ nhận diện công văn qua ấn triện và nghe người biết chữ đọc to); **tên tháng dân gian/bản địa** luôn mở ngoặc chú thích số tháng đi kèm (vd `tháng Sương Muối (tháng mười hai)`), cấm từ lịch âm lạc hệ; neo thứ bậc **1–3 câu tự nhiên** lần đầu gặp chức danh/tổ chức mới và **cấm định nghĩa lại** (*One-Time Exposition*) mọi khái niệm Loại 1 cơ bản đã giới thiệu ở đầu Quyển. **Neo hình 3 mức (*Anti-Stat-Block Repetition*):** (a) *Cấm* lặp tuổi tác, cụm 2–3 nét ngoại hình tĩnh hay chi tiết ẩn ngoài POV sau lần giới thiệu đầu; (b) *Giữ tiết chế* tối đa 1 chi tiết khi gắn vào hành động/tín hiệu tâm lý/nhận diện điện ảnh (*Active Leitmotif*); (c) Chỉ chấm phá lại 1 nét ngắn khi nhân vật vắng mặt >= 15 chương hoặc đổi diện mạo thật. **Chống mùi "main xuyên không" (*Show the Scar*):** khi Main dùng kiến thức vượt thân phận, cấm chỉ kể *"học từ thầy"* mà chèn 2–4 câu ký ức vết sẹo/lần làm hỏng; giữ từ vựng nội tâm đúng nghề–thời đại (tránh từ khoa học hiện đại), chừa điểm mù ngoài nghề nhưng **giữ đúng bản lĩnh trưởng thành sớm** (căng thẳng chỉ lộ qua tín hiệu thể lý cực kín và thái độ thực dụng, cấm viết yếu vía/run gối/lạc giọng/mềm lòng sến).
+- **Vũ khí văn học PHẢI GIỮ:** Dấu thoại thống nhất theo bộ truyện (mặc định `“...”` chuẩn TTS, không dùng `—` đầu dòng nếu bộ dùng ngoặc kép), câu ngắn tách 1 dòng ở cao trào, câu bỏ lửng (`…`), phép điệp có chủ ý.
+- **Danh sách Đen — CẤM TUYỆT ĐỐI:**
+  1. Câu kết răn dạy/tiên tri AI (*"mọi thứ chỉ mới bắt đầu..."*, *"đêm buông xuống mang theo..."*, *"cơn bão lớn đang kéo đến..."*).
+  2. Cấu trúc *"không chỉ X mà còn Y"*, *"đó không phải X — đó là Y"*, liệt kê 3 vế đối xứng lặp máy móc.
+  3. Sáo ngữ dịch Âu–Mỹ (*"thở ra hơi không biết đang nín"*, *"đốt ngón tay trắng bệch"*, *"ớn lạnh dọc sống lưng"*, *"không khí đặc quánh cắt được bằng dao"*, *"tim đập muốn nhảy khỏi lồng ngực"*).
+  4. Sáo ngữ convert máy (*"hít ngụm khí lạnh"*, *"lạnh hừ một tiếng"*, *"ánh mắt lóe hàn mang"*, *"đồng tử co rút mạnh"*, *"khóe miệng nhếch đường cong tà mị"*).
+  5. Văn dịch nặng *"việc / sự / một cách"*, bị động gượng, từ hiện đại lạc tông (*bệnh viện, trên huyện, chết tiệt*), rác Markdown trong thân chương (`**bold**`, `` `code` ``, `*Tên Riêng*` — chỉ in nghiêng tiết chế cho âm thanh, suy nghĩ nội tâm, kinh văn/tên tác phẩm).
+  6. **Khóa ngày–giờ 3 tầng (*Zero Timestamp & Calendar-Date Slop*):**
+     - **Trong lời thoại (`maxDialogueCalendarDates = 0`):** Cấm nhân vật đọc số ngày lịch hay giờ lẻ phút kiểu nhật ký trong giao tiếp thường ngày; dùng thời gian tương đối/biến cố (*"đêm nay", "mấy hôm trước dưới cống", "đêm đỉnh bão", "sau hồi chuông thứ ba"*). Chỉ miễn trừ khi trích đọc công văn/sắc lệnh/biên bản hoặc nêu tên đại lễ.
+     - **Trong văn kể:** Tả bằng ánh sáng, thời tiết, nhịp chuông (`maxBodyCalendarDates <= 1`, `maxTimestampOpeners <= 1`, `maxExactMinuteClocks <= 1`, khuyến nghị `0`); cấm dấu `/` ngày tháng trong thân chương.
+     - **Trong `Continuity Delta` cuối chương:** Ghi ngày–giờ số chính xác tuyệt đối để script kiểm toán.
+
+---
+
+## 3. Tự Kiểm Ngầm Pha B (11 Điểm) & Định Dạng Đầu Ra
+
+Trước khi lưu file chương, tự rà ngầm đủ 11 điểm: (1) không gãy khung sườn; (2) không tua nhanh / không lấn chương sau; (3) đối thoại khớp chiều giao kèo & động cơ; (4) số học/tồn kho/đạn/tiền/vật liệu/ngoại hình trái–phải khớp 100%; (5) không lặp từ vấp TTS hay từ lạc tông; (6) không rò rỉ POV hay Lore Loại 2 của Quyển; (7) đối thủ không bị hàng trí; (8) xưng hô bám chặt bảng khóa của bộ (cấm `tôi – ngươi`, cấm `anh/em` thân mật với kẻ thù); (9) nhân vật mới có 1–2 câu ngoại hình/mùi/tật, chức danh mới có neo thứ bậc; (10) thân chương sạch Markdown thừa & sạch Danh sách Đen; (11) nhịp câu biến thiên dài–ngắn và kết chương không triết lý.
+
+**Cấu trúc file chương chuẩn (`chuong/qX-cNN.md`):**
+```markdown
+# Chương N: Tên Chương Ngắn (3–6 chữ)
+
+<Thân chương sạch, đạt đúng khoảng chữ trong config>
+
+---
+
+## Continuity Delta
+
+- Thời gian / Địa điểm kết chương: <giờ + ngày dạng DD/MM/YYYY · địa điểm>.
+- Trạng thái nhân vật & Vật phẩm / Cái giá vừa trả: <tình trạng + số dư chính xác các tài nguyên theo dõi>.
+- Thông tin / Phục bút vừa gieo hoặc vừa lộ: <ai biết / ai chưa biết>.
+- Điểm dừng: <hành động/tình huống chốt chương>.
+```
+
+---
+
+## 4. Quy Trình Định Kỳ Bắt Buộc (Cuối Chặng · Cuối Hồi · Góp Ý Tác Giả)
+
+1. **Bước 3.5 — Đồng bộ ngược dàn khung & Kiểm Toán Tương Lai 5 Trục:**
+   - Ngay khi chương vừa viết lệch kế hoạch (giao kèo đến sớm/muộn, mất vũ khí/đạn, vết thương dài ngày, đổi mốc hẹn/tuổi) → **sửa ngay các beat tương lai** trong `dan-khung-*.md` trong cùng lượt đồng bộ.
+   - Ngay khi `audit-novel-chapter.py --latest` phát cảnh báo **`[FORWARD AUDIT DUE]`** (mốc kết Chặng, vd Ch. 78, Ch. 85…) → chạy `--audit-outline` và soát đủ **5 trục** cho các Chặng còn lại của Hồi: *(1) Giao kèo & hạn thuốc/giấy tờ*, *(2) Tuổi tác & tốc độ trôi thời gian*, *(3) Động cơ đi/ở lại của Main*, *(4) Tồn kho & chuẩn bị vật tư chiến đấu (`No-Asspull`)*, *(5) Đáp án nội bộ cho mọi phục bút đã gieo*.
+2. **Nén cuốn chiếu cuối mỗi Hồi (*Rolling Archive* — Cẩm nang `04` Mục F.2):** Khi khép Hồi (25–35 chương) hoặc khi Sổ Cái vượt **`260` dòng** → dời toàn bộ timeline chi tiết + NPC hết vai sang `luu-tru/qX-hoiY-ledger.md`, nén thành **4–6 dòng Biên Niên Hồi** trong `so-cai-nhat-quan.md`, mở mục `#### B. Dòng Thời Gian Chi Tiết` mới cho Hồi kế.
+3. **Bước 5 — Nuôi Cẩm Nang Chung từ góp ý:** Khi tác giả góp ý/sửa/chê/khen mang tính luật chung (bỏ tên riêng vẫn đúng cho bộ khác) → khái quát hóa, `Grep` tránh trùng, ghi đúng 1 nơi chuẩn (`skills/` / `cam-nang/01`–`04` / `cam-nang/mau/`) và báo cáo gọn cuối khung chat.
+

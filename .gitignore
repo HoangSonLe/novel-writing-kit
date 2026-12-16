@@ -1,0 +1,20 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+~$*
+
+# Generated exports (xóa dòng dưới nếu bạn muốn commit luôn file .epub)
+exports/*.epub
+
+# Tool-specific local dirs
+.agents/

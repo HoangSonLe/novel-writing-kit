@@ -1,0 +1,38 @@
+# Dàn Khung Chi Tiết Quyển <X> · Hồi <Y> — 《<Tên Hồi>》 (Chương <a>–<b>)
+
+> **Quy mô & nhịp độ:** <số chương> chương · <số> Chặng · thời gian trong truyện `<DD/MM> → <DD/MM/năm>` · tỉ lệ nhịp <30/40/30>.
+>
+> **Bối cảnh chính · đối thủ chính · ẩn số:** 
+>
+> **Ngân sách Hồi:** Grounding <tên hoặc 0> · Chaos <tên hoặc 0> · ít nhất 1 trận Main bị động.
+>
+> **Khóa 5 trục kiểm toán tương lai:**
+> 1. *Tài nguyên sống còn:* đủ đến chương nào, nguồn kế tiếp 
+> 2. *Tuổi & thời gian:* mốc lịch, mùa, lễ hội trong Hồi 
+> 3. *Động cơ ở lại / rời đi:* 
+> 4. *Tồn kho No-Asspull:* món nào phải gieo trước trận nào 
+> 5. *Đáp án nội bộ & phục bút:* bí ẩn nào mở, trả ở đâu 
+>
+> **Mục tiêu đóng Hồi:** 
+>
+> *(Mẫu: đổi tên file thành `dan-khung-q<X>-hoi<Y>.md` — Cổng 14 chỉ quét file khớp `dan-khung-*.md`. Đánh dấu `**ĐÃ VIẾT**` ngay sau khi chương qua kiểm định.)*
+
+---
+
+## Chặng 1 (Ch. <a>–<b> · `<DD/MM> → <DD/MM/năm>`) — <Tên Chặng>
+
+1. **Chương <a> — <Tên Chương>** *(POV: <Main>)*
+    - *Beats:* <beat 1> → <beat 2> → <điểm dừng / câu móc>
+2. **Chương <a+1> — <Tên Chương>** *(POV: <Main>)*
+    - *Beats:* 
+3. **Chương <a+2> — <Tên Chương>** *(POV: <nhân vật khác> · Interlude)*
+    - *Beats:* 
+
+## Chặng 2 (Ch. <c>–<d> · `<DD/MM> → <DD/MM/năm>`) — <Tên Chặng>
+
+1. **Chương <c> — <Tên Chương>** *(POV: <Main>)*
+    - *Beats:* 
+
+## Chặng 3 (Ch. <e>–<f>) — <Tên Chặng>
+
+## Chặng 4 (Ch. <g>–<b>) — <Tên Chặng · Cao trào đóng Hồi>
