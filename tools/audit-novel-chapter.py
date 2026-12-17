@@ -222,6 +222,8 @@ BASE_GENERIC_CONFIG: dict[str, Any] = {
         "maxExactMinuteClocks": -1,
         "maxDialogueCalendarDates": -1,
         "maxBodyCalendarDates": -1,
+        "minDialogueRatioPct": 0,
+        "dialogueCheckFromChapter": 1,
         "crutchCaps": {},
         "endingMoralizePatterns": list(COMMON_ENDING_MORALIZE),
     },
@@ -825,6 +827,13 @@ def audit_chapter(
                 warnings.append(f"[G13 · Continuity Delta] Thiếu mục kết nối ({' / '.join(any_of[:3])}...)")
 
     stats = compute_chapter_stats(body, cfg)
+    min_dlg_pct = float(style_cfg.get("minDialogueRatioPct", 0))
+    dlg_from_ch = int(style_cfg.get("dialogueCheckFromChapter", 1))
+    if min_dlg_pct > 0 and ch_num >= dlg_from_ch and stats["dialogueRatioPct"] < min_dlg_pct:
+        warnings.append(
+            f"[G12 · Thiếu thoại] Tỉ lệ đối thoại {stats['dialogueRatioPct']}% < {min_dlg_pct:.0f}% "
+            "(tránh đối đầu câm hoặc tả cảnh lặp máy móc; bỏ qua nếu là chương solo 1 nhân vật)"
+        )
     return {
         "file": path.name,
         "volume": vol,
