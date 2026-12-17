@@ -192,7 +192,10 @@ BASE_GENERIC_CONFIG: dict[str, Any] = {
         "forbidStraightQuotes": True,
         "forbidEnglishCommaQuote": True,
         "forbidSlash": True,
+        "forbidMiddleDot": True,
+        "forbidEnglishSfx": True,
         "forbidAsciiEllipsis": True,
+        "forbidAsterisk": True,
         "checkSpacing": True,
         "checkProperNounItalics": True,
         "allowedItalics": [],
@@ -474,7 +477,18 @@ def audit_chapter(
     body_lines = body.splitlines()
     for line_no, raw_line in enumerate(body_lines, start=2):
         s = raw_line.strip()
-        if not s or s.startswith("#") or s in ("---", "***", "* * *"):
+        if s == "---":
+            errors.append(
+                f"[G2 · Ngắt cảnh · L{line_no}] Dùng '---' giữa thân chương — hãy bỏ dòng ký tự, chỉ dùng dòng trống + câu neo thời gian/không gian (vạch '---' chỉ dành ngăn khối Continuity Delta)"
+            )
+            continue
+        if s in ("***", "* * *"):
+            if tts_cfg.get("forbidAsterisk", True):
+                errors.append(
+                    f"[G2 · Ngắt cảnh · L{line_no}] Dùng '{s}' chứa dấu '*' trong thân chương (TTS sẽ đọc thành 'sao') — hãy bỏ dòng ký tự, chỉ dùng dòng trống + câu neo thời gian/không gian"
+                )
+            continue
+        if not s or s.startswith("#"):
             continue
         check_s = s[1:].strip() if s.startswith(">") else s
         if not check_s:
@@ -489,8 +503,20 @@ def audit_chapter(
             errors.append(f"[G2 · Markdown · L{line_no}] Còn backtick '`' trong văn xuôi")
         if tts_cfg.get("forbidSlash", True) and "/" in check_s:
             errors.append(f"[G2 · TTS · L{line_no}] Còn dấu '/' trong văn xuôi: {check_s[:90]}")
+        if tts_cfg.get("forbidMiddleDot", True) and "·" in check_s:
+            errors.append(f"[G2 · TTS · L{line_no}] Còn dấu chấm giữa '·' kiểu bảng ghi chú hậu trường: {check_s[:90]}")
         if tts_cfg.get("forbidStraightQuotes", True) and '"' in check_s:
             errors.append(f"[G2 · TTS · L{line_no}] Còn ngoặc kép thẳng '\"' thay vì “...”")
+        if tts_cfg.get("forbidSingleQuotes", False) and re.search(r"['‘][^'’\n]{3,80}['’]", check_s):
+            errors.append(f"[G2 · TTS · L{line_no}] Còn cụm bọc dấu nháy đơn trong thân chương: {check_s[:90]}")
+        if tts_cfg.get("forbidParentheses", False):
+            m_par = re.search(r"\([^)\n]{2,160}\)", check_s)
+            if m_par:
+                errors.append(f"[G2 · Ghi chú ngoặc đơn · L{line_no}] Còn chú thích ngoặc đơn '{m_par.group(0)[:70]}' trong thân truyện")
+        if tts_cfg.get("forbidEnglishSfx", True):
+            m_sfx = re.search(r"\b(?:WEE-OOO|BANG|BOOM|CLICK|BEEP|BUZZ|ZAP)\b", check_s)
+            if m_sfx:
+                errors.append(f"[G2 · Tượng thanh ngoại · L{line_no}] Tượng thanh tiếng Anh '{m_sfx.group(0)}' trong văn tiếng Việt")
         if dialogue_style == "quotes" and tts_cfg.get("forbidEnglishCommaQuote", True) and ",”" in check_s:
             warnings.append(
                 f"[G2 · TTS · L{line_no}] Dấu phẩy đóng ngoặc kép kiểu dịch tiếng Anh ',”' — hãy kết câu bằng dấu chấm/hỏi/than rồi tách Action Beat thuần Việt"
@@ -504,15 +530,19 @@ def audit_chapter(
                 warnings.append(f"[G2 · Spacing · L{line_no}] Khoảng trắng thừa sát trong ngoặc kép “...”")
             if re.search(r"\s+[,.;?!]", check_s):
                 warnings.append(f"[G2 · Spacing · L{line_no}] Khoảng trắng thừa trước dấu câu")
-        stripped_italics = re.sub(r"\*[^*]+\*", "", check_s)
-        if "*" in stripped_italics:
-            errors.append(f"[G2 · Markdown · L{line_no}] Còn dấu '*' lẻ chưa đóng: {check_s[:90]}")
+        if tts_cfg.get("forbidAsterisk", True):
+            if "*" in check_s and "**" not in check_s:
+                errors.append(f"[G2 · TTS · L{line_no}] Còn dấu '*' trong thân chương (TTS sẽ đọc thành 'sao'): {check_s[:90]}")
+        else:
+            stripped_italics = re.sub(r"\*[^*]+\*", "", check_s)
+            if "*" in stripped_italics:
+                errors.append(f"[G2 · Markdown · L{line_no}] Còn dấu '*' lẻ chưa đóng: {check_s[:90]}")
         plain = re.sub(r"[*_`]+$", "", check_s).rstrip()
         if plain and not plain.endswith(VALID_TTS_ENDINGS):
             errors.append(f"[G2 · TTS · L{line_no}] Thiếu dấu ngắt câu cuối dòng (kết bằng {plain[-12:]!r})")
 
-    # --- GATE 3: Suspicious proper-noun italics check ---
-    if tts_cfg.get("checkProperNounItalics", True):
+    # --- GATE 3: Suspicious proper-noun italics check (only when forbidAsterisk is False) ---
+    if not tts_cfg.get("forbidAsterisk", True) and tts_cfg.get("checkProperNounItalics", True):
         allowed_it = {x.lower() for x in tts_cfg.get("allowedItalics", [])}
         body_nb = re.sub(r"^\* \* \*$", "", body, flags=re.M)
         for m in re.finditer(r"\*([^*]+)\*", body_nb):

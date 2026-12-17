@@ -593,29 +593,29 @@ def build_framing_instructions(framing: dict) -> str:
     if mode == "standalone":
         return (
             "**CẤU TRÚC KHUNG 3 PHẦN BẮT BUỘC (HỒ SƠ ĐỘC LẬP 1 CHƯƠNG):**\n"
-            "1. **Lời Dẫn Lưu Trữ (`180–320` chữ):** Viết bằng khối trích dẫn `> ...` ngay dưới tiêu đề H1 (giọng Ngôi 1 của Người Lưu Trữ Tầng B — điềm tĩnh, chừng mực; dùng văn xuôi thuần Việt gọn sạch kiểu `> Hồ sơ số XX, Ngăn Y — Tên Ngăn.`; **CẤM** dấu chấm giữa `·`, ngoặc đơn `(...)`, nháy đơn `'...'`, ký hiệu `&`, dấu `/` hay ngày tháng số `DD/MM/YYYY`; KHÔNG in nghiêng tên riêng; giới thiệu mã hồ sơ, nguồn tư liệu, bút phê nếu có).\n"
-            "2. Dòng ngăn cách độc lập `* * *`.\n"
+            "1. **Lời Dẫn Lưu Trữ (`180–320` chữ):** Viết bằng khối trích dẫn `> ...` ngay dưới tiêu đề H1 (giọng Ngôi 1 của Người Lưu Trữ Tầng B — điềm tĩnh, chừng mực; dùng văn xuôi thuần Việt gọn sạch kiểu `> Hồ sơ số XX, Ngăn Y — Tên Ngăn.`; **CẤM** mọi dấu `*`, dấu chấm giữa `·`, ngoặc đơn `(...)`, nháy đơn `'...'`, ký hiệu `&`, dấu `/` hay ngày tháng số `DD/MM/YYYY`; giới thiệu mã hồ sơ, nguồn tư liệu, bút phê nếu có).\n"
+            "2. Tách sang phần tiếp theo bằng **dòng trống chuyển đoạn** (**TUYỆT ĐỐI CẤM** dùng `* * *`, `***` hay `---`).\n"
             "3. **Thân Truyện Độc Lập (phần trọng tâm):** Giọng kể/bối cảnh/thời đại riêng hoàn toàn của nhân chứng hoặc câu chuyện Tầng A. Tuyệt đối KHÔNG để Người Lưu Trữ Tầng B nhảy ngang bình luận phá nhịp giữa thân truyện. Kết trọn vẹn câu chuyện với dư âm lạnh gáy/ám ảnh.\n"
-            "4. Dòng ngăn cách độc lập `* * *`.\n"
-            "5. **Ghi Chú Hậu Kiểm (`150–280` chữ):** Viết bằng văn xuôi thường (KHÔNG bọc `*(...)*` in nghiêng toàn đoạn để tránh lỗi G2 dấu câu/tên riêng), mở đầu tự nhiên bằng dòng `Ghi chú hậu kiểm — ...` (tránh lặp ngày lịch số quá giới hạn config). Kiểm chứng báo cũ/sổ điền dã, lướt Cross-Link cực nhẹ (1–2 câu nếu dàn khung yêu cầu), và khép bằng một dư âm/Plot Twist Cameo gọn lạnh (nếu dàn khung có) — tuyệt đối KHÔNG giảng giải cơ chế siêu nhiên và KHÔNG chất đống lời nguyền nặng nề lên Người Lưu Trữ."
+            "4. Tách sang Lời Bạt bằng **dòng trống chuyển đoạn** (KHÔNG dùng `* * *` hay `---`).\n"
+            "5. **Ghi Chú Hậu Kiểm (`150–280` chữ):** Viết bằng văn xuôi thường (KHÔNG dùng bất kỳ dấu `*` nào), mở đầu tự nhiên bằng dòng `Ghi chú hậu kiểm — ...` (tránh lặp ngày lịch số quá giới hạn config). Kiểm chứng báo cũ/sổ điền dã, lướt Cross-Link cực nhẹ (1–2 câu nếu dàn khung yêu cầu), và khép bằng một dư âm/Plot Twist Cameo gọn lạnh (nếu dàn khung có) — tuyệt đối KHÔNG giảng giải cơ chế siêu nhiên và KHÔNG chất đống lời nguyền nặng nề lên Người Lưu Trữ."
         )
     if mode == "open":
         return (
             "**CẤU TRÚC KHUNG 2 PHẦN BẮT BUỘC (CHƯƠNG MỞ HỒ SƠ NHIỀU CHƯƠNG):**\n"
-            "1. **Lời Dẫn Lưu Trữ (`180–300` chữ):** Viết bằng khối trích dẫn `> ...` ngay dưới tiêu đề H1 (giọng Ngôi 1 Tầng B; dòng mở gọn sạch kiểu `> Hồ sơ số XX, Ngăn Y — Tên Ngăn.`, **CẤM** dấu `·`, `(...)`, `'...'`, `&`, `/`).\n"
-            "2. Dòng ngăn cách độc lập `* * *`.\n"
+            "1. **Lời Dẫn Lưu Trữ (`180–300` chữ):** Viết bằng khối trích dẫn `> ...` ngay dưới tiêu đề H1 (giọng Ngôi 1 Tầng B; dòng mở gọn sạch kiểu `> Hồ sơ số XX, Ngăn Y — Tên Ngăn.`, **CẤM** dấu `*`, `·`, `(...)`, `'...'`, `&`, `/`).\n"
+            "2. Tách sang Thân Truyện bằng **dòng trống chuyển đoạn** (**TUYỆT ĐỐI CẤM** dùng `* * *`, `***` hay `---`).\n"
             "3. **Thân Truyện Phần 1:** Dựng trọn vẹn bối cảnh thời đại Tầng A và đẩy căng thẳng tới đúng ĐIỂM DỪNG CỨNG (cliffhanger sắc). **TUYỆT ĐỐI KHÔNG** viết Ghi Chú Hậu Kiểm / Lời Bạt ở cuối chương này!"
         )
     if mode == "close":
         return (
             "**CẤU TRÚC KHUNG 2 PHẦN BẮT BUỘC (CHƯƠNG KHÉP HỒ SƠ NHIỀU CHƯƠNG):**\n"
             "1. **Thân Truyện Phần Kết:** Mở thẳng vào mạch chuyện đang bỏ ngỏ từ chương trước (**TUYỆT ĐỐI KHÔNG** chèn Lời Dẫn Lưu Trữ `> ...` ở đầu chương!), đưa hồ sơ đến cao trào và kết cục trọn vẹn.\n"
-            "2. Dòng ngăn cách độc lập `* * *`.\n"
-            "3. **Ghi Chú Hậu Kiểm (`150–280` chữ):** Văn xuôi thường (KHÔNG bọc in nghiêng cả đoạn), đối chiếu tư liệu/Cross-Links nhẹ và dư âm/Plot Twist Cameo gọn lạnh — không giảng giải luật siêu nhiên."
+            "2. Tách sang Lời Bạt bằng **dòng trống chuyển đoạn** (**TUYỆT ĐỐI CẤM** dùng `* * *`, `***` hay `---`).\n"
+            "3. **Ghi Chú Hậu Kiểm (`150–280` chữ):** Văn xuôi thường mở đầu bằng `Ghi chú hậu kiểm — ...` (KHÔNG dùng bất kỳ dấu `*` nào), đối chiếu tư liệu/Cross-Links nhẹ và dư âm/Plot Twist Cameo gọn lạnh — không giảng giải luật siêu nhiên."
         )
     return (
         "**CẤU TRÚC CHƯƠNG GIỮA HỒ SƠ NHIỀU CHƯƠNG:**\n"
-        "- Viết **Thân Truyện thuần túy**, nối thẳng mạch đang dang dở từ chương trước và dừng chính xác ở ĐIỂM DỪNG CỨNG.\n"
+        "- Viết **Thân Truyện thuần túy**, nối thẳng mạch đang dang dở từ chương trước và dừng chính xác ở ĐIỂM DỪNG CỨNG (KHÔNG dùng `* * *` hay bất kỳ dấu `*` nào).\n"
         "- **TUYỆT ĐỐI KHÔNG** chèn Lời Dẫn Lưu Trữ `> ...` ở đầu chương và **TUYỆT ĐỐI KHÔNG** chèn Ghi Chú Hậu Kiểm ở cuối chương."
     )
 
@@ -644,34 +644,36 @@ def extra_local_lint(
             f"hãy cắt gọn mượt về {min_w}–{target_max_w - 30} chữ)."
         )
 
-    dividers = re.findall(r"(?m)^\s*\*\s*\*\s*\*\s*$", body_no_h1)
-    first_nonempty = next((ln.strip() for ln in body_no_h1.splitlines() if ln.strip()), "")
+    non_empty_lines = [ln.strip() for ln in body_no_h1.splitlines() if ln.strip()]
+    first_nonempty = non_empty_lines[0] if non_empty_lines else ""
     has_blockquote_intro = first_nonempty.startswith(">")
+    has_story_body = any(not ln.startswith(">") for ln in non_empty_lines)
+    has_outro_heading = bool(re.search(r"(?im)^ghi\s+chú\s+hậu\s+kiểm\b", body_no_h1))
 
     if framing["needs_intro"] and not has_blockquote_intro:
         findings.append(
             "[LOCAL · Khung Lời Dẫn] Chương mở Hồ Sơ thiếu khối trích dẫn `> ...` (Lời Dẫn Lưu Trữ) ngay sau tiêu đề H1."
         )
+    if framing["needs_intro"] and not has_story_body:
+        findings.append(
+            "[LOCAL · Khung Lưu Trữ] Thiếu phần Thân Truyện Độc Lập (văn xuôi thường, không bắt đầu bằng `>`) sau khối Lời Dẫn."
+        )
     if (not framing["needs_intro"]) and has_blockquote_intro:
         findings.append(
             "[LOCAL · Khung Lời Dẫn] Chương giữa/khép Hồ Sơ KHÔNG được mở đầu bằng khối Lời Dẫn `> ...`."
         )
-    if framing["is_standalone"] and len(dividers) < 2:
+    if framing["needs_outro"] and not has_outro_heading:
         findings.append(
-            f"[LOCAL · Khung 3 Phần] Hồ Sơ độc lập 1 chương cần ít nhất 2 dòng ngăn `* * *` "
-            f"(Lời Dẫn → `* * *` → Thân Truyện → `* * *` → Ghi Chú Hậu Kiểm); hiện chỉ có {len(dividers)}."
+            "[LOCAL · Khung Lời Bạt] Chương khép Hồ Sơ cần có đoạn mở đầu bằng `Ghi chú hậu kiểm — ...` (tách bằng dòng trống, không dùng `* * *` hay in nghiêng `*...*`)."
         )
-    elif (framing["needs_intro"] or framing["needs_outro"]) and len(dividers) < 1:
+    if (not framing["needs_outro"]) and has_outro_heading:
         findings.append(
-            "[LOCAL · Khung Lưu Trữ] Thiếu dòng ngăn cách `* * *` giữa phần Khung Lưu Trữ (Tầng B) và Thân Truyện (Tầng A)."
+            "[LOCAL · Khung Lời Bạt] Chương mở/giữa Hồ Sơ nhiều chương KHÔNG được chèn đoạn `Ghi chú hậu kiểm` ở cuối."
         )
-    if framing["needs_outro"]:
-        tail_after_last_div = re.split(r"(?m)^\s*\*\s*\*\s*\*\s*$", body_no_h1)[-1].strip()
-        if tail_after_last_div.startswith("*(") or tail_after_last_div.startswith("*Ghi chú"):
-            findings.append(
-                "[LOCAL · Định dạng Lời Bạt] Không bọc Ghi Chú Hậu Kiểm trong chữ in nghiêng `*...*` "
-                "(dễ kích hoạt lỗi G2 in nghiêng tên riêng & thiếu dấu chấm cuối dòng) — viết bằng văn xuôi thường."
-            )
+    if "*" in body_no_h1:
+        findings.append(
+            "[LOCAL · Sạch dấu sao TTS] Còn ký tự `*` trong thân chương (cấm sạch `*...*`, `**...**`, `* * *` để TTS đọc file `.md` không đọc thành 'sao')."
+        )
 
     for m in re.finditer(r"“[^”\n]*\(tháng\s+[^)]+\)[^”\n]*”", body):
         findings.append(
@@ -996,7 +998,7 @@ async def write_anthology_phase1(
    - Cross-Links (nếu dàn khung có) chỉ lướt tự nhiên 1–2 câu như hạt bụi cho độc giả tinh mắt tự ghép.
    - Plot Twist Cameo ở cuối Lời Bạt (nếu có): cực gọn, lạnh gáy, bỏ ngỏ tinh tế (1–3 câu), KHÔNG chất đống lời nguyền nặng nề lên Người Lưu Trữ.
 5. **Xưng hô & Ngoại hình bất biến:** {pronoun_rule} Khớp tuyệt đối trái/phải mọi vết sẹo, nốt ruồi, vết bớt, tay thuận trong Sổ Cái Mục 3.
-6. **Vệ sinh TTS, Chuẩn Viết Hoa & Cú pháp thuần Việt:** Ngoặc kép cong `“...”`, dấu ba chấm `…`, **CẤM** dấu phẩy đóng ngoặc kiểu tiếng Anh `,”`, **CẤM** dấu `/`, `·`, `&`, ngoặc đơn `(...)`, nháy đơn `'...'`, `...` ASCII, vạch `---` giữa thân chương (chỉ dùng `* * *`), tượng thanh tiếng Anh viết hoa, phá tường thứ 4 (`Quyển Một/Hai`), `*Tên Riêng*`, `**bold**` hay `` `code` `` trong thân chương; **chỉ viết hoa danh từ riêng chuẩn tiếng Việt** (cấm Title Case kiểu skill game cho khái niệm chung); kiềm chế `! <= 30`, `!! <= 3`, `lập tức <= 5`; tránh lặp tên riêng/biệt danh đụng từ thường cùng vế câu, tránh mâu thuẫn cảm giác–nhiệt độ nội câu, tránh từ láy trùng âm đôi vấp TTS (`đều đều`, `rào rào`, `ngà ngà`, `là là`, `keng keng`), sạch 100% Danh sách Đen (`không chỉ... mà còn`, `một cách `, `chạy dọc sống lưng`, `lạnh sống lưng`, `tựa hồ`, `nhất thời`, `không khỏi`, `bất giác`, `thầm nghĩ`, `bỗng dưng`, `quả nhiên`, `đồng tử co rút mạnh`).
+6. **Vệ sinh TTS, Chuẩn Viết Hoa & Cú pháp thuần Việt:** Ngoặc kép cong `“...”`, dấu ba chấm `…`, **CẤM** dấu phẩy đóng ngoặc kiểu tiếng Anh `,”`, **CẤM TUYỆT ĐỐI mọi dấu `*`** (`*in nghiêng*`, `**bold**`, `* * *` — chuyển cảnh chỉ dùng dòng trống + câu neo thời gian/không gian để TTS không đọc thành "sao"), **CẤM** dấu `/`, `·`, `&`, ngoặc đơn `(...)`, nháy đơn `'...'`, `...` ASCII, vạch `---` giữa thân chương, tượng thanh tiếng Anh viết hoa, phá tường thứ 4 (`Quyển Một/Hai`), hay `` `code` `` trong thân chương; **chỉ viết hoa danh từ riêng chuẩn tiếng Việt** (cấm Title Case kiểu skill game cho khái niệm chung); kiềm chế `! <= 30`, `!! <= 3`, `lập tức <= 5`; tránh lặp tên riêng/biệt danh đụng từ thường cùng vế câu, tránh mâu thuẫn cảm giác–nhiệt độ nội câu, tránh từ láy trùng âm đôi vấp TTS (`đều đều`, `rào rào`, `ngà ngà`, `là là`, `keng keng`), sạch 100% Danh sách Đen (`không chỉ... mà còn`, `một cách `, `chạy dọc sống lưng`, `lạnh sống lưng`, `tựa hồ`, `nhất thời`, `không khỏi`, `bất giác`, `thầm nghĩ`, `bỗng dưng`, `quả nhiên`, `đồng tử co rút mạnh`).
 7. **Khóa ngày–giờ 3 tầng:** `0` ngày lịch số trong thoại; hạn chế tối đa ngày lịch số dạng `DD/MM/YYYY` và giờ phút lẻ trong thân chương (diễn bằng chữ thuần Việt như `tháng Tám năm chín mốt`, `nửa đêm`, `ba tháng sau`…).
 8. **Khối `## Continuity Delta` chuẩn Anthology cuối file:**
    - Ngăn bằng dòng `---` rồi `## Continuity Delta` gồm đúng 4 gạch đầu dòng:
@@ -1098,8 +1100,8 @@ CHỈ trả về `passed: true` khi thực sự sạch 0 lỗi P0 và 0 lỗi P1
 
 Bỏ qua phân tích logic lịch sử đa tầng (đã có Critic Logic xử lý song song) — dồn 100% tập trung vào **4 trục Văn Phong Anthology**:
 1. **Cấu Trúc Khung Lưu Trữ & Vệ Sinh Định Dạng TTS (P1):**
-   - Khớp đúng vai trò khung `{framing['mode']}` (`needs_intro={framing['needs_intro']}`, `needs_outro={framing['needs_outro']}`): Lời Dẫn dùng `> ...`, ngăn cách bằng `* * *`, Lời Bạt viết văn xuôi thường không bọc `*...*`.
-   - Sạch 100% cú pháp thoại thuần Việt (`“...”`, CẤM `,”`), CẤM in nghiêng tên riêng, CẤM dấu `/`, `·`, `&`, ngoặc đơn `(...)`, nháy đơn `'...'`, `...` ASCII, vạch `---` giữa thân chương, tượng thanh tiếng Anh, phá tường thứ 4 (`Quyển Một/Hai`); kiểm chuẩn viết hoa tiếng Việt (cấm Title Case cho danh từ thường), kiềm chế `! <= 30`, `!! <= 3`, `lập tức <= 5`; bắt lỗi lặp tên riêng đụng từ thường cùng vế câu, mâu thuẫn cảm giác–nhiệt độ nội câu và từ láy trùng âm đôi vấp TTS (`đều đều`, `rào rào`…).
+   - Khớp đúng vai trò khung `{framing['mode']}` (`needs_intro={framing['needs_intro']}`, `needs_outro={framing['needs_outro']}`): Lời Dẫn dùng `> ...`, ngăn cách phần bằng dòng trống (CẤM `* * *`), Lời Bạt mở bằng `Ghi chú hậu kiểm — ...` viết văn xuôi thường không dùng bất kỳ dấu `*` nào.
+   - Sạch 100% cú pháp thoại thuần Việt (`“...”`, CẤM `,”`), **CẤM TUYỆT ĐỐI mọi dấu `*`** (`*...*`, `**...**`, `* * *`), CẤM dấu `/`, `·`, `&`, ngoặc đơn `(...)`, nháy đơn `'...'`, `...` ASCII, vạch `---` giữa thân chương, tượng thanh tiếng Anh, phá tường thứ 4 (`Quyển Một/Hai`); kiểm chuẩn viết hoa tiếng Việt (cấm Title Case cho danh từ thường), kiềm chế `! <= 30`, `!! <= 3`, `lập tức <= 5`; bắt lỗi lặp tên riêng đụng từ thường cùng vế câu, mâu thuẫn cảm giác–nhiệt độ nội câu và từ láy trùng âm đôi vấp TTS (`đều đều`, `rào rào`…).
 2. **Phân Hóa Giọng Tầng B / Tầng A & Khóa Trượt Đại Từ (P0–P1):**
    - Giọng Tầng B (người lưu trữ điềm tĩnh, chừng mực) có tách bạch rõ với giọng Tầng A (khẩu khí địa phương/nhân chứng riêng của Hồ Sơ này) không?
    - {pronoun_rule} Soi CỰC KỸ từng đoạn hội thoại để bắt lỗi **trượt đại từ giữa chừng**!

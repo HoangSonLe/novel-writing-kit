@@ -109,7 +109,7 @@ Vì mục tiêu đường dài là **đủ chuẩn chuyển thể phim điện �
 
 ### Thiết Luật 7 — Cấu trúc đối lập & nhịp cắt điện ảnh
 - **Tầng song tuyến (70/30):** Main ~70–80% + một Rival đối lập ~20–30% qua các chương *Interlude POV* đặt đúng điểm nút va chạm. Không chia 50/50 làm loãng tuyến chính.
-- **Tầng cảnh cắt nhân vật phụ:** trung bình **1 cảnh 300–600 chữ mỗi 4–7 chương**, tách bằng `* * *`, **không có mặt Main**, chiếu thẳng vào phòng kín của phản diện/nhân vật phụ. Diệt lỗi "tình cờ nghe lỏm", tạo *dramatic irony*. Luật chi tiết: Skill §I.2.
+- **Tầng cảnh cắt nhân vật phụ:** trung bình **1 cảnh 300–600 chữ mỗi 4–7 chương**, tách bằng **dòng trống chuyển đoạn + câu neo không gian–thời gian** (không dùng `* * *` hay `---`), **không có mặt Main**, chiếu thẳng vào phòng kín của phản diện/nhân vật phụ. Diệt lỗi "tình cờ nghe lỏm", tạo *dramatic irony*. Luật chi tiết: Skill §I.2.
 - **Cách ly tri thức:** quay về Main thì Main không biết điều khán giả vừa xem, trừ khi tự nhặt được dấu vết.
 
 | ✅ Nên | ❌ Tránh |

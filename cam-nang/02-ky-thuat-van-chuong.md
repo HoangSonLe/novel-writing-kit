@@ -14,8 +14,8 @@ Chuẩn này tối ưu cho đọc trên điện thoại và **đọc bằng gi�
 | **Dấu ba chấm** | Dùng ký tự `…`, không gõ ba dấu chấm rời. | `forbidAsciiEllipsis` |
 | **Dấu gạch chéo** | Cấm `/` trong thân chương (TTS đọc thành "trên"). | `forbidSlash` |
 | **Ngày tháng** | Nếu buộc phải nêu (trích công văn, đại lễ) thì viết bằng chữ; cấm `12/3`, cấm chữ số Ả Rập cho ngày tháng trong thân chương. Sổ Cái và `Continuity Delta` mới dùng dạng số `DD/MM/năm`. | `style.max*` (Mục 3.3) |
-| **Markdown thừa** | Trong thân chương: **cấm** `*...*` bọc tên riêng, địa danh, tổ chức, chức danh (viết hoa là đủ); **cấm** `**đậm**` và `` `backtick` ``. In nghiêng chỉ cho: tượng thanh ngắn, suy nghĩ nội tâm cần tách, câu kinh văn hoặc văn bản trích dẫn. | `checkProperNounItalics`, `allowedItalics` |
-| **Ngắt cảnh** | Đổi thời điểm hoặc địa điểm trong chương: dùng dòng `* * *` rồi một câu neo không gian–thời gian. | — |
+| **Markdown & ký tự hậu trường** | Trong thân chương: **cấm tuyệt đối dấu `*` ở mọi hình thức** — cấm `*in nghiêng*` (kể cả tượng thanh, trích dẫn, suy nghĩ nội tâm hay tên riêng — viết văn xuôi trần thuần Việt để TTS đọc file `.md` không bị đọc thành *"sao ... sao"*), cấm `**đậm**`, cấm dòng `* * *` / `***`, cấm `` `backtick` ``, dấu chấm giữa `·`, nháy đơn `'...'`, ngoặc đơn chú thích kiểu hậu trường `(còn X mũi tên)`, tượng thanh tiếng Anh IN HOA (`WEE-OOO`, `BANG`) và **cấm phá bức tường thứ 4** gọi `"Quyển Một/Hai"` trong thân văn. | `forbidAsterisk`, `forbidMiddleDot`, `forbidSingleQuotes`, `forbidParentheses`, `forbidEnglishSfx`, `forbidFourthWall` |
+| **Ngắt cảnh** | Đổi thời điểm hoặc địa điểm trong chương: dùng **dòng trống chuyển đoạn kết hợp câu neo không gian–thời gian rõ ràng ở đầu cảnh mới**. **Cấm** dùng `* * *`, `***` hay `---` giữa thân chương (`---` chỉ dành ngăn khối `Continuity Delta`). | Cổng `G2 · Ngắt cảnh` |
 | **Nối mạch N → N+1** | Chương sau bắt tiếp trực tiếp hậu quả hoặc hành động cuối chương trước. Cấm nhảy cóc bỏ qua bước chuẩn bị, trao đồ, kiểm tra an toàn diễn ra "ngoài màn hình". | Tinh đọc tay |
 | **Tên chương** | 3–6 chữ, giàu hình ảnh hoặc không khí, không ghép hai vế bằng `&` hay `/`, không lộ trước bước ngoặt. | `length.titleMinWords`, `titleMaxWords`, `forbidTitleChars` |
 | **Độ dài** | Chốt một **khoảng linh hoạt** theo nhịp cảnh (ví dụ `2.000–3.500` chữ); chương hành động/đối đầu tốc độ cao kết đẹp ở `2.200–2.600` chữ — **tuyệt đối cấm vẽ thêm tả cảnh lặp hay chi tiết thừa chỉ để cố chạm mốc chữ** (*Zero Padding for Word-Count*). | `length.minWords`, `maxWords` |
@@ -110,7 +110,7 @@ Nguồn chuẩn: [Skill §I–III](../skills/sang-tac-va-bien-tap-tieu-thuyet.md
 | Kỹ thuật | Một câu nhớ | Lỗi điển hình nó chữa |
 | :--- | :--- | :--- |
 | **Bung cảnh (*Scene Expansion*)** | Một beat dàn ý = một cảnh sống có không gian, ma sát, thoại, hậu quả. | Chương đọc như tóm tắt kịch bản. |
-| **Cách ly POV + cắt cảnh song song** | Nhân vật chỉ biết những gì POV của họ đã thấy; cắt cảnh phụ (300–600 chữ, tách bằng `* * *`) cho độc giả biết trước nhưng nhân vật thì không. | Main "tình cờ nghe lỏm"; nhân vật biết điều chưa ai nói. |
+| **Cách ly POV + cắt cảnh song song** | Nhân vật chỉ biết những gì POV của họ đã thấy; cắt cảnh phụ (300–600 chữ, tách bằng dòng trống + câu neo thời gian/không gian) cho độc giả biết trước nhưng nhân vật thì không. | Main "tình cờ nghe lỏm"; nhân vật biết điều chưa ai nói. |
 | **Zero Idiot-Ball** | Mọi đối thủ hành động tối ưu trong giới hạn thông tin, nỗi sợ, lòng tham, cái tôi của họ. | Phản diện ngu để Main thắng. |
 | **Cliffhanger có kiểm soát** | Dừng đúng beat cuối dàn ý; móc câu bằng hành động hoặc thông tin, không bằng lời tiên tri. | Chương lố sang beat của chương sau; câu kết răn dạy. |
 | **Dừng hỏi theo ngưỡng** | Chỉ hỏi tác giả khi gãy khung sườn; chi tiết vặt thì tự quyết theo canon rồi đồng bộ ngược dàn khung. | Hỏi lặt vặt; hoặc tự lấp liếm lỗ cấu trúc. |

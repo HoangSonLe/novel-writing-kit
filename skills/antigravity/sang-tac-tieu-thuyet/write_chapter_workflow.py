@@ -462,7 +462,7 @@ async def write_chapter_phase1(
 
 ### Yêu cầu kỹ thuật bắt buộc trước khi gọi `finish`
 1. Độ dài thân chương + H1: khóa chặt trong khoảng **{min_w}–{soft_max_w - 20} chữ** (tuyệt đối KHÔNG vượt quá {soft_max_w} chữ; không viết lan man, không tóm tắt tua nhanh dàn ý, dừng chính xác ở ĐIỂM DỪNG CỨNG — cấm lấn sang chương sau).
-2. Thoại thuần Việt 100% dùng ngoặc kép cong `“...”`, dấu ba chấm `…`, KHÔNG dùng dấu `/` trong thân chương, KHÔNG in nghiêng tên riêng (`*Tên Riêng*`), KHÔNG dùng `**bold**` hay `` `code` `` trong thân chương.
+2. Thoại thuần Việt 100% dùng ngoặc kép cong `“...”`, dấu ba chấm `…`, KHÔNG dùng dấu `/` trong thân chương, **CẤM TUYỆT ĐỐI mọi dấu `*` trong thân chương** (cấm `*in nghiêng*`, `**bold**`, `* * *` để TTS không đọc thành "sao" — chuyển cảnh chỉ dùng dòng trống + câu neo thời gian/không gian), KHÔNG dùng `---` giữa thân chương hay `` `code` `` trong thân chương.
 {era_rule}4. **Cấm tuyệt đối `(tháng ...)` trong lời thoại `“...”`:** Trong thoại chỉ nói tự nhiên (`tháng một`, `tháng tư`, `hồi đầu năm`, `mấy hôm trước`), CHỈ mở ngoặc chú thích `(tháng ...)` ở văn kể khi dùng tên tháng dân gian.
 5. **Cách ly POV & Tri thức tuyệt đối (Zero Knowledge Leak):** Soát từng chi tiết trong suy nghĩ và lời thoại của từng nhân vật — một nhân vật CHỈ được nhắc những gì chính người đó trực tiếp thấy hoặc được báo cáo trong canon (tuyệt đối không để nhân vật A vô tình biết vật phẩm/vết tích/bí mật chỉ nhân vật B biết).
 6. **Hình học không gian, thời gian & hành động thực tế (Zero Freeze-Time):** Cấm để địch "đứng hình chờ Main nhặt đồ"; mọi lối vào/ra, vị trí dây thừng/cửa/vật cản, thương tích, nhịp thời gian khớp 100% giữa các chương liền kề.
