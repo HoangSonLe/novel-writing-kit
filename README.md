@@ -214,7 +214,7 @@ python3 tools/build-novel-ebook.py --project novels/01-ten-bo --author "Bút Dan
 | **9** | Khóa bất biến ngoại hình nhân vật (trái–phải mắt/tay/sẹo) & chống trùng âm tên gọi khi nghe TTS |
 | **10** | Luật bối cảnh (giới nghiêm, ràng buộc chặng) & tính đơn điệu dòng thời gian (không nhảy lùi ngày) |
 | **11** | Kiểm toán tồn kho tài nguyên liên chương (`Ch. N-1 → N` qua `Continuity Delta`) |
-| **12** | Nhịp văn học & chống lặp nạng từ (tường chữ quá dài, mở đoạn lặp, khóa ngày–giờ 3 tầng, chống lặp kính ngữ, thiếu thoại `< 18%` & lặp thước đo bước chân `> 6`) |
+| **12** | Nhịp văn học & chống lặp nạng từ (tường chữ quá dài, mở đoạn lặp, khóa ngày–giờ 3 tầng, chống lặp kính ngữ, cảnh báo thiếu thoại `< 10%` có miễn trừ phục kích/đấu tốc độ cao & lặp thước đo bước chân `> 6`) |
 | **13** | Cấu trúc `Continuity Delta`, trần 260 dòng Sổ Cái Nóng `O(1)` & đối chiếu đồng bộ `--sync-check` |
 | **14** | Kiểm toán dàn khung tương lai (`--audit-outline` trên `dan-khung-*.md` & `lo-trinh-cac-arc.md`) |
 

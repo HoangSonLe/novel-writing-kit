@@ -222,7 +222,7 @@ BASE_GENERIC_CONFIG: dict[str, Any] = {
         "maxExactMinuteClocks": -1,
         "maxDialogueCalendarDates": -1,
         "maxBodyCalendarDates": -1,
-        "minDialogueRatioPct": 18,
+        "minDialogueRatioPct": 10,
         "dialogueCheckFromChapter": 1,
         "maxStepDistanceMentions": 6,
         "stepCheckFromChapter": 1,
@@ -834,7 +834,7 @@ def audit_chapter(
     if min_dlg_pct > 0 and ch_num >= dlg_from_ch and stats["dialogueRatioPct"] < min_dlg_pct:
         warnings.append(
             f"[G12 · Thiếu thoại] Tỉ lệ đối thoại {stats['dialogueRatioPct']}% < {min_dlg_pct:.0f}% "
-            "(tránh đối đầu câm hoặc tả cảnh lặp máy móc; bỏ qua nếu là chương solo 1 nhân vật)"
+            "(chỉ kiểm tra chống chương câm kéo chữ bất thường; miễn trừ hoàn toàn với chương solo, phục kích bất ngờ hoặc giao chiến tốc độ cao cần giữ áp lực câm — tuyệt đối không nhét thoại cà khịa giữa trận)"
         )
     max_step_mentions = int(style_cfg.get("maxStepDistanceMentions", 0))
     step_from_ch = int(style_cfg.get("stepCheckFromChapter", 1))
