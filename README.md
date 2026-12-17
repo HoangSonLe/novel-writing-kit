@@ -61,9 +61,10 @@ novel-writing-kit/
 │   ├── sang-tac-va-bien-tap-tieu-thuyet.md ← Skill đầy đủ: 5 Kỷ luật vàng · Genre Switcher · Bộ lọc AI · Tự kiểm 11 điểm
 │   ├── ban-loi-nong-o1.md                  ← Bản nén ~2,4K token nạp cùng --context-pack khi viết nối tiếp
 │   └── antigravity/
-│       └── sang-tac-tieu-thuyet/          ← Skill + Pipeline Vùng Xanh v2.0 đa-model cho Antigravity (`run_workflow`)
+│       └── sang-tac-tieu-thuyet/          ← Skill + 2 Pipeline đa-model cho Antigravity (`run_workflow`)
 │           ├── SKILL.md
-│           └── write_chapter_workflow.py
+│           ├── write_chapter_workflow.py  ← Pipeline Vùng Xanh v2.0 cho truyện dài kỳ tuyến tính
+│           └── write_anthology_workflow.py ← Pipeline Anthology v1.0 cho kho sưu tầm mở / tuyển tập hồ sơ độc lập
 ├── tools/                                 ← Công cụ Python thuần chuẩn (không cần cài thêm thư viện ngoài)
 │   ├── audit-novel-chapter.py             ← 14 cổng kiểm định · --context-pack · --audit-outline · --init-config --scaffold
 │   ├── sync-novel-chapter.py              ← Đồng bộ 0-token hậu kỳ (tien-do.json · ĐÃ VIẾT · --audit-gate · --sync-check)
@@ -240,11 +241,16 @@ Repo đã tích hợp sẵn 3 file nhập môn ở thư mục gốc (`CLAUDE.md`
   - Khi bạn nhắn *"viết tiếp chương N cho bộ 01-ten-bo"*, AI tự chạy `--context-pack` → đọc `skills/ban-loi-nong-o1.md` → viết → chạy `--latest` sửa sạch lỗi → cập nhật Sổ Cái → chạy `sync-novel-chapter.py --latest --audit-gate`.
 - **Google Antigravity (hỗ trợ Pipeline Đa-Model Tự Động Hóa Toàn Phần):**
   - Chép thư mục `skills/antigravity/sang-tac-tieu-thuyet/` vào `~/.gemini/config/skills/sang-tac-tieu-thuyet/` (Windows: `%USERPROFILE%\.gemini\config\skills\sang-tac-tieu-thuyet\`).
-  - Khi bạn nhắn *"viết tiếp 3 chương cho bộ 01-ten-bo"*, Antigravity kích hoạt `run_workflow` chạy **Pipeline Vùng Xanh v2.0**:
-    - **Pha 0 (0-token):** Python sinh `--context-pack`.
-    - **Pha 1 (`Writer · inherit`):** Model mạnh nhất viết toàn văn chương + `Continuity Delta`.
-    - **Pha 2+2B (Song song):** Chạy 14 cổng JSON + Local Lint (gồm kiểm báo cáo kỹ thuật & chẻ lẻ phần mười giây) + **2 Critic song song** (`Critic-Logic · inherit` soi POV/Hình học/Tồn kho/Zero Idiot-Ball/Anti-Truman-Show `||` `Critic-Craft · flash` soi 4 trục: từ thời đại & báo cáo kỹ thuật / thoại–xưng hô / chống sổ kế toán chế đồ / chống điểm danh đồ thừa) → gom toàn bộ lỗi vào **1 lượt sửa duy nhất** + hậu kiểm 0-token.
-    - **Pha 3 Gối Đầu (`Clerk · flash` + Sync 0-token):** Khi viết nhiều chương (`count > 1`), chạy song song đồng bộ Chương `N` với viết nháp Chương `N+1` (vẫn ghép Sổ Cái mới nhất 100% trước khi kiểm định Chương `N+1`).
+  - Khi bạn nhắn *"viết tiếp 3 chương cho bộ 01-ten-bo"*, Antigravity kích hoạt `run_workflow` chạy đúng 1 trong 2 pipeline chuyên biệt:
+    - **`write_chapter_workflow.py` (Pipeline Vùng Xanh v2.0 — Truyện dài kỳ tuyến tính):**
+      - **Pha 0 (0-token):** Python sinh `--context-pack`.
+      - **Pha 1 (`Writer · inherit`):** Model mạnh nhất viết toàn văn chương + `Continuity Delta`.
+      - **Pha 2+2B (Song song):** Chạy 14 cổng JSON + Local Lint (gồm kiểm báo cáo kỹ thuật & chẻ lẻ phần mười giây) + **2 Critic song song** (`Critic-Logic · inherit` soi POV/Hình học/Tồn kho/Zero Idiot-Ball/Anti-Truman-Show `||` `Critic-Craft · flash` soi 4 trục: từ thời đại & báo cáo kỹ thuật / thoại–xưng hô / chống sổ kế toán chế đồ / chống điểm danh đồ thừa) → gom toàn bộ lỗi vào **1 lượt sửa duy nhất** + hậu kiểm 0-token.
+      - **Pha 3 Gối Đầu (`Clerk · flash` + Sync 0-token):** Khi viết nhiều chương (`count > 1`), chạy song song đồng bộ Chương `N` với viết nháp Chương `N+1` (vẫn ghép Sổ Cái mới nhất 100% trước khi kiểm định Chương `N+1`).
+    - **`write_anthology_workflow.py` (Pipeline Anthology v1.0 — Kho sưu tầm mở / Tuyển tập hồ sơ độc lập):**
+      - Tự nhận diện vai trò khung hồ sơ (`standalone` / `open` / `middle` / `close`: *Lời Dẫn Lưu Trữ* `>` → `* * *` → *Thân Truyện Độc Lập* → `* * *` → *Ghi Chú Hậu Kiểm*), tự dò thư mục đa-layout và khóa chống lệch mốc 2 tầng (Tầng A lịch sử / Tầng B hiện tại) trong `Continuity Delta`.
+      - **2 Critic Anthology song song:** `Critic-Logic · inherit` (xác thực thời đại Tầng A, kỷ luật *Mystery Folklore* không giảng luật siêu nhiên, *Plot Twist Cameo* gọn lạnh, cách ly POV & Cross-Links) `||` `Critic-Craft · flash` (khung 3 phần, phân hóa giọng Tầng B/Tầng A, khóa trượt đại từ hội thoại, chất văn dân gian & vệ sinh TTS).
+      - **Anthology Clerk (`flash`):** Cập nhật đúng bảng lưu trữ (số Hồ Sơ/Di Chứng/Dư âm, Dòng thời gian 2 tầng, Sổ Cross-Links) và tự chốt `milestoneUpdates` khi khép trọn Hồ Sơ.
 
 ---
 

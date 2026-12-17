@@ -1,10 +1,11 @@
 ---
 name: sang-tac-tieu-thuyet
 description: >-
-  Quy trình O(1) siêu tiết kiệm token để viết tiếp chương mới, kiểm định 14 cổng,
-  đồng bộ Sổ Cái Nhất Quán / tiến độ và mở bộ tiểu thuyết mới trong Novel Writing Kit
-  (các bộ truyện đặt dưới thư mục novels/). Kích hoạt ngay khi người dùng nhờ viết
-  chương mới, viết tiếp truyện, chuốt/review chương, cập nhật Sổ Cái hoặc mở bộ mới.
+  Quy trình O(1) siêu tiết kiệm token để viết tiếp chương mới (cả truyện dài kỳ lẫn
+  kho truyện sưu tầm mở / tuyển tập hồ sơ độc lập), kiểm định 14 cổng, đồng bộ
+  Sổ Cái Nhất Quán / tiến độ và mở bộ tiểu thuyết mới trong Novel Writing Kit.
+  Kích hoạt ngay khi người dùng nhờ viết chương mới, viết hồ sơ mới, viết tiếp truyện,
+  chuốt/review chương, cập nhật Sổ Cái hoặc mở bộ mới.
 ---
 
 # Skill — Sáng Tác Tiểu Thuyết O(1) (`sang-tac-tieu-thuyet`)
@@ -15,15 +16,15 @@ Skill điều phối quy trình viết truyện `O(1)` cho **Antigravity (`run_w
 
 ---
 
-## Chế Độ 1 — Viết / Viết Tiếp Chương Mới (Làn Nhanh `O(1)` Mặc Định)
+## Chế Độ 1A — Viết / Viết Tiếp Chương Truyện Dài Kỳ (Làn Nhanh `O(1)` Mặc Định)
 
-Áp dụng khi người dùng **chỉ** yêu cầu viết hoặc viết tiếp chương mới cho bộ truyện đã có thư mục dự án trong `novels/<ten-bo>/`.
+Áp dụng cho **truyện dài kỳ tuyến tính** (huyền huyễn, quỷ bí, sci-fi, đô thị, trinh thám nối chương liên tục).
 
 - **Làn nhanh:** **CẤM** đọc full `tien-do.json`, `story-bible.md`, `so-cai-nhat-quan.md`, `dan-khung-*.md`, hay full chương cũ.
 - **Trên Antigravity (ưu tiên gọi thẳng `run_workflow`):**
   - `ScriptPath`: đường dẫn tới `write_chapter_workflow.py` (trong `~/.gemini/config/skills/sang-tac-tieu-thuyet/` hoặc `skills/antigravity/sang-tac-tieu-thuyet/` của repo)
   - `Args` (tùy chọn):
-    - `project` *(string, tùy chọn)*: tên thư mục bộ truyện trong `novels/` hoặc đường dẫn tương đối/tuyệt đối. Bỏ trống sẽ tự chọn nếu `novels/` chỉ có đúng 1 bộ.
+    - `project` *(string, tùy chọn)*: tên thư mục bộ truyện hoặc đường dẫn tương đối/tuyệt đối. Bỏ trống sẽ tự chọn nếu chỉ có đúng 1 bộ.
     - `count` *(int, mặc định `1`)*: số chương cần viết liên tiếp trong 1 lần chạy.
     - `next_chapter` *(int, tùy chọn)*: ép số chương bắt đầu (mặc định tự lấy chương mới nhất + 1).
     - `extra_notes` *(string, tùy chọn)*: ghi chú / yêu cầu riêng của tác giả cho chương sắp viết.
@@ -40,6 +41,26 @@ Skill điều phối quy trình viết truyện `O(1)` cho **Antigravity (`run_w
   4. **Pha 3 (Clerk · `flash` + Sync 0-token) & Gối Đầu khi `count > 1`:**
      - Khi `count > 1` và `pipeline=true`: ngay sau khi Ch. N chốt bản cuối, chạy **song song** Pha 3 của Ch. N (Clerk cập nhật `so-cai-nhat-quan.md` + `tools/sync-novel-chapter.py --skip-build`) `||` Pha 1 của Ch. N+1 (Writer nhận đủ 320 chữ đuôi thật + `Continuity Delta` thật của Ch. N). Trước khi Ch. N+1 vào Pha 2+2B, tự ghép lại Mục 3 (Sổ Cái hậu-Ch. N) & Mục 7 mới nhất.
      - Chương cuối batch chạy full `tools/sync-novel-chapter.py --audit-gate` (`--sync-check` + dashboard tùy chọn nếu cấu hình). Chạm mốc `milestoneChapters` → tự chạy thêm `--audit-outline`.
+
+---
+
+## Chế Độ 1B — Viết Hồ Sơ / Truyện Ngắn Kho Sưu Tầm Mở (`write_anthology_workflow.py`)
+
+Áp dụng cho **tuyển tập mở / kho hồ sơ độc lập** (*Anthology / Folklore Archive*: dị bản cổ tích, đồng dao/bài vè, truyền miệng đô thị, hồ sơ kỳ án đa thời đại có Khung Lưu Trữ 2 tầng: Tầng B = khung lưu trữ hiện tại, Tầng A = thân truyện độc lập nhiều thời đại).
+
+- **Trên Antigravity (gọi thẳng `run_workflow`):**
+  - `ScriptPath`: đường dẫn tới `write_anthology_workflow.py` (trong `~/.gemini/config/skills/sang-tac-tieu-thuyet/` hoặc `skills/antigravity/sang-tac-tieu-thuyet/` của repo)
+  - `Args` (tùy chọn): giống `write_chapter_workflow.py` (`project`, `count`, `next_chapter`, `extra_notes`, `fix_warnings`, `max_fix_rounds`, `pipeline`) + thêm:
+    - `framing_mode` *(string, mặc định `"auto"`)*: tự nhận diện từ dàn khung hoặc ép tường minh `"standalone"` *(Lời Dẫn + Thân Truyện + Lời Bạt)* | `"open"` *(Lời Dẫn + Phần 1)* | `"middle"` *(Thân Truyện thuần)* | `"close"` *(Phần Kết + Lời Bạt)*.
+- **Điểm chuyên biệt của `write_anthology_workflow.py` v1.0:**
+  1. **Tự dò đường dẫn đa repo & tự nhận diện khung 3 phần:** Tự động tìm `tools/` và file Bản lõi nóng O(1) từ thư mục dự án, tự nhận diện chương mở/giữa/khép hay hồ sơ độc lập 1 chương, tự nới trần chữ hợp lý cho hồ sơ 1 chương (bao gồm ~450 chữ Lời Dẫn + Lời Bạt).
+  2. **Tôn trọng cấu hình ngôn ngữ & xưng hô của bộ:** Tự đọc `pronouns.forbidRuralKinship` và miễn trừ từ hiện đại cho `trinh-tham-kinh-di` / `do-thi-viet-nam` / `sci-fi`, đồng thời khóa chặt **xác thực thời đại Tầng A** (cấm đồ công nghệ đi trước năm của Hồ Sơ) và **chống trượt đại từ hội thoại**.
+  3. **2 Critic Anthology song song:**
+     - `Critic-Logic` (`inherit`): soi xác thực thời đại Tầng A & mốc đơn điệu Tầng B, kỷ luật *Mystery Folklore* (cấm giảng luật siêu nhiên/trùm cuối), *Plot Twist Cameo* gọn lạnh (không chất đống lời nguyền lên Main), cách ly POV & Cross-Links mờ ảo.
+     - `Critic-Craft` (`flash`): soi cấu trúc khung `>` & `* * *`, vệ sinh TTS (cấm `,”`, cấm từ láy vấp TTS), phân hóa giọng kể Tầng B / Tầng A, không khí dân gian–tâm lý (Zero Jumpscare/Slop).
+  4. **Anthology Clerk (`flash`):** Cập nhật đúng các bảng lưu trữ (trạng thái Tầng B, số Hồ Sơ/Di Chứng/Dư âm, Dòng thời gian 2 tầng, trạng thái Cross-Links) và tự đánh dấu `milestoneUpdates` khi khép trọn Hồ Sơ.
+
+---
 
 ### Dự phòng thủ công (Claude Code / Cursor / Codex / CLI)
 
