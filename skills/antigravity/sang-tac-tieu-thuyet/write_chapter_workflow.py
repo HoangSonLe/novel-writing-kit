@@ -233,6 +233,31 @@ def extra_local_lint(chapter_text: str, words_with_h1: int, cfg: dict) -> list[s
             findings.append(
                 f"[LOCAL · Từ hiện đại lạc thời đại] '{m.group(0)}' trong: ...{snippet}..."
             )
+    # 3. Heavy textbook/engineering-report jargon (ALL presets, including sci-fi)
+    tech_report_re = re.compile(
+        r"(?i)\b(?:không trở kháng|trở kháng|lõi ferit|điện dung|trục trống đảo pha|"
+        r"trường định pha|khe hở gốm cách điện|đốt sống ngực thứ|biên độ dao động|"
+        r"nhiễu điện từ|véc-tơ|vectơ|phương trình sóng)\b"
+    )
+    for m in tech_report_re.finditer(body):
+        start = max(0, m.start() - 25)
+        end = min(len(body), m.end() + 25)
+        snippet = body[start:end].replace("\n", " ")
+        findings.append(
+            f"[LOCAL · Văn báo cáo kỹ thuật] '{m.group(0)}' trong: ...{snippet}... "
+            f"(đổi sang hình ảnh giác quan/từ đời thường trực quan hơn)"
+        )
+    # 4. Over-slicing fractional seconds like a lab log (allow 1-2 mentions of a named move)
+    frac_sec_matches = re.findall(
+        r"(?i)(?:(?:một|hai|ba|bốn|năm|sáu|bảy|tám|chín)\s+phần\s+(?:mười|trăm)\s+giây|\b0,[1-9]\s*(?:giây|s)\b)",
+        body,
+    )
+    if len(frac_sec_matches) >= 3:
+        findings.append(
+            f"[LOCAL · Chẻ nhỏ thời gian quá mức] Phát hiện {len(frac_sec_matches)} lần chia phần mười/trăm giây "
+            f"({', '.join(frac_sec_matches[:5])}) — cấm chẻ khoảnh khắc kiểu phép cộng 0,4s + 0,4s + 0,3s; "
+            f"chỉ giữ tối đa 1–2 lần nếu là tên tuyệt kỹ cố định, còn lại đổi sang 'một nhịp tim / nửa hơi thở / chớp mắt'."
+        )
     return findings
 
 
@@ -408,7 +433,14 @@ async def write_chapter_phase1(
         "`áp suất khí quyển`, `vật lý`, `tâm lý học`, `dữ liệu`, `hệ thống mạng`... Luôn diễn đạt "
         "bằng từ ngữ nghề thợ/bản địa đúng thời đại.\n"
         if preset not in MODERN_EXEMPT_PRESETS
-        else "3. Giữ đúng hệ từ vựng nhất quán với bối cảnh và thể loại bộ truyện.\n"
+        else (
+            "3. **Ngôn ngữ trực quan & Tảng Băng Trôi (Cấm văn báo cáo kỹ thuật):** Giữ đúng hệ từ vựng bối cảnh "
+            "nhưng TUYỆT ĐỐI KHÔNG viết như sách giáo khoa điện học/vật lý/giải phẫu (`trở kháng`, `lõi ferit`, "
+            "`điện dung`, `trục trống đảo pha`, `trường định pha`, `đốt sống ngực thứ ba/tư`...), KHÔNG chẻ nhỏ "
+            "khoảnh khắc thành phép cộng `0,4s + 0,4s + 0,3s` (chỉ gọi tên chiêu cố định tối đa 1–2 lần nếu cần, "
+            "còn lại tả bằng `một nhịp tim / nửa hơi thở / chớp mắt`), và khóa **tối đa 1 thuật ngữ riêng của truyện "
+            "trong cùng 1 câu**.\n"
+        )
     )
 
     writer_standing = (
@@ -436,8 +468,9 @@ async def write_chapter_phase1(
 6. **Hình học không gian, thời gian & hành động thực tế (Zero Freeze-Time):** Cấm để địch "đứng hình chờ Main nhặt đồ"; mọi lối vào/ra, vị trí dây thừng/cửa/vật cản, thương tích, nhịp thời gian khớp 100% giữa các chương liền kề.
 7. Sạch 100% Danh sách Đen (cấm `không chỉ... mà còn`, `một cách `, `tựa hồ`, `nhất thời`, `không khỏi`, `bất giác`, `thầm nghĩ`, `bỗng dưng`, `quả nhiên`, `đồng tử co rút mạnh`, từ họ hàng Việt `bác`/`chú` kể cả trong `bác bỏ`, từ láy trùng âm đôi vấp TTS như `ngà ngà`/`là là`/`keng keng`).
 8. Khóa ngày–giờ 3 tầng: `0` ngày lịch trong thoại, ưu tiên `0` ngày lịch/giờ phút lẻ trong thân chương; tuyệt đối `0` rò rỉ Lore Loại 2 của Quyển.
-9. Cuối file có đúng khối `---` và `## Continuity Delta` đầy đủ 4 mục chuẩn.
-10. Tự rà ngầm đủ 11 điểm Pha B trước khi kết thúc, sau đó gọi `finish` trả về JSON tóm tắt.
+9. **Tảng Băng Trôi — Chống sổ kế toán chế đồ & Chống điểm danh đồ đạc (One-Time Craft & Zero Inline Inventory):** Chỉ tả kỹ thao tác chế vũ khí, lọc thuốc, nạp đồ khi đó là kỹ nghệ/món MỚI HOÀN TOÀN (chỉ nêu gọn 2–3 mảnh cốt lõi tạo công dụng, TUYỆT ĐỐI KHÔNG liệt kê hóa đơn từng con ốc, ly sáp hay giá lẻ); từ lần thứ hai trở đi (tái khắc, tái chế phôi cũ, nạp đồ, lọc thuốc định kỳ) **nén gọn tối đa 1–3 câu**. **Đồ vật, số dư tài nguyên, vết sẹo/thương tích cũ KHÔNG trực tiếp dùng trong cảnh thì CẤM nhắc lặp trong thân chương** (mọi số dư cộng–trừ chính xác chốt gọn trong `## Continuity Delta`). Giữ đoạn văn thoáng mắt 3–4 câu, đối thoại tự nhiên & sắc bén (~28–38% khi cảnh có giao tiếp).
+10. Cuối file có đúng khối `---` và `## Continuity Delta` đầy đủ 4 mục chuẩn.
+11. Tự rà ngầm đủ 11 điểm Pha B trước khi kết thúc, sau đó gọi `finish` trả về JSON tóm tắt.
 """
 
     writer = agent(
@@ -487,7 +520,7 @@ async def review_and_repair_chapter(
 Bỏ qua lỗi từ hiện đại/dấu câu/độ dài (đã có Critic Văn Phong xử lý song song) — hãy dồn 100% tập trung vào **4 trục sát thủ về Logic & Canon**:
 1. **Rò rỉ POV & Tri thức (P0 — Zero Knowledge Leak):** Có nhân vật nào biết/nói/nghĩ về vật phẩm, vết tích, tên gọi, vị trí hay bí mật mà chính họ CHƯA từng thấy hoặc được báo trong canon không? (Soi cực kỹ cả cảnh cắt song song!)
 2. **Hình học không gian, Thời gian & Vật lý thực tế (P0 — Zero Freeze-Time):** Lối vào/ra, khoảng cách, hướng đông/tây/nam/bắc, vị trí dây thừng/cửa/đồ vật, thương tích, mốc giờ/ngày có mâu thuẫn với chương trước hoặc tự mâu thuẫn không? Có hiện tượng địch "đứng hình chờ nhân vật hành động" không?
-3. **Số học tồn kho, Đạn dược, Tiền tệ, Thuốc, Vật tư (P0 — No-Asspull):** Đối chiếu chặt Mục 2 & Mục 3 — có món đồ nào xuất hiện từ hư không hoặc cộng/trừ sai số dư không?
+3. **Số học tồn kho, Đạn dược, Tiền tệ, Thuốc, Vật tư (P0 — No-Asspull):** Đối chiếu chặt Mục 2 & Mục 3 — có món đồ nào xuất hiện từ hư không hoặc cộng/trừ sai số dư không? *(Lưu ý kỷ luật *Off-Screen Maintenance* & *Đồ dùng mới nhắc*: chấp nhận hoàn toàn việc tái khắc, tái chế phôi, nạp đồ hay lọc thuốc định kỳ được nén gọn 1–3 câu VÀ việc KHÔNG nhắc lặp đồ vật, số dư hay vết thương cũ không dùng tới trong thân chương miễn số học cộng–trừ trong `## Continuity Delta` khớp 100% — CẤM ép Writer điểm danh tồn kho ra văn xuôi!)*
 4. **Zero Idiot-Ball & Khớp `## Continuity Delta` (P1):** Có nhân vật nào bị hạ trí bất hợp lý không? Khối `## Continuity Delta` cuối chương có khớp 100% từng hành động, thương tích, số dư, mốc giờ trong thân chương không?
 
 ### Gói ngữ cảnh O(1) mới nhất (`--context-pack`)
@@ -504,20 +537,30 @@ CHỈ trả về `passed: true` khi thực sự sạch 0 lỗi P0 và 0 lỗi P1
         "bối cảnh cổ điển (`ô-xít`, `đối lưu`, `địa chất`, `tần số`, `bazan`, `bavia`, `ê-tô`, "
         "`đặc vụ`, `hóa học`, `vật lý`, `tâm lý`, `dữ liệu`, `kỹ thuật`, `phản ứng dây chuyền`...)."
         if preset not in MODERN_EXEMPT_PRESETS
-        else "1. **Nhất quán hệ từ vựng bối cảnh (P1):** Bắt các từ lạc tông thể loại hoặc văn phong dịch/convert."
+        else (
+            "1. **Nhất quán hệ từ vựng & Chống văn báo cáo kỹ thuật (P1):** Bắt các từ lạc tông/văn dịch "
+            "VÀ bắt sạch các cụm sách giáo khoa kỹ thuật–giải phẫu nặng nề (`trở kháng`, `lõi ferit`, `điện dung`, "
+            "`trục trống đảo pha`, `trường định pha`, `đốt sống ngực thứ ba/tư`...), lỗi nhồi `>= 3` thuật ngữ "
+            "riêng của truyện trong cùng 1 câu khiến người đọc mệt mắt, và lỗi chẻ nhỏ thời gian kiểu bảng đo "
+            "(`0,4s + 0,4s + 0,3s`)."
+        )
     )
 
     craft_prompt = f"""Bạn là Biên Tập Viên Văn Phong & Nhất Quán Bề Mặt (Craft & Era Critic) cực kỳ khắt khe cho bộ 《{novel_title}》. Nhiệm vụ của bạn là BẮT LỖI chính xác, KHÔNG khen xã giao.
 
-Bỏ qua phân tích logic đa tầng (đã có Critic Logic xử lý song song) — hãy dồn 100% tập trung vào **3 trục Văn Phong, Thời Đại & Nhịp Độ**:
+Bỏ qua phân tích logic đa tầng (đã có Critic Logic xử lý song song) — hãy dồn 100% tập trung vào **4 trục Văn Phong, Thời Đại, Độ Dễ Đọc & Nhịp Độ**:
 {era_craft_axis}
 2. **Thoại, Xưng hô & Ngoại hình bất biến (P1):**
    - Kiểm tra tuyệt đối KHÔNG có `(tháng ...)` bên trong lời thoại `“...”`.
    - Đối chiếu bảng xưng hô ở Mục 4 cho từng cặp nhân vật, đúng trái/phải vết sẹo/mắt/tay bất biến trong Sổ Cái Mục 3.
-3. **Độ dài, One-Time Exposition, Anti-Stat-Block & Điểm dừng cứng (P1):**
+3. **Độ dài, One-Time Exposition, One-Time Craft (Chống Sổ Kế Toán), Anti-Stat-Block & Điểm dừng cứng (P1):**
    - Thân chương + H1 có vượt trần mềm {soft_max_w} chữ không (hiện tại ~{audit_info['words_h1']} chữ)?
    - Có định nghĩa lại khái niệm Loại 1 đã đánh dấu `✅` ở Bảng 5 (*One-Time Exposition*) không?
+   - **Chống sổ kế toán chế đồ (*Craft Repetition / Inventory Bloat*):** Thân chương có đoạn nào kéo dài quá 3–4 câu tường thuật lặp lại thao tác chế vũ khí, tái khắc, lọc thuốc cũ hoặc kê hóa đơn linh kiện/ốc vít/giá lẻ không? Nếu có, BẮT LỖI P1 yêu cầu nén gọn 1–3 câu và giữ số học ở `## Continuity Delta`!
    - Có lặp mô tả ngoại hình tĩnh thừa thãi (*Anti-Stat-Block*) hay viết lấn sang beat chương sau (vượt ĐIỂM DỪNG CỨNG ở Mục 1) không?
+4. **Chống điểm danh đồ thừa & Tường chữ khó đọc (P1 — Tảng Băng Trôi):**
+   - Thân chương có nhắc lặp các món đồ, số dư tài nguyên (`còn phần tư lọ…`, `bảy viên…`), vết sẹo hoặc vết thương cũ KHÔNG trực tiếp tham gia vào hành động của cảnh đó không? Nếu có, BẮT LỖI P1 yêu cầu xóa khỏi thân văn (chỉ giữ ở `## Continuity Delta`).
+   - Trong các cảnh giao đấu hoặc chế đồ, tác giả có sa đà giải thích nguyên lý dài dòng thay vì tả hành động/hệ quả trực quan khiến người đọc muốn lướt không? Nếu có, BẮT LỖI P1 yêu cầu cắt bớt giải thích kỹ thuật, giữ đoạn văn gọn thoáng 3–4 câu và thêm thoại/phản ứng sống động!
 
 ### Gói ngữ cảnh O(1) mới nhất (`--context-pack`)
 {pack_fresh}
@@ -525,7 +568,7 @@ Bỏ qua phân tích logic đa tầng (đã có Critic Logic xử lý song song)
 ### Toàn văn Chương {ch_num} cần rà soát (`{ch_abs_path}`)
 {chapter_text}
 
-CHỈ trả về `passed: true` khi thực sự sạch lỗi đáng kể ở 3 trục trên. Nếu phát hiện lỗi, liệt kê chi tiết kèm trích dẫn và cách vá cụ thể rồi gọi `finish`.
+CHỈ trả về `passed: true` khi thực sự sạch lỗi đáng kể ở 4 trục trên. Nếu phát hiện lỗi, liệt kê chi tiết kèm trích dẫn và cách vá cụ thể rồi gọi `finish`.
 """
 
     critic_jobs = [

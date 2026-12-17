@@ -12,7 +12,7 @@
 | [02-ky-thuat-van-chuong.md](./02-ky-thuat-van-chuong.md) | Viết từng câu, từng cảnh thế nào cho ra chất văn và không có mùi AI? | Mỗi lần viết hoặc biên tập chương |
 | [03-kien-truc-truong-thien.md](./03-kien-truc-truong-thien.md) | Dựng thế giới, hệ sức mạnh, dàn nhân vật, arc, chiến đấu và thế lực thế nào để chạy bền hàng trăm chương? | Khi dựng World Bible, lộ trình arc, hồ sơ nhân vật |
 | [04-quy-trinh-va-checklist.md](./04-quy-trinh-va-checklist.md) | Thứ tự thao tác, lệnh tool, checklist trước/sau chương, cuối Chặng/Hồi/Quyển | Mỗi phiên làm việc |
-| [05-kho-tac-pham-va-lego.md](./05-kho-tac-pham-va-lego.md) | *(Tra cứu nguội — không nạp khi viết chương)* 350+ tác phẩm (Top 10 webnovel TQ, văn học 8 khu vực, 130+ Game · Anime · Phim đến 2025), 12 thể loại & Ma trận Lego Ý Tưởng | Khi lên ý tưởng bộ mới, chọn DNA, trộn thể loại, gỡ bí cơ chế |
+| [05-kho-tac-pham-va-lego.md](./05-kho-tac-pham-va-lego.md) | *(Tra cứu nguội — không nạp khi viết chương)* 380+ tác phẩm (Top 10 webnovel TQ, văn học 8 khu vực, 160+ Game · Anime · Phim · Comics Marvel/DC/Image), 12 thể loại & Ma trận Lego Nguyên Sang chuẩn sạch bản quyền phim | Khi lên ý tưởng bộ mới, kiểm tra sạch IP (Studio E&O), trộn thể loại, gỡ bí cơ chế |
 | [mau/](./mau/) | File khung trống để chép sang bộ mới | Khi khởi tạo bộ truyện mới |
 
 ### Các file mẫu trong `mau/`
@@ -48,7 +48,7 @@ Khi hai nguồn nói khác nhau: **luật riêng trong `story-bible.md` của b�
 | Tình huống | Mở |
 | :--- | :--- |
 | Mở bộ mới | [04](./04-quy-trinh-va-checklist.md) Mục A, rồi chép `mau/` |
-| Tìm ý tưởng bộ mới / trộn thể loại / tra cứu DNA tác phẩm | [05](./05-kho-tac-pham-va-lego.md) (350+ tác phẩm Truyện · Văn học · Game · Anime · Phim & Ma trận Lego) |
+| Tìm ý tưởng bộ mới / trộn thể loại / tra cứu DNA & kiểm tra sạch bản quyền phim | [05](./05-kho-tac-pham-va-lego.md) (380+ tác phẩm Truyện · Văn học · Game · Anime · Phim · Comics & Ma trận Lego sạch IP) |
 | Sắp viết chương | [04](./04-quy-trinh-va-checklist.md) Mục B + Skill viết chương |
 | Đối thủ có vẻ "ngu" | [01](./01-thiet-luat-cot-loi.md) Thiết Luật 1 + Skill §I.3 |
 | Văn đọc như máy dịch / có mùi AI | [02](./02-ky-thuat-van-chuong.md) Mục 3 |

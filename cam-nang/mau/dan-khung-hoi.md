@@ -6,12 +6,13 @@
 >
 > **Ngân sách Hồi:** Grounding <tên hoặc 0> · Chaos <tên hoặc 0> · ít nhất 1 trận Main bị động.
 >
-> **Khóa 5 trục kiểm toán tương lai:**
+> **Khóa 6 trục kiểm toán tương lai:**
 > 1. *Tài nguyên sống còn:* đủ đến chương nào, nguồn kế tiếp 
 > 2. *Tuổi & thời gian:* mốc lịch, mùa, lễ hội trong Hồi 
 > 3. *Động cơ ở lại / rời đi:* 
 > 4. *Tồn kho No-Asspull:* món nào phải gieo trước trận nào 
 > 5. *Đáp án nội bộ & phục bút:* bí ẩn nào mở, trả ở đâu 
+> 6. *Chống lặp vòng & đổi hiện trạng (Anti-Treadmill):* phương thức giải quyết từng Chặng (khác nhau, cấm lặp `gặp khó → rèn/buff → vượt ải`) + thay đổi hiện trạng phi-chỉ-số sau Hồi 
 >
 > **Mục tiêu đóng Hồi:** 
 >

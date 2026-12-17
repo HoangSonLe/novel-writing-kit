@@ -2,7 +2,9 @@
 
 > **Tài liệu tra cứu nguội (Cold Reference):** **KHÔNG** nạp file này khi viết chương thường ngày (giữ nguyên đường nóng `O(1)` ở Skill & `01`–`04`). Chỉ mở khi **tìm ý tưởng bộ truyện mới, chọn nguồn DNA ở Giai đoạn 0, trộn thể loại (*genre mashup*), tìm cơ chế/mô-típ mới hoặc gỡ bí cấu trúc cốt truyện**.
 >
-> Quy tụ **350+ tác phẩm tiêu biểu** xuyên suốt cả chữ lẫn hình: **Top 10 webnovel Trung Quốc qua nhiều năm & nhiều sàn**, **webnovel Hàn–Nhật**, **kiệt tác văn học 8 nền văn hóa**, và **130+ tượng đài Video Game · Anime/Manga/Donghua · Điện Ảnh & Phim Bộ (đến 2025)** — kèm phân loại theo **12 hệ thể loại** và **Ma trận Lego Ý Tưởng** (15 sân khấu · 14 cơ chế sức mạnh · 8 cặp Main×Rival · 14 công thức mashup).
+> Quy tụ **380+ tác phẩm tiêu biểu** xuyên suốt cả chữ lẫn hình: **Top 10 webnovel Trung Quốc qua nhiều năm & nhiều sàn**, **webnovel Hàn–Nhật**, **kiệt tác văn học 8 nền văn hóa**, và **160+ tượng đài Video Game · Anime/Manga/Donghua · Điện Ảnh & Phim Bộ · Comics (Marvel / DC / Vertigo / Image)** — kèm phân loại theo **12 hệ thể loại** và **Ma trận Lego Nguyên Sang chuẩn sạch bản quyền phim** (12 sân khấu sạch IP · 10 nguyên lý cơ chế trừu tượng · 6 cặp Main×Rival · 8 công thức *IP-Safe Mashups*).
+>
+> **CẢNH BÁO BẢN QUYỀN CHUYỂN THỂ (*Studio E&O Clearance* — xem `01` Mục 1):** Kho 380+ tác phẩm ở Phần A–C chỉ dùng để học **kỹ thuật kể chuyện, nhịp kịch bản, tâm lý và cấu trúc thế giới**. **TUYỆT ĐỐI CẤM** bê nguyên *high-concept chữ ký* của 1 IP đơn lẻ (chip tách ký ức, khách sạn sát thủ đồng xu, bia đá đếm tuổi, nhảy ảnh 12 giờ, cục cắt tỉa thời gian…). Mọi ý tưởng ghép từ Phần E cần vượt qua phép thử **3 Nguồn Xa Họ + 1 Lõi Tự Sinh** để đảm bảo sạch pháp lý khi chuyển thể phim/series.
 
 ---
 
@@ -59,6 +61,7 @@
 
 - **Lịch sử & Chủng điền cứng:** *Phục Hán* & *Thiệu Tống* (Lựu Đạn Phạ Thủy — cải cách quân chính sắc sảo, không bàn tay vàng thô), *Lâm Cao Khải Minh* (Xuy Ngưu Giả — tập thể hiện đại xuyên Minh mạt dựng công nghiệp từng ốc vít), *Tấn Mạt Trường Kiếm* (Cô Độc Mạch Khách — Ngũ Hồ loạn Hoa bi tráng), *Thượng Phẩm Hàn Sĩ* (Tặc Đạo Tam Si — văn phong Ngụy Tấn cổ nhã), *Quan Cư Nhất Phẩm* (Tam Giới Đại Sư — quan trường Minh triều), *Tân Tống* (A Việt), *Tể Chấp Thiên Hạ* (cuslaa), *Đường Nhân Đích Xan Trác* (Kiết Dữ 2), *Vạn Lịch Minh Quân* (Hạc Chiêu).
 - **Kỳ ảo · Hải dương · Khoa huyễn · Trinh thám:** *Thâm Hải Dư Tẫn* (Viễn Đồng — thuyền ma + Cthulhu hải dương + văn minh dưới sương mù), *Thiên Tài Câu Lạc Bộ* (Thành Thành Dữ Thiền — trinh thám thời không 600 năm, Giải Ngân Hà), *Ngã Môn Sinh Hoạt Tại Nam Kinh* (Thiên Thụy Thuyết Phù — hai thanh niên hai thời đại liên lạc qua sóng vô tuyến trước tận thế), *Trấn Yêu Bác Vật Quán* (Diêm ZK — Sơn Hải Kinh đô thị), *Ôn Dịch Y Sinh* (Cơ Khí Nhân Ngõa Lực — Cthulhu + y học), *Ngã Đích Quỷ Dị Nhân Sinh* (Bạch Câu Dịch Thệ — mô phỏng + quy tắc dân gian), *Đông Nhật Trọng Hiện* (Tuyết Lê Độn Trà — vòng lặp thời gian + trinh thám), *Tiên Công Khai Vật* (Cổ Chân Nhân — công nghiệp luyện khí & di sản thủ công), *Lạn Kha Kỳ Duyên* (Chân Phí Sự — tiên khí cổ điển), *Trận Vấn Trường Sinh* (Quan Hư — trận pháp chặt chẽ, tiểu nhân vật cầu đạo), *Tòng Thủy Hầu Tử Khai Thủy Thành Thần* (Giáp Xác Nghĩ — linh dị thủy vực).
+- **Hắc Ám Lưu · BOSS Lưu · Main Phi Nhân Loại & Tiến Hóa Cực Đoan (Hư Minh · 虚鸣):** *Nại Cách Lý Chi Hồn / Negary Chi Hồn* (*奈格里之魂* — tàn hồn bị lừa mất hào quang nhân vật chính, lý trí lạnh tuyệt đối tiến hóa từ dịch bệnh/tàn hồn thành tồn tại thao túng chư thiên), *Cựu Nhật Thiên Chương* (*旧日篇章* — Cthulhu & Bất Khả Danh Trạng siêu nặng đô), *Tử Vong Bồi Thường Kim* (*死亡赔偿金* — dị biến chiều không gian, tự lắp ráp DIY "mô-đun" siêu phàm trộn ma pháp/võ công/tu tiên chuẩn BOSS lưu), *Ác Ma Thánh Kinh* (*恶魔圣经* — main phi nhân loại hóa ác ma dùng giới luật trộm thần vị), *Linh Hồn Quan Miện* (*灵魂冠冕*), *Vĩnh Tục Chi Kính* (*永续之镜*), *Chúng Hồn Chi Chủ* (*众魂之主*), *Ngã Phong Hậu, Thành Vi Tạo Vật Chủ* (*我疯后，成为造物主*), và *Tòng Khóa Niên Thất Bại Khai Thủy Thành Vi Bất Khả Danh Trạng Chi Thần* (*从跨年失败开始成为不可名状之神* — sinh vật thời gian 4 chiều bước lên đường Cthulhu).
 
 ---
 
@@ -263,7 +266,7 @@
 
 ---
 
-## Phần C — Kho Tác Phẩm Đa Phương Tiện (Video Game · Anime/Manga/Donghua · Điện Ảnh & Phim Bộ)
+## Phần C — Kho Tác Phẩm Đa Phương Tiện (Video Game · Anime/Manga · Điện Ảnh/Series · Comics Marvel/DC)
 
 > **Vì sao phải đưa vào Core Chung?** Văn học cho **chiều sâu ngôn ngữ & nhân tính**, Webnovel cho **nhịp chương & hệ thống leo thang**, còn **Game – Anime – Phim** là mỏ vàng của **luật chơi hệ thống (*systemic hook*), nhịp cắt cảnh, cấu trúc phi tuyến tính và *environmental storytelling***.
 
@@ -354,11 +357,36 @@
 
 ---
 
+### 4. Comics & Graphic Novels — Marvel · DC · Vertigo · Image · Châu Âu (35+ Tác Phẩm Đỉnh Cao)
+
+> *Giá trị cốt lõi cho tác giả tiểu thuyết:* Khác với anime/webnovel, dòng **Comics Âu–Mỹ** (đặc biệt mảng trưởng thành của DC/Vertigo, Marvel đường phố/chính trị và Image) cực mạnh ở **giải cấu trúc quyền lực siêu phàm đặt vào chính trị – pháp luật – truyền thông thật**, **kẻ yếu lừa cả thần lẫn quỷ**, và **phản diện hành động trước khi kịp diễn thuyết**.
+
+#### 4.1. DC Comics & Vertigo (Triết Học · Đô Thị Noir · Thần Thoại Hiện Đại)
+- **Watchmen** (Alan Moore): Đỉnh cao giải cấu trúc siêu anh hùng đặt giữa Chiến tranh Lạnh; cú lật phản diện *Ozymandias* (*"Ta kích hoạt xong từ 35 phút trước rồi"*) là mẫu mực số 1 chống bệnh phản diện nói nhiều.
+- **The Sandman** (Neil Gaiman) & **Lucifer** (Mike Carey): 7 thực thể Vô Định (*Endless*: Mộng, Tử, Định Mệnh, Hủy Diệt, Dục Vọng, Tuyệt Vọng, Điên Loạn) — đỉnh cao thần thoại hiện đại, truyện lồng truyện và những quy tắc cổ xưa trói cả thần linh.
+- **Batman (*The Long Halloween · Year One · The Dark Knight Returns · Court of Owls · The Killing Joke*):** Trinh thám Noir giữa thành phố công nghiệp mục nát (*Gotham*), hội kín quý tộc ẩn trong kiến trúc 200 năm (*Court of Owls*), và bài toán đạo đức giữa trật tự – hỗn loạn.
+- **Hellblazer / John Constantine:** Pháp sư đường phố yếu ớt, đầy nợ máu nhưng sống sót bằng cách **lừa đảo, bẻ chữ khế ước và bán cùng một linh hồn cho ba Chúa Quỷ để chúng tự cắn nhau**.
+- **Kingdom Come · All-Star Superman · Injustice · V for Vendetta · Swamp Thing:** Xung đột thế hệ siêu nhân có nguyên tắc vs tàn nhẫn (*Kingdom Come*); siêu nhân trở thành độc tài sau bi kịch (*Injustice*); biểu tượng mặt nạ chống nhà nước toàn trị (*V for Vendetta*); sinh thái học kinh dị (*Swamp Thing*).
+
+#### 4.2. Marvel Comics & MCU (Bàn Cờ Chính Trị · Kẻ Bị Kỳ Thị · Đường Phố Thực Tế)
+- **X-Men (*God Loves, Man Kills · Days of Future Past · House of X / Powers of X*):** Xung đột sinh tồn và phân biệt chủng tộc giữa 2 lý tưởng đối lập (*Xavier vs Magneto*); vòng lặp tái sinh của Moira tạo quốc đảo dị nhân (*Krakoa*).
+- **Civil War · Secret Invasion · Secret Wars (Jonathan Hickman):** Tranh luận pháp lý thực tế *"kẻ có siêu năng lực có phải chịu kiểm soát của nhà nước?"* (*Civil War*); nỗi nghi kỵ *"đồng đội cạnh mình có phải kẻ giả mạo Skrull?"* (*Secret Invasion*); đa vũ trụ sụp đổ dưới tay kẻ độc tài cứu rỗi (*Doctor Doom — Secret Wars*).
+- **Daredevil (*Born Again · Miller/Bendis/Zdarsky*) & The Punisher:** Luật sư ban ngày, kẻ thực thi công lý ban đêm giữa thế giới ngầm thực tế nơi trùm tội phạm (*Kingpin*) thao túng cả tòa án lẫn báo chí.
+- **Loki (TVA) · Moon Knight · Spider-Man (*Kraven's Last Hunt · Spider-Verse*) · Infinity Gauntlet:** Bộ máy quan liêu ngoài thời gian chuyên cắt tỉa nhánh lịch sử (*TVA*); đa nhân cách phục vụ cổ thần Ai Cập (*Moon Knight*); gánh nặng nghèo khó × trách nhiệm; phản diện tin mình đang cứu vũ trụ (*Thanos*).
+
+#### 4.3. Image Comics · Dark Horse · Bande Dessinée Châu Âu (Phản Anh Hùng & Độc Lập)
+- **The Boys** (Garth Ennis / Series): Nếu siêu anh hùng là **sản phẩm độc quyền của tập đoàn giải trí – quân sự** được PR tẩy trắng tội ác — một nhóm người thường dùng điểm yếu tâm lý, tống tiền và bẫy kỹ thuật để săn giết siêu nhân.
+- **Invincible** (Robert Kirkman): Cú lật "anh hùng vĩ đại nhất Trái Đất thực chất là tiên phong xâm lược của đế quốc vũ trụ"; cái giá bạo lực và trưởng thành đẫm máu.
+- **Hellboy** (Mike Mignola): Điều tra viên dị thường mang huyết thống tận thế chống lại chính số phận mình, kết hợp kho truyền thuyết dân gian toàn cầu.
+- **Saga · Sin City · Preacher · Y: The Last Man · The Walking Dead · The Incal (Moebius) · Blacksad:** Gia đình chạy trốn giữa chiến tranh hai chủng tộc (*Saga*); xã hội người sống đáng sợ hơn xác sống (*Walking Dead*); trinh thám Noir động vật nhân hóa cực sắc (*Blacksad*); triết học sci-fi châu Âu (*The Incal*).
+
+---
+
 ## Phần D — Phân Loại Theo 12 Hệ Thể Loại (Bản Đồ Tra Cứu Nhanh)
 
 | # | Hệ thể loại | Tác phẩm đỉnh cao (Truyện · Game · Anime · Phim) | Cơ chế ăn tiền cốt lõi | Cạm bẫy cần né | Preset tool |
 | :-: | :--- | :--- | :--- | :--- | :--- |
-| 1 | **Dark Fantasy / Quỷ Bí / Cthulhu / Steampunk** | *Quỷ Bí Chi Chủ, Túc Mệnh Chi Hoàn, Berserk, The First Law, Bloodborne, Elden Ring, Lies of P, Arcane, Lovecraft* | Hệ sức mạnh có cái giá điên loạn/tha hóa; tháp bí mật nhiều tầng; kể sử qua tàn tích; phàm nhân đối mặt tồn tại không thể hiểu. | Sa vào bán thảm vô nghĩa (*misery porn*); rò rỉ lore sớm; Main quá vô cảm. | `dark-fantasy-quy-bi` |
+| 1 | **Dark Fantasy / Quỷ Bí / Cthulhu / Steampunk / Hắc Ám BOSS Lưu** | *Quỷ Bí Chi Chủ, Túc Mệnh Chi Hoàn, Nại Cách Lý Chi Hồn, Cựu Nhật Thiên Chương, Tử Vong Bồi Thường Kim, Berserk, The First Law, Bloodborne, Elden Ring, Lies of P, Arcane, Lovecraft* | Hệ sức mạnh có cái giá điên loạn/tha hóa hoặc tiến hóa phi nhân loại lý trí lạnh; tháp bí mật nhiều tầng; kể sử qua tàn tích; thao túng hậu trường (BOSS lưu). | Sa vào bán thảm vô nghĩa (*misery porn*) hoặc cố tỏ ra tà ác rỗng tuếch không động cơ; rò rỉ lore sớm. | `dark-fantasy-quy-bi` |
 | 2 | **Tiên Hiệp / Tu Chân / Gia Tộc Lưu** | *Phàm Nhân Tu Tiên, Cổ Chân Nhân, Huyền Giám Tiên Tộc, Xích Tâm Tuần Thiên, Mục Thần Ký, Một Tiền Tu Thập Ma Tiên?, Sơ Thánh Ma Môn* | Khan hiếm tài nguyên sinh tử; tuổi thọ chênh lệch giữa phàm–tiên; luật nhân quả – kinh tế tín dụng – tông môn/gia tộc. | Phá map vô tận đẻ thêm tầng trời; vả mặt thiếu gia lặp lại; thăng cấp không cái giá. | `co-trang-tien-hiep` |
 | 3 | **Tân Võ Hiệp / Giang Hồ** | *Tuyết Trung Hãn Đao Hành, Tử Nhân Kinh, Cổ Long, Kim Dung, Hoa Sơn Quy Hoàn, Kiếm Lai, Vagabond, Sekiro, Seven Samurai* | Giao thoa giang hồ – miếu đường; thoại gọn sắc; bi kịch ân oán, danh dự và sự tàn khốc của sát thủ. | Biến võ hiệp thành tiên hiệp bắn chưởng; bỏ mất "khí chất con người". | `co-trang-tien-hiep` |
 | 4 | **Lịch Sử Giá Không / Quyền Mưu / Chủng Điền** | *Khánh Dư Niên, Lang Nha Bảng, Thiệu Tống, Lâm Cao Khải Minh, ASOIAF, Shōgun, Wolf Hall, Kingdom, Frostpunk, Spice and Wolf* | Kinh tế – thuế – lương thực – hậu cần quyết định chính trị; quyền mưu 2–3 tầng; sắc lệnh đánh đổi đạo đức. | Cho cổ nhân ngu ngốc để Main đọc thơ/dạy kiến thức phổ thông là thắng. | `co-trang-tien-hiep` hoặc `generic` |
@@ -366,75 +394,60 @@
 | 6 | **Vô Hạn Lưu / Quy Tắc Quái Đàm / Vòng Lặp** | *Thập Nhật Chung Yên, Toàn Trí Độc Giả, Khai Đoan, Outer Wilds, Steins;Gate, Dark, Link Click, Squid Game, Alice in Borderland, Inscryption, Liar Game* | Luật chơi rõ ràng nhưng có khe hở; áp lực thời gian chết; giải mã quy tắc + vòng lặp tri thức + phản bội đồng minh. | Quy tắc tự mâu thuẫn hoặc tác giả bẻ luật cứu Main phút chót (*asspull*). | `trinh-tham-kinh-di` hoặc `generic` |
 | 7 | **Linh Dị Dân Gian / Trộm Mộ / Thám Hiểm** | *Đạo Quỷ Dị Tiên, Hí Thần, Thần Bí Phục Tô, Lao Thi Nhân, Ma Xuy Đăng, Vĩ Ngư, Truyền Kỳ Mạn Lục, Control (SCP), Alan Wake 2, The Wailing, Silent Hill 2* | Chất liệu bản địa quen thuộc bị bẻ lệch lạnh gáy; quy tắc kiêng kỵ dân gian; ranh giới thật–ảo & nhận thức sai lệch. | Lạm dụng máu me/hù dọa rẻ tiền thay vì tạo sai lệch lạnh của nhận thức & ký ức. | `trinh-tham-kinh-di` hoặc `co-trang-tien-hiep` |
 | 8 | **Trinh Thám / Hình Sự / Tâm Lý Tội Phạm** | *Bạch Dạ Hành, Mặc Độc, Tên Của Đóa Hồng, Obra Dinn, Disco Elysium, Monster, True Detective S1, Signal, The Long Season, Vô Gian Đạo, Memories of Murder* | Manh mối rải trung thực (*fair-play*); động cơ tâm lý có sức nặng; trò chơi mèo vờn chuột; đa góc nhìn thời gian. | Giấu manh mối trong đầu thám tử; biến phản diện thành kẻ tâm thần không động cơ. | `trinh-tham-kinh-di` hoặc `do-thi-viet-nam` |
-| 9 | **Đô Thị Hiện Thực / Thương Chiến / Thế Giới Ngầm** | *Bố Già, Breaking Bad, Better Call Saul, Succession, The Wire, John Wick, Peaky Blinders, Slow Horses, Phồn Hoa, Số Đỏ, Quốc Dân Pháp Y* | Áp lực tiền bạc, pháp lý, nghề nghiệp và gia đình thật; luật ngầm; biến chất tâm lý từng bước có nhân quả. | Thần thánh hóa doanh nhân/tổng tài phi thực tế; thiếu chuyên môn nghề nghiệp nền. | `do-thi-viet-nam` |
+| 9 | **Đô Thị Hiện Thực / Thương Chiến / Thế Giới Ngầm** | *Bố Già, Breaking Bad, Better Call Saul, Succession, The Wire, John Wick, Daredevil, Batman: Court of Owls, The Boys, Watchmen, Peaky Blinders, Slow Horses* | Áp lực tiền bạc, pháp lý, truyền thông, hội kín đô thị và luật ngầm; biến chất tâm lý từng bước có nhân quả. | Thần thánh hóa doanh nhân/siêu nhân phi thực tế; thiếu chuyên môn nghề nghiệp nền. | `do-thi-viet-nam` |
 | 10 | **Hải Trình / Quần Đảo / Khám Phá Kỳ Quan** | *Thâm Hải Dư Tẫn, One Piece, Moby-Dick, Made in Abyss, Subnautica, Sunless Sea, Clair Obscur: Expedition 33, Cổ sử hải thương ĐNA* | Cô lập địa lý; tàu/đoàn viễn chinh là "lãnh địa di động"; sinh thái kỳ dị, bản đồ, tiếp tế và di vật cổ. | Phiêu lưu rời rạc kiểu "đến đảo đánh boss rồi đi" thiếu mắt xích chính trị toàn cục. | `generic` hoặc `dark-fantasy-quy-bi` |
 | 11 | **Hầm Ngục / Tháp / Game Hóa / Đệ Tứ Thiên Tai** | *Tháp Thần, Siêu Thần Cơ Giới Sư, Giá Du Hí Dã Thái Chân Thực Liễu, Baldur's Gate 3, Dungeon Meshi, Pick Me Up, Hades, To Be Hero X* | Hệ sinh thái kinh tế quanh hầm ngục/tháp; người chơi vs bản địa; tối ưu hóa chiến thuật với tài nguyên hữu hạn. | Biến văn chương thành bảng thông số chỉ số `+10% công kích` khô cứng, vô cảm. | `generic` hoặc `sci-fi` |
 | 12 | **Giả Sử / Châm Biếm / Hậu Chiến Nhân Văn** | *Trăm Năm Cô Đơn, Nghệ Nhân và Margarita, Thư Viện Babel, Frieren, Mushishi, Chernobyl, Parasite, 1000xRESIST, Kiếm Sắc – Vàng Lửa* | Dùng yếu tố siêu thực hoặc khoảng lặng hậu chiến làm kính lúp soi lịch sử, quyền lực và nhân tính. | Quá nặng ẩn dụ/triết lý làm mất cốt truyện và động lực đọc từng chương. | `generic` |
 
 ---
 
-## Phần E — Ma Trận "Lego Ý Tưởng" (Gom Góp & Trộn Đa Phương Tiện)
+## Phần E — Ma Trận "Lego Ý Tưởng Nguyên Sang" (Chuẩn Sạch Bản Quyền Phim)
 
-Khi muốn nghĩ ra một bộ truyện mới **không đụng hàng**, rút **1 mảnh từ mỗi cột (1→3)** rồi áp một **Công thức Mashup (Mục 4)**.
+> **Quy tắc ghép bắt buộc:** Chọn tối thiểu **3 mảnh từ các miền hoàn toàn khác họ** rồi tự chế thêm **1 Lõi Tự Sinh (*Original Spine*)** sao cho không khán giả hay luật sư hãng phim nào có thể nói *"giống hệt phim/game X"*.
 
-### 1. Kho Sân Khấu & Quy Luật Thế Giới (15 Sân Khấu Khác Biệt)
-1. **Đế chế gió mùa – quần đảo cổ ĐNA:** Thương cảng hương liệu, tháp gạch cổ trong rừng mưa, thủy chiến cọc ngầm, bùa ngải và triều đình tranh hải quyền.
-2. **Thế giới Tu Tiên Tài Chính Hóa:** Linh khí bị đại tông môn độc quyền phát hành như tín dụng; tán tu vay linh thạch thế chấp tuổi thọ.
-3. **Đại đô thị phân tầng / Thành phố dưới đáy biển / Silo ngầm 144 tầng:** Giai cấp nhìn thấy ngay bằng cao độ hoặc áp suất (*BioShock × Silo × Arcane*).
-4. **Thành phố / Hệ Mặt Trời vòng lặp bị cách ly:** Chu kỳ 22 giờ hoặc 7–10 ngày lặp lại; thiểu số giữ ký ức đấu trí tìm lối thoát (*Outer Wilds × Thập Nhật Chung Yên × Dark*).
-5. **Thế giới Vùng Cấm hậu tai biến & Đoàn tàu chạy vòng:** Định luật vật lý méo sinh di vật vô giá, thành phố di động chạy vòng quanh hoang mạc (*Stalker × Metro × Snowpiercer*).
-6. **Học viện / Thư viện Đế chế độc quyền Ngôn ngữ & Dịch thuật:** Tri thức và dịch thuật là vũ khí chiến lược và ổ gián điệp (*Babel × Name of the Wind*).
-7. **Sông nước & Rừng thiêng Việt Nam giao thời (1920–1930):** Đường sắt, đồn điền thuộc địa va chạm cổ mộ, tục lệ làng xã và tinh quái sông rạch.
-8. **Hố Vực Sâu Vạn Mét / Quần đảo Sương Muối:** Sinh thái dị biến theo độ sâu hoặc hải lưu; mỗi chuyến thám hiểm là bài toán hậu cần sinh tử (*Made in Abyss × Thâm Hải Dư Tẫn*).
-9. **Gia tộc nhỏ sống qua 300 năm lịch sử / Bất tử xuyên 5 thời đại:** Kể xuyên thế hệ qua một di vật tĩnh hoặc một kẻ không chết già (*Huyền Giám × Baccano!*).
-10. **Giang hồ mạt pháp thời súng hỏa mai & mật thám:** Võ công cổ truyền đang bị xóa sổ bởi hỏa khí và bộ máy hành chính mới.
-11. **Đô thị hiện đại có Cục Quản Lý Vật Thể Sai Luật / Tiệm Cầm Đồ bí ẩn:** Nơi siêu nhiên được quản trị bằng quy trình hành chính hoặc khế ước nhân tính (*Control × xxxHOLiC*).
-12. **Thành phố Lò Sưởi giữa Kỷ Băng Hà / Hậu Mưa Thời Gian:** Sinh tồn gắn với sắc lệnh chính trị khắc nghiệt hoặc nghề chuyển hàng nối lại pháo đài cô lập (*Frostpunk × Death Stranding*).
-13. **Hệ sinh thái Thế Giới Ngầm Đồng Xu Đen (phi siêu nhiên):** Ngân hàng riêng, khách sạn trung lập, đội dọn hiện trường và Hội Đồng Gia Tộc (*John Wick × Bố Già*).
-14. **Đế Chế Tinh Hệ / Đô thị Công nghệ Tách Ký Ức:** Tập đoàn phân tách ký ức công sở–đời tư hoặc gián điệp cách mạng vô danh chống cỗ máy quan liêu (*Severance × Andor*).
-15. **Đô thị Việt Nam đương đại (phi siêu nhiên):** Tội phạm dữ liệu/thuật toán, đường dây bất động sản – pháp y – tài chính kéo từ vùng ven lên thượng lưu (*Breaking Bad × The Wire × Mặc Độc*).
+### 1. Kho Sân Khấu & Hệ Sinh Thái Nền (12 Sân Khấu Khác Biệt — Không Đụng IP)
+1. **Đế chế gió mùa – châu thổ cổ ĐNA:** Thương cảng hương liệu, thủy lợi đê điều, tháp gạch trong rừng mưa, mùa mưa–khô chia cắt hải quyền.
+2. **Tu chân giới tài chính hóa:** Linh mạch hữu hạn bị độc quyền như ngân hàng trung ương; tu luyện gắn chặt tín dụng, lãi suất và thọ nguyên thế chấp.
+3. **Vùng núi đá vôi & hang động biên giới (Việt Nam hiện đại):** Địa hình karst nguyên sơ, thung lũng cô lập, mâu thuẫn giữa khai thác – bảo tồn – dị thường địa chất.
+4. **Hành tinh đại dương lạnh & Giàn khoan đá nổi:** Mây dày cắt sóng vô tuyến, văn minh liên lạc qua thủy âm tầng nước sâu và chu kỳ trời quang hiếm hoi.
+5. **Việt Nam giả tưởng thời giao thời (1920–1930):** Đường sắt, đồn điền thuộc địa va chạm cổ mộ, tục lệ sông rạch và rừng thiêng.
+6. **Cao nguyên sương mù & Cây cổ thụ sinh nước ngọt:** Nguồn nước của ba vương quốc phụ thuộc vào sinh thái thực vật quý hiếm có chu kỳ trăm năm.
+7. **Bán đảo chia cắt thời chiến & Vùng đệm y tế trung lập:** Nơi một xưởng sản xuất thuốc sống còn nằm giữa hai mạng lưới tình báo đối địch.
+8. **Thành phố cảng hiện đại sau hiện tượng thiên văn lạ:** Một dị biến nhỏ trên thuộc tính vật lý bình thường (bóng đổ, âm thanh, màu sắc) làm biến dạng luật pháp, bảo hiểm và giai cấp.
+9. **Triều đại cổ đặt Sử Quan độc lập ngoài quyền vua:** Chiến tranh giành quyền viết sự thật lịch sử giữa mật thám hoàng gia và mạng lưới học giả.
+10. **Giang hồ thời hỏa khí giao thời:** Võ học cổ truyền đứng trước nguy cơ bị súng kíp, điện báo và bộ máy mật thám hiện đại xóa sổ.
+11. **Thung lũng biên thùy kẹp giữa hai đế quốc:** Lãnh địa nghèo tài nguyên phải sống sót bằng luyện kim, thủy lực, kế toán sổ kép và ngoại giao thuế quan.
+12. **Đô thị Việt Nam đương đại (phi siêu nhiên):** Kiến trúc dữ liệu/IoT, bất động sản – trái phiếu, pháp y, truyền thông và thế giới ngầm cổ cồn trắng.
 
-### 2. Kho Cơ Chế Sức Mạnh & Luật Đánh Đổi (14 Hệ Luật Ngoài Khuôn Cũ)
-1. **Khế ước Bẻ Chữ (*Djinn / Luật sư siêu nhiên*):** Năng lực đến từ ký kết, diễn giải và khai thác kẽ hở ngôn từ.
-2. **Kinh tế Tuổi Thọ, Ký Ức & Niềm Tin (*Belief Economy*):** Tiêu hao mảnh ký ức thật, giờ sống giao dịch được, hoặc sức mạnh tăng/giảm theo số người tin mình (*To Be Hero X × In Time*).
-3. **Quy Tắc Lệ Quỷ / Cấm Kỵ Tương Khắc:** Muốn khắc quy tắc A phải kích hoạt quy tắc B chết chóc không kém.
-4. **Dịch Thuật & Chân Danh:** Sức mạnh sinh từ độ lệch nghĩa giữa hai cổ ngữ hoặc giải mã Tên Thật (*Babel × Earthsea*).
-5. **Vật Dẫn Kỹ Nghệ Thực Tế:** Dược học, độc học, cơ quan thuật, luyện kim, in ấn, tình báo chuẩn lịch sử.
-6. **Quy Tắc Kịch Bản & Đệ Tứ Thiên Tai:** Bị Khán Giả chấm điểm như sân khấu (*ORV*) hoặc Main đóng vai NPC điều khiển "người chơi bất tử" (*Siêu Thần Cơ Giới Sư*).
-7. **Tiến Hóa Sinh Học & Cộng Sinh Khắc Chế:** Dị thú/ký sinh tiến hóa theo di truyền, thực đơn và môi trường (*Bất Khoa Học Ngự Thú × Dungeon Meshi*).
-8. **Vòng Lặp Tri Thức Thuần / Vòng Lặp Có Dư Chấn:** Không nâng cấp chỉ số — chỉ mang theo tri thức (*Outer Wilds*), hoặc mỗi lần chết mất ký ức / tích vết nứt (*Re:Zero*).
-9. **Đọc 3 Giây Cuối / Bước Vào Ảnh Chụp:** Khảo sát khoảnh khắc tử vong đông cứng (*Obra Dinn*) hoặc nhảy vào ảnh chụp 12 giờ cấm đổi nút chết (*Link Click*).
-10. **Tách Đôi Nhân Cách / Tiếng Nói Kỹ Năng Trong Đầu:** Bản thể công việc vs đời tư tự đấu trí (*Severance*), hoặc 5–6 tiếng nói kỹ năng tranh cãi & lừa chính Main (*Disco Elysium*).
-11. **Đếm Ngược Túc Mệnh (*Monolith Countdown*):** Mỗi năm một quy luật tuyệt đối xóa sổ một nhóm tuổi/nhóm người, buộc các thế hệ nối tiếp lập đoàn viễn chinh (*Expedition 33*).
-12. **Kiến Trúc Giấc Mơ Liên Kết:** Giấc mơ thành địa hình vật lý để giấu bí mật, gài bẫy hoặc đánh cắp ký ức (*Inception × Paprika*).
-13. **Cỗ Bài Có Ý Thức & Bẻ Luật Bàn Chơi:** Trò chơi bài đúc từ sinh vật/ký ức, thắng bằng phá luật ngoài bàn cờ (*Inscryption × JoJo*).
-14. **Phi Siêu Nhiên Tuyệt Đối (*Hard Realism*):** 100% pháp y, kiến trúc hệ thống/dữ liệu, kế toán điều tra, tâm lý tội phạm, hậu cần và luật pháp.
+### 2. Kho Nguyên Lý Cơ Chế & Cái Giá Đánh Đổi (10 Nguyên Lý Trừu Tượng)
+1. **Khế ước Ngôn Từ & Cái Giá Sinh Thái:** Sức mạnh/trật tự đến từ giao kèo ràng buộc chặt; phá điều khoản gây hậu quả lên mùa màng, ký ức hoặc tuổi thọ.
+2. **Tài Nguyên Hữu Hạn & Chống Lạm Phát Sức Mạnh:** Tổng nguồn năng lượng của thế giới là hằng số — kẻ mạnh lên đồng nghĩa vùng đất hoặc người khác cạn kiệt.
+3. **Bất Đối Xứng Lời Nói Dối & Dấu Vết Sinh Học:** Dị biến làm lộ dấu vết vật lý mỗi khi nói dối/phạm luật, biến sự thật thành vũ khí pháp lý và tống tiền.
+4. **Kỹ Nghệ Thực Chứng (*Hard Craft*):** 0% phóng chưởng; thắng bằng dược học, độc học, thủy văn, luyện kim, địa tin học, giải mã thủy âm hoặc kiểm toán tài chính.
+5. **Tiến Hóa Sinh Học Có Thiên Địch:** Cộng sinh sinh vật tuân quy luật di truyền, môi trường và thực đơn — sinh vật tầng đáy khắc chế đỉnh chuỗi thức ăn.
+6. **Bất Đối Xứng Thông Tin & Thời Gian Phi Tuyến:** Hai tuyến điều tra ở hai mốc thời gian/hai tầng xã hội tự lắp ghép mảnh sự thật cho khán giả thấy trước.
+7. **Vùng Cấm Kiêng Kỵ Bản Địa:** Không đánh thắng dị thường bằng vũ lực mà chỉ sống sót nhờ thuộc luật kiêng kỵ dân gian, địa lý và đọc vị lòng tham đồng hành.
+8. **Chuyển Giao Gia Tộc / Di Sản Đa Thế Hệ:** Không một cá nhân vô địch; sức mạnh tích lũy qua sổ sách, truyền thừa và hy sinh của nhiều đời nối tiếp.
+9. **Ván Cờ Đa Phe Tự Kìm Chân:** Phe yếu sống sót nhờ lợi ích giữa các thế lực mạnh khóa tay nhau (cấm vận, truyền thông, điều khoản trung lập).
+10. **Phi Siêu Nhiên Tuyệt Đối (*Hard Realism*):** 100% chứng cứ, log hệ thống phân tán, dòng tiền, pháp y, luật sư và tâm lý tội phạm đời thực.
 
-### 3. Kho Cặp Nhân Vật Chính × Đối Thủ Tương Phản (8 Cặp Đắt Giá)
-1. **Kẻ Kế Toán / Thanh Tra Khô Khan × Thiên Tài Lừa Đảo Sân Khấu** (trật tự sổ sách vs hỗn loạn nghệ thuật).
-2. **Dược Sư / Pháp Y Hèn Mọn × Quyền Thần Đứng Sau Triều Chính** (sự thật trên xác chết vs sự thật trên sử sách).
-3. **Kỹ Sư Thực Dụng × Đại Tế Tư Bảo Vệ Nghi Lễ Cũ** (quy trình thực chứng vs đức tin giữ ổn định xã hội).
-4. **Tộc Trưởng Phàm Nhân Chuyển Giao Nhiều Đời × Cổ Tiên Bất Tử** (tiếp sức thế hệ vs đơn độc vĩnh hằng).
-5. **Hai Điệp Viên Nằm Vùng Hai Phía (*Vô Gian Đạo*)** (kẻ thiện phải đóng vai ác vs kẻ ác được tôn làm người hùng).
-6. **Kẻ Nổi Dậy Thực Dụng × Thanh Tra Đế Chế Liêm Khiết (*Andor*)** (chính nghĩa bẩn tay vs kỷ luật phục vụ cỗ máy độc tài).
-7. **Hai Nửa Ký Ức Trong Cùng Một Cơ Thể (*Severance*)** (chính mình bên ngoài vừa hợp tác vừa nghi kỵ chính mình bên trong).
-8. **Kẻ Yếu Giữ Ký Ức Vòng Lặp × Kẻ Mạnh Thao Túng Chính Luật Vòng Lặp** (bất đối xứng thời gian vs bất đối xứng quyền lực).
+### 3. Kho Cặp Nhân Vật Chính × Đối Thủ Tương Phản (6 Cặp Chuẩn Điện Ảnh)
+1. **Dược sĩ / Pháp y / Kỹ sư giữ nghề × Kẻ đứng đầu bộ máy tình báo–quyền lực** (sự thật thực chứng vs sự thật phục vụ ổn định chính trị).
+2. **Thư ký sổ sách / Kiểm toán viên × Lão quái thao túng thị trường / quỹ đen** (những con số biết nói vs quyền lực hợp pháp trên giấy).
+3. **Học trò giữ sử thật × Tân vương cần viết lại lịch sử để giữ ngai vàng** (lương tri văn nhân vs tàn nhẫn đế vương).
+4. **Thợ sông nước dân gian × Bác sĩ/Kỹ sư Tây học lý tính** (kinh nghiệm bản địa va chạm khoa học thực nghiệm rồi bổ khuyết cho nhau).
+5. **Kỹ sư thực dụng cải cách × Đại tế tư / Quý tộc bảo vệ trật tự cũ** (tiến hóa công nghệ vs đức tin giữ ổn định xã hội).
+6. **Kẻ bị gài làm con tốt thí × Đồng minh cũ nay là chỉ huy bên kia chiến tuyến** (ân tình quá khứ vs lợi ích sống còn hiện tại).
 
-### 4. Mười Bốn Công Thức Trộn Thể Loại (*Cross-Media Mashup*)
-1. **Tu Tiên × Tư Bản / Tín Dụng** *(Một Tiền Tu Thập Ma Tiên? × Spice and Wolf)*.
-2. **Dân Gian Á Đông (Hí Kịch / Vớt Xác / Rừng Thiêng) × Cthulhu** *(Đạo Quỷ Dị Tiên × Hí Thần × The Wailing)*.
-3. **Cổ Trang Quyền Mưu × Trinh Thám Pháp Y / Độc Học** *(Đại Phụng × Dược Sư Tự Sự × Tên Của Đóa Hồng)*.
-4. **Vô Hạn Lưu Quy Tắc × Vòng Lặp Tri Thức × Liar Game** *(Thập Nhật Chung Yên × Outer Wilds × Khai Đoan)*.
-5. **Gia Tộc Đa Thế Hệ × Pháp Bảo Tĩnh / Bất Tử Xuyên Thời Đại** *(Huyền Giám Tiên Tộc × Trăm Năm Cô Đơn × Baccano!)*.
-6. **Kỹ Sư Thực Nghiệm × Trung Cổ / Mạt Thế Lò Sưởi** *(Lâm Cao Khải Minh × Frostpunk × Estate Developer)*.
-7. **Săn Di Vật Vùng Cấm (*Stalker*) × Khảo Cổ Sông Nước Bản Địa** *(Dã Ngoại Bên Đường × Ma Xuy Đăng × Vàng và Máu)*.
-8. **Cyberpunk × Tách Ký Ức × Điệp Viên Lạnh** *(Severance × Dạ Đích Mệnh Danh Thuật × Neuromancer × John le Carré)*.
-9. **Đệ Tứ Thiên Tai (NPC Quản Lý Game) × Xây Dựng Thế Lực** *(Siêu Thần Cơ Giới Sư × Giá Du Hí × Pick Me Up)*.
-10. **Hành Chính Văn Phòng × Kinh Dị Dị Thường (*SCP*)** *(Control × Chernobyl × Alan Wake 2)*.
-11. **Đếm Ngược Túc Mệnh × Thám Hiểm Kỳ Quan Vực Sâu** *(Clair Obscur: Expedition 33 × Made in Abyss × Frieren)*.
-12. **Trinh Thám Khoảnh Khắc Cuối / Nhảy Ảnh × Tâm Lý Tội Phạm** *(Obra Dinn × Link Click × Disco Elysium × Signal)*.
-13. **Cách Mạng Vô Danh × Địa Chính Trị / Thế Giới Ngầm Đồng Xu Đen** *(Andor × The Wire × John Wick × Vô Gian Đạo)*.
-14. **Tech-Thriller Chuyên Môn (Hệ Thống Dữ Liệu / Tài Chính / Y Tế) × Biến Chất Nhân Tính** *(Breaking Bad × Succession × Black Mirror)*.
+### 4. Tám Công Thức Trộn Thể Loại Sạch Bản Quyền (*IP-Safe Mashups*)
+1. **Tu Tiên × Kinh Tế Tín Dụng × Gia Tộc Đa Thế Hệ** (thế chấp thọ nguyên vay linh khí).
+2. **Cổ Sử Gió Mùa ĐNA × Đấu Trí Thủy Văn & Lương Thực** (0% siêu nhiên, visual nhiệt đới độc bản).
+3. **Linh Dị Sông Nước 1920s × Pháp Y Thực Nghiệm** (không khí điện ảnh Việt Nam cực hiếm).
+4. **Dị Biến Đô Thị Tối Giản (1 quy luật lệch nhỏ) × Trinh Thám Bảo Hiểm / Pháp Lý** (kinh phí quay phim thấp, sức nặng tâm lý cực lớn).
+5. **Trắc Địa Hang Động / Thủy Âm Đại Dương × Kinh Dị Khoa Học Địa Chất** (khai thác địa hình thật, tạo nỗi sợ từ thiên nhiên & dữ liệu sai lệch).
+6. **Dược Học Thời Chiến × Tình Báo Ba Mang Vùng Đệm** (chính kịch chiến tranh căng não chuẩn giải thưởng).
+7. **Kỹ Nghệ Luyện Kim / Cải Cách Lãnh Địa × Chính Trị Cấm Vận** (kết hợp tư duy hệ thống & kinh tế thực tế).
+8. **Tech-Thriller Hệ Thống Dữ Liệu / Heist Dòng Tiền × Chính Kịch Xã Hội Đương Đại** (chuyên môn thực tế, 0% trùng lặp IP nước ngoài).
 
 ---
 

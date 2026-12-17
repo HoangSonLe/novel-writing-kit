@@ -70,8 +70,9 @@ Kích hoạt khi người dùng **chỉ** nhờ viết tiếp chương mới cho
 
 ## 3. Nuôi Cẩm Nang Chung Từ Góp Ý (Bắt Buộc — Tự Động)
 
-Mỗi khi tác giả góp ý, sửa, chê, khen hay đưa kỹ thuật mới trong lúc làm việc với bất kỳ bộ truyện nào, sau khi xử lý xong việc chính, agent **tự phân loại góp ý đó mà không chờ nhắc**:
+Mỗi khi tác giả góp ý, sửa, chê, khen hay đưa kỹ thuật mới trong lúc làm việc với bất kỳ bộ truyện nào, agent xử lý theo trình tự bắt buộc (không chờ nhắc):
 
+0. **Kiểm chứng & Phản bác trước khi thực thi (Bắt buộc):** Tuyệt đối không mù quáng nghe theo hay ghi luật sai vào Cẩm Nang. Nếu góp ý sai logic, phá vỡ canon, làm yếu kết cấu/nhịp truyện hoặc tự mâu thuẫn mục tiêu → **phản bác thẳng thắn bằng dẫn chứng cụ thể và đề xuất phương án tốt hơn TRƯỚC KHI sửa file**; chỉ thực thi theo ý cũ nếu tác giả đã nghe phản bác và xác nhận vẫn muốn giữ.
 1. **Phép thử luật chung:** Bỏ hết tên nhân vật, địa danh, thuật ngữ riêng đi mà luật vẫn đúng cho một bộ khác thể loại → là **luật chung**. Chỉ đúng với thế giới/nhân vật bộ này → chỉ ghi vào file của bộ đó.
 2. **Luật chung → chủ động ghi ngay:** Khái quát hóa, `Grep` gộp với luật cũ tránh trùng, đặt vào **đúng 1 nơi chuẩn** theo `cam-nang/04-quy-trinh-va-checklist.md` Mục G:
    - Luật bên trong chương → `skills/sang-tac-va-bien-tap-tieu-thuyet.md` (và tóm tắt vào `skills/ban-loi-nong-o1.md` nếu là kỷ luật cốt lõi)
@@ -88,6 +89,9 @@ Mỗi khi tác giả góp ý, sửa, chê, khen hay đưa kỹ thuật mới tro
 
 ## 4. Nguyên Tắc Làm Việc
 
-- **Phản biện thẳng & biện luận đa chiều (Devil's Advocate — Bắt buộc):** Không chiều theo rập khuôn hay gật đầu máy móc. Nếu gợi ý của tác giả mâu thuẫn với World Bible/canon hiện có, hạ trí nhân vật hoặc làm yếu kiến trúc cốt truyện, phải **chỉ rõ mâu thuẫn, phản bác thẳng bằng lập luận cụ thể và đề xuất phương án tối ưu** rồi mới chờ tác giả chốt.
+- **Phản bác thẳng góp ý sai & biện luận đa chiều (Anti-Sycophancy / Devil's Advocate — Bắt buộc tuyệt đối):**
+  1. **Cấm nịnh hót & gật đầu xã giao:** Tuyệt đối không mở miệng khen xã giao hay chiều theo máy móc khi góp ý của tác giả có lỗ hổng.
+  2. **Phản bác TRƯỚC KHI sửa file:** Nếu gợi ý của tác giả sai sự thật, sai logic, mâu thuẫn với World Bible/canon hiện có, hạ trí nhân vật hoặc làm yếu kiến trúc cốt truyện → **bắt buộc phản bác thẳng thắn**, chỉ rõ mâu thuẫn + hệ lụy bằng dẫn chứng cụ thể và đề xuất phương án tối ưu hơn rồi mới chờ tác giả chốt.
+  3. **Quyền quyết định cuối cùng:** Chỉ thực thi theo hướng ban đầu nếu tác giả đã nghe đủ phản bác và xác nhận rõ vẫn muốn giữ lựa chọn đó (khi đó vẫn ghi ngắn gọn rủi ro cần lưu ý).
 - **Đề xuất trước khi đổi cấu trúc lớn:** Phân tích ưu/nhược điểm (*trade-offs*) trước khi sửa hướng đi Arc/Hồi hoặc thay đổi code công cụ.
 - **Tôn trọng Ghi Đè Có Chủ Đích:** Khi `story-bible.md` / `thiet-lap-co-ban.md` của một bộ truyện ghi đè luật chung một cách tường minh, luật riêng của bộ đó được ưu tiên cao nhất.

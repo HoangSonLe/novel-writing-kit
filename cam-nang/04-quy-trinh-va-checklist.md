@@ -87,7 +87,7 @@ py -3 tools/audit-novel-chapter.py --project <bo> --latest
 ### Bước 3.5 — Đồng bộ ngược dàn khung
 
 - Chương vừa viết lệch kế hoạch (giao kèo đến sớm/muộn, mất đồ, vết thương dài ngày, đổi tuổi/mốc hẹn) → **sửa ngay các beat tương lai** trong `dan-khung-*.md`.
-- Tool báo `[FORWARD AUDIT DUE]` (chạm mốc cuối Chặng) → chạy `--audit-outline` và soát **5 trục** ở [03](./03-kien-truc-truong-thien.md) Mục 3.3.
+- Tool báo `[FORWARD AUDIT DUE]` (chạm mốc cuối Chặng) → chạy `--audit-outline` và soát **6 trục** ở [03](./03-kien-truc-truong-thien.md) Mục 3.3.
 
 ### Bước 4 — Chốt chương với Continuity Delta
 
@@ -198,9 +198,11 @@ novel-writing-kit/
 
 ### F.1. Cuối Chặng (7–10 chương)
 
-- [ ] Chạy `--audit-outline`; soát 5 trục ([03](./03-kien-truc-truong-thien.md) Mục 3.3) cho các Chặng còn lại của Hồi.
+- [ ] Chạy `--audit-outline`; soát 6 trục ([03](./03-kien-truc-truong-thien.md) Mục 3.3) cho các Chặng còn lại của Hồi.
 - [ ] Chặng vừa qua có ít nhất 1 trận Main bị động không (tỉ lệ 45/35/20)?
 - [ ] Có lặp mô-típ trận hay mô-típ mở chương không?
+- [ ] **Chống vòng lặp cày–rèn–buff (*Anti-Treadmill*):** Chặng vừa qua có đổi phương thức giải quyết so với Chặng trước (không lặp công thức `gặp khó → rèn/buff → vượt ải`) và có thay đổi vĩnh viễn ít nhất 1 trục hiện trạng phi-chỉ-số (quan hệ / vị thế / tầng sự thật / cục diện phe) không?
+- [ ] **Ngưỡng chấp nhận thế giới quan (*Anti-Truman-Show*):** Có đoạn nào mang mùi "thế giới tự dọn sẵn kẻ địch đúng cấp / vật liệu / cơ duyên vừa lúc Main cần" không?
 - [ ] Nhân vật cảnh nền / biến số đúng ngân sách Hồi chưa?
 
 ### F.2. Cuối Hồi (25–35 chương) — Nén cuốn chiếu
@@ -227,6 +229,7 @@ novel-writing-kit/
 
 **Phép thử luật chung:** bỏ hết tên nhân vật, địa danh, thuật ngữ riêng mà luật vẫn đúng cho một bộ khác thể loại.
 
+0. **Kiểm chứng & phản bác trước khi tiếp thu (Bắt buộc):** Nếu góp ý của tác giả sai logic, phá canon, làm yếu truyện hoặc mâu thuẫn mục tiêu → phản bác thẳng bằng dẫn chứng cụ thể và đề xuất phương án tối ưu trước khi sửa hay ghi luật; tuyệt đối không mù quáng ghi góp ý sai vào cẩm nang.
 1. **Khái quát hóa**: bỏ tên nhân vật, địa danh, thuật ngữ riêng; thay bằng ví dụ trung tính.
 2. **Tìm trước khi ghi**: `Grep` cẩm nang và Skill; đã có luật tương tự thì bổ sung vào đó, không tạo bản trùng.
 3. Đặt vào **đúng một nơi**: luật trong chương → Skill; kiến trúc → [03](./03-kien-truc-truong-thien.md); câu chữ → [02](./02-ky-thuat-van-chuong.md); thao tác → file này; luật nền → [01](./01-thiet-luat-cot-loi.md).

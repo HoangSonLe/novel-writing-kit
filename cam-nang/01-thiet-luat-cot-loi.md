@@ -28,6 +28,14 @@ Chốt đủ 7 thông số dưới đây trong `thiet-lap-co-ban.md` + `story-bi
 
 Tiết chế Hán–Việt sáo mòn khi không hợp bối cảnh. Bỏ hẳn từ convert máy.
 
+### Nguyên tắc Sạch Bản Quyền Chuyển Thể (*IP-Clean & Film-Clearance Rule* — Bắt buộc mọi bộ)
+
+Vì mục tiêu đường dài là **đủ chuẩn chuyển thể phim điện ảnh / series**, mọi ý tưởng ở Giai đoạn 0 bắt buộc vượt qua **3 rào chắn chống trùng lặp IP**:
+
+1. **Chỉ mượn *cấu trúc trừu tượng / kỹ thuật kể chuyện*, CẤM bê nguyên *high-concept chữ ký* của 1 IP đơn lẻ** (vd: cấm sao chép combo *chip tách ký ức công sở*, *khách sạn trung lập + đồng xu sát thủ*, *bia đá đếm ngược tuổi hóa tro*, *nhảy vào ảnh chụp 12 giờ*, *la bàn xem 3 giây cuối tàu ma*, *tập đoàn PR sở hữu siêu nhân*, *Cục cắt tỉa dòng thời gian*).
+2. **Quy tắc 3 Nguồn Xa Họ + 1 Lõi Tự Sinh (*3 Distant Parents + 1 Original Spine*):** Ý tưởng đạt chuẩn phải phối tối thiểu **3 nguồn khác hẳn thể loại/văn hóa** (vd: một chất liệu đời sống/lịch sử thật + một cơ chế kinh tế/tâm lý + một bối cảnh bản địa), có **1 cơ chế lõi tự sáng tạo** không thể tóm bằng câu *"giống phim X bản Việt"*, và **đổi sạch bộ 3 dấu hiệu nhận diện IP**: *bối cảnh đặc thù · đạo cụ/luật chữ ký · cấu trúc tổ chức/phe phái*.
+3. **Phép thử Pháp Lý Hãng Phim (*Studio E&O Clearance Test*):** Nếu đọc logline 2 câu mà người nghe hoặc luật sư bản quyền lập tức gọi tên được **1 tác phẩm nổi tiếng cụ thể** → **LOẠI BỎ HOẶC ĐẬP ĐI XÂY LẠI NGAY**, tuyệt đối không dựng dàn khung.
+
 ---
 
 ## 2. Tám Thiết Luật
@@ -135,7 +143,7 @@ Trước khi duyệt một hướng arc, cơ chế hay twist lớn, đi qua đ�
 
 ## 4. Kho DNA tham chiếu (Bản tóm gọn · Toàn tập ở File `05`)
 
-> **Mở rộng đầy đủ (350+ tác phẩm đa phương tiện):** Xem [**05 — Kho Tác Phẩm Tham Chiếu, Phân Loại Thể Loại & Ma Trận Lego Ý Tưởng**](./05-kho-tac-pham-va-lego.md) — gồm **Top 10 webnovel Trung Quốc theo sàn & các năm** (Khởi Điểm 2005–2025, Cà Chua Đỉnh Phong Bảng, Tấn Giang, Tung Hoành, Thứ Nguyên Miêu, Thất Miêu, 17K, Đậu Biện), **Webnovel Hàn–Nhật**, **Văn học 8 khu vực thế giới**, **130+ Video Game · Anime/Manga/Donghua · Điện Ảnh & Phim Bộ (đến 2025)**, bản đồ **12 hệ thể loại** và **Ma trận Lego Đa Phương Tiện**. Phần dưới đây giữ bản tóm tắt nhanh để tiết kiệm token khi chỉ rà Thiết Luật.
+> **Mở rộng đầy đủ (380+ tác phẩm đa phương tiện):** Xem [**05 — Kho Tác Phẩm Tham Chiếu, Phân Loại Thể Loại & Ma Trận Lego Ý Tưởng**](./05-kho-tac-pham-va-lego.md) — gồm **Top 10 webnovel Trung Quốc theo sàn & các năm** (Khởi Điểm 2005–2025, Cà Chua Đỉnh Phong Bảng, Tấn Giang, Tung Hoành, Thứ Nguyên Miêu, Thất Miêu, 17K, Đậu Biện), **Webnovel Hàn–Nhật**, **Văn học 8 khu vực thế giới**, **160+ Video Game · Anime/Manga/Donghua · Điện Ảnh & Phim Bộ · Comics (Marvel / DC / Vertigo / Image)**, bản đồ **12 hệ thể loại** và **Ma trận Lego Nguyên Sang**. Phần dưới đây giữ bản tóm tắt nhanh để tiết kiệm token khi chỉ rà Thiết Luật.
 
 Mỗi bộ chọn **2–4 nguồn chính**; phần còn lại chỉ dùng làm gia vị. Ghi nguồn đã chọn vào `thiet-lap-co-ban.md`.
 
@@ -201,7 +209,7 @@ Mỗi bộ chọn **2–4 nguồn chính**; phần còn lại chỉ dùng làm g
 
 ## 5. Kho ý tưởng chưa dùng (cho bộ sau)
 
-> **Ma trận ghép ý tưởng đầy đủ:** Xem [**05 — Kho Tác Phẩm Tham Chiếu & Ma Trận Lego Ý Tưởng**](./05-kho-tac-pham-va-lego.md) **Phần E** (*Ma trận Lego Đa Phương Tiện*: 15 sân khấu · 14 cơ chế sức mạnh/luật chơi · 8 cặp Main×Rival · 14 công thức mashup) để tự lắp ghép khái niệm gốc cho bộ truyện của bạn.
+> **Ma trận ghép ý tưởng sạch IP đầy đủ:** Xem [**05 — Kho Tác Phẩm Tham Chiếu & Ma Trận Lego Ý Tưởng**](./05-kho-tac-pham-va-lego.md) **Phần E** (*Ma trận Lego Nguyên Sang*: 12 sân khấu sạch IP · 10 nguyên lý cơ chế trừu tượng · 6 cặp Main×Rival · 8 công thức *IP-Safe Mashups*) để tự lắp ghép khái niệm gốc vượt qua *Studio E&O Clearance Test*.
 
 ### 3 sân khấu nền mẫu & hình mẫu Main cốt lõi
 - **Kinh đô sương mù & bàn cờ bất tử** (Monte Cristo × Quỷ Bí × The First Law): cận đại đèn khí – xe ngựa; quý tộc dạ hội trên mặt đất, ngân hàng – giáo hội – kẻ sống nghìn năm thao túng bên dưới.

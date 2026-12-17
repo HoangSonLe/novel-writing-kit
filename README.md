@@ -10,7 +10,7 @@
 2. [Cấu trúc thư mục](#2-cấu-trúc-thư-mục)
 3. [Bắt đầu nhanh trong 5 phút (Quick Start)](#3-bắt-đầu-nhanh-trong-5-phút-quick-start)
 4. [Chu trình viết 1 chương chuẩn `O(1)`](#4-chu-trình-viết-1-chương-chuẩn-o1)
-5. [7 điều PHẢI CHÚ Ý (Bẫy hay gặp & Kinh nghiệm thực chiến)](#5-7-điều-phải-chú-ý-bẫy-hay-gặp--kinh-nghiệm-thực-chiến)
+5. [8 điều PHẢI CHÚ Ý (Bẫy hay gặp & Kinh nghiệm thực chiến)](#5-8-điều-phải-chú-ý-bẫy-hay-gặp--kinh-nghiệm-thực-chiến)
 6. [14 cổng kiểm định cơ học 0-token & 6 Preset thể loại](#6-14-cổng-kiểm-định-cơ-học-0-token--6-preset-thể-loại)
 7. [Dùng với từng AI Agent (Claude Code · Antigravity · Cursor · Codex)](#7-dùng-với-từng-ai-agent-claude-code--antigravity--cursor--codex)
 8. [Bảng lệnh tra cứu nhanh](#8-bảng-lệnh-tra-cứu-nhanh)
@@ -45,9 +45,9 @@ novel-writing-kit/
 │   ├── README.md                          ← Bản đồ cẩm nang & lối tắt theo tình huống
 │   ├── 01-thiet-luat-cot-loi.md           ← 7 thông số định vị · 8 Thiết Luật · Kho DNA
 │   ├── 02-ky-thuat-van-chuong.md          ← Vệ sinh TTS · 3 hệ xưng hô · 7 nhóm cấm AI · Khóa ngày-giờ 3 tầng
-│   ├── 03-kien-truc-truong-thien.md       ← Quy mô · Nhịp 45/35/20 · Arc · 5 trục kiểm toán · Hệ sức mạnh · Nhân vật 5 chiều
+│   ├── 03-kien-truc-truong-thien.md       ← Quy mô · Nhịp 45/35/20 · Anti-Treadmill · 6 trục kiểm toán · Anti-Truman-Show · Hệ sức mạnh · Nhân vật 5 chiều
 │   ├── 04-quy-trinh-va-checklist.md       ← Thứ tự thao tác Giai đoạn 0→1 · Vòng lặp chương · Nén cuối Hồi
-│   ├── 05-kho-tac-pham-va-lego.md         ← Tra cứu nguội: 350+ tác phẩm (Truyện · Game · Anime · Phim) & Ma trận Lego
+│   ├── 05-kho-tac-pham-va-lego.md         ← Tra cứu nguội: 380+ tác phẩm (Truyện · Game · Anime · Phim · Comics) & Ma trận Lego sạch IP
 │   └── mau/                               ← 8 file khung trống chuẩn O(1) (tự động chép khi --scaffold)
 │       ├── thiet-lap-co-ban.md
 │       ├── story-bible.md
@@ -149,7 +149,7 @@ python3 tools/build-novel-ebook.py --project novels/01-ten-bo --author "Bút Dan
 
 ---
 
-## 5. 7 điều PHẢI CHÚ Ý (Bẫy hay gặp & Kinh nghiệm thực chiến)
+## 5. 8 điều PHẢI CHÚ Ý (Bẫy hay gặp & Kinh nghiệm thực chiến)
 
 Đây là những điểm cốt tử giúp hệ thống chạy mượt qua hàng trăm chương — bỏ qua chúng là hệ thống mất tác dụng ngay:
 
@@ -180,13 +180,20 @@ python3 tools/build-novel-ebook.py --project novels/01-ten-bo --author "Bút Dan
   - **Văn kể:** tả bằng ánh sáng, thời tiết, nhịp chuông (`maxBodyCalendarDates <= 1`, `maxExactMinuteClocks <= 1`).
   - **Khối `## Continuity Delta` cuối file chương:** ghi ngày–giờ số dạng `DD/MM/YYYY` và số dư tồn kho chính xác để máy kiểm toán tự động (file EPUB sẽ tự cắt bỏ khối này khi đóng gói).
 
-### Chú ý 6 — Đồng bộ ngược dàn khung & Kiểm toán tương lai 5 trục
+### Chú ý 6 — Đồng bộ ngược dàn khung, Kiểm toán tương lai 6 trục & Chống vòng lặp "cày–rèn–buff"
 - Kiểm định Chương `N` với Chương `N-1` chỉ khóa được **quá khứ**. Ngay khi một chương vừa viết làm lệch kế hoạch (mất đồ sớm hơn dự kiến, đổi mốc hẹn, thương tích dài ngày), hãy **sửa ngay các beat tương lai** trong `dan-khung-*.md`.
-- Cuối mỗi Chặng (7–10 chương), khi tool báo `[FORWARD AUDIT DUE]`, chạy `--audit-outline` và soát đủ **5 trục**: *(1) Giao kèo & hạn chót*, *(2) Tuổi tác & nhịp trôi thời gian*, *(3) Động cơ đi/ở lại của Main*, *(4) Tồn kho No-Asspull*, *(5) Đáp án nội bộ cho phục bút đã gieo*.
+- Cuối mỗi Chặng (7–10 chương), khi tool báo `[FORWARD AUDIT DUE]`, chạy `--audit-outline` và soát đủ **6 trục**: *(1) Giao kèo & hạn chót*, *(2) Tuổi tác & nhịp trôi thời gian*, *(3) Động cơ đi/ở lại của Main*, *(4) Tồn kho No-Asspull*, *(5) Đáp án nội bộ cho phục bút đã gieo*, và *(6) Chống vòng lặp cày–rèn–buff (`Anti-Treadmill`: cấm lặp `gặp khó → rèn/buff → vượt ải` 2 Chặng liên tiếp, bắt buộc đổi vĩnh viễn ít nhất 1 trục hiện trạng phi-chỉ-số như quan hệ/vị thế/sự thật/cục diện phe)* — đồng thời rà **Ngưỡng chấp nhận thế giới quan (*Anti-Truman-Show*)** để thế giới không mang mùi "phụ bản tự dọn sẵn kẻ địch vừa cấp cho Main".
 
-### Chú ý 7 — Mọi luật chung đều được phép "Ghi đè có chủ đích"
+### Chú ý 7 — Tảng Băng Trôi 80/20: Cấm biến truyện thành sổ kế toán chế đồ hay báo cáo kỹ thuật
+- Hậu trường vẫn tính toán chặt 100% logic & số học *No-Asspull*, nhưng lên trang **chỉ giữ 20% hình ảnh sờ–nghe–thấy trực quan**:
+  - **Đồ nào dùng mới nhắc (*No Inline Inventory Audit*):** Không lôi tồn kho, số dư đạn/tiền, vết sẹo/thương tích cũ không tham gia vào cảnh hiện tại ra điểm danh trong thân văn — mọi số dư cộng–trừ chốt gọn trong `## Continuity Delta`.
+  - **Chống sổ kế toán chế đồ (*One-Time Craft & Off-Screen Maintenance*):** Chỉ tả kỹ thao tác chế đồ lần đầu (2–3 mảnh cốt lõi, không đọc hóa đơn ốc vít/giá lẻ); từ lần thứ 2 trở đi nén gọn 1–3 câu.
+  - **Chống tường chữ kỹ thuật & chẻ lẻ thời gian:** Khóa **tối đa 1 thuật ngữ riêng của truyện trong cùng 1 câu**, cấm thuật ngữ sách giáo khoa điện/giải phẫu nặng nề và cấm chẻ khoảnh khắc thành phép cộng phần mười giây (`0,4s + 0,4s + 0,3s`). Càng lên cảnh giới trung–cao càng **co giãn (*Zoom-Out*)** để dồn 80–90% dung lượng về cốt truyện chính, phe phái và bước ngoặt nhân vật.
+  - **Sạch bản quyền chuyển thể (*IP-Clean*):** Ở Giai đoạn 0, áp dụng *3 Nguồn Xa Họ + 1 Lõi Tự Sinh* và *Studio E&O Clearance Test* trong `cam-nang/01-thiet-luat-cot-loi.md` — cấm bê nguyên *high-concept chữ ký* của 1 IP đơn lẻ.
+
+### Chú ý 8 — Mọi luật chung đều được phép "Ghi đè có chủ đích"
 - Bộ khung mặc định tối ưu cho truyện đấu trí – sinh tồn – trường thiên thực tế. Nếu bộ truyện của bạn thuộc dòng hài hước, đời thường, hoặc cần phong cách riêng, **đừng xóa luật chung trong `cam-nang/`** — hãy ghi rõ vào mục **"Ghi đè luật chung"** trong `thiet-lap-co-ban.md` của bộ đó (luật riêng của bộ luôn thắng cẩm nang!).
-- Khuyến khích **giữ thói quen phản biện với AI**: trong `CLAUDE.md` đã bật quy tắc *Devil's Advocate* — nếu bạn đưa ý tưởng làm gãy canon hoặc hạ trí nhân vật, AI sẽ chỉ rõ mâu thuẫn trước khi viết.
+- Khuyến khích **giữ thói quen phản biện với AI**: trong `CLAUDE.md` đã bật quy tắc *Anti-Sycophancy / Devil's Advocate* — nếu bạn đưa ý tưởng làm gãy canon, hạ trí nhân vật hoặc sai logic, AI sẽ phản bác thẳng kèm phương án tối ưu trước khi sửa file.
 
 ---
 

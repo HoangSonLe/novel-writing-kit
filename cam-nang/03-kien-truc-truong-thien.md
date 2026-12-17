@@ -63,6 +63,12 @@ Cấm lướt sự kiện kiểu tóm tắt kịch bản ở bất kỳ nhịp n
 | 3 | Đổi không gian; chuẩn bị bài bản; một biến số phá kế hoạch |
 | 4 | Cao trào đóng Hồi; trả giá; mở móc sang Hồi sau |
 
+**Chống Vòng Lặp Cày–Rèn–Buff–Đánh (*Anti-Treadmill & Anti-Grind-Loop* — Bắt buộc mọi Hồi/Chặng):**
+Khuôn 4 Chặng trên chỉ là nhịp tham chiếu; **tuyệt đối không** để truyện rơi vào vòng lặp công thức `gặp khó → đi rèn/chế đồ/tự buff → vượt ải → gặp kẻ khó hơn → lặp lại` (ngay cả khi cảnh rèn đã nén gọn 1–3 câu, lặp cấu trúc cốt truyện vẫn gây chán):
+1. **Xoay vòng loại hình xung đột & phương thức giải quyết (*Conflict & Resolution Diversity*):** Cấm giải quyết **2 Chặng liên tiếp** bằng cùng một công thức *"rèn đồ / nâng bậc / buff mới để thắng giao đấu"*. Xen kẽ các trục giải quyết khác chất: **đàm phán & mặc cả lợi ích** · **điều tra & bóc trần bí mật** · **rút lui cắt lỗ & sống sót dưới thế yếu** · **lựa chọn đạo đức / bảo vệ quan hệ (thứ sức mạnh không giải nổi)** · **đổi phe / phá bàn cờ chính trị** · rồi mới tới trận thực chiến. Khi lên bậc, **bản chất bài toán phải đổi chất**, không chỉ nhân đôi chỉ số đối thủ (*Anti-Numbers-Go-Up*).
+2. **Thay đổi hiện trạng không thể đảo ngược (*Irreversible Status-Quo Shift / Anti-Reset*):** Khép mỗi Chặng lớn hoặc Hồi, cấm để Main *"mạnh thêm một nấc rồi quay về đúng vị thế cũ để cày tiếp"*. Phải biến đổi vĩnh viễn ít nhất **1 trong 4 trục phi-chỉ-số**: *(a) Quan hệ cốt lõi* (thêm đồng minh thật / rạn vỡ / mất người), *(b) Vị thế xã hội / địa bàn / danh phận*, *(c) Bức tranh sự thật thế giới* (lật tầng bí mật đổi mục tiêu Main), hoặc *(d) Cục diện phe phái* (một thế lực sụp, luật chơi mới ra đời).
+3. **Giữ cân bằng với *No-Asspull*:** Không xóa bỏ việc chuẩn bị hay tích lũy (xóa sẽ phá tính thuyết phục của thế giới); tách rạch ròi: **rèn luyện/chuẩn bị là nhịp nền thưa hoặc đẩy hậu trường (*off-screen*)**, không biến nó thành trục kịch tính lặp lại của từng Chặng.
+
 ---
 
 ## 3. Thiết kế arc
@@ -83,15 +89,16 @@ Cấm lướt sự kiện kiểu tóm tắt kịch bản ở bất kỳ nhịp n
 
 Mỗi cơ chế ghi nguồn DNA (xem [01](./01-thiet-luat-cot-loi.md) Mục 4) để biết đang mượn tinh thần của ai và tránh mượn trùng.
 
-### 3.3. Kiểm toán lỗ hổng tương lai — 5 trục
+### 3.3. Kiểm toán lỗ hổng tương lai — 6 trục
 
-Mỗi lần chốt dàn khung một Hồi (và sau mỗi Chặng), soát 5 trục cho các Chặng còn lại:
+Mỗi lần chốt dàn khung một Hồi (và sau mỗi Chặng), soát 6 trục cho các Chặng còn lại:
 
 1. **Tài nguyên sống còn** (thuốc, tiền, đạn, lương thực) — đủ đến đâu, khi nào cạn, nguồn kế tiếp là gì.
 2. **Tuổi tác & thời gian** — mốc lịch, mùa, lễ hội, tuổi các nhân vật.
 3. **Động cơ ở lại / rời đi** — vì sao Main còn ở bối cảnh này.
 4. **Tồn kho & vật tư (No-Asspull)** — món nào phải gieo trước trận nào.
 5. **Đáp án nội bộ & phục bút** — câu trả lời thật của mọi bí ẩn đang mở, và phục bút nào trả ở đâu.
+6. **Chống vòng lặp cày–rèn–buff & đổi hiện trạng (*Anti-Treadmill*):** phương thức giải quyết của Chặng kế có khác Chặng vừa qua không (tránh lặp `gặp khó → rèn/buff → vượt ải`), và kết Chặng/Hồi có thay đổi vĩnh viễn ít nhất 1 trục hiện trạng phi-chỉ-số (quan hệ / vị thế / sự thật / cục diện phe) không.
 
 ---
 
@@ -190,6 +197,8 @@ Giữ trần phá hủy ở bậc thấp chặt chẽ là cần thiết để b�
 - **Ràng buộc cá nhân đúc "Quy tắc riêng" (chống cộng chỉ số phẳng):** Điều kiện tự trói không chỉ đổi lấy `%` sát thương hay xuyên giáp, mà nên vận hành **2 tầng**: *(1) giảm tải/tăng lực đẩy* và *(2) đúc một cơ chế/quy tắc chiến đấu độc bản* mang dấu ấn cá nhân (nối cộng hưởng vật, đóng dấu truy vết, tráo trạng thái nhỏ…) — tạo *Zero Mirror-Match* thật sự.
 - **Tầng kỹ nghệ nền dùng chung (Shared Craft Layer):** Ngoài kỹ năng riêng từng nhánh, nên có một tầng kỹ nghệ phổ thông tiêu hao vật liệu thật và tải tích lũy (cảm ứng nền, vật phẩm dùng một lần, nghi thức thực địa nhỏ, kỹ nghệ thuần hóa/ép quá tải bảo vật) với trần hỗ trợ rõ ràng — vừa giúp nhân vật lấp điểm mù của nhánh mình, vừa nối thẳng chiến đấu vào kinh tế chợ đen/học thuật.
 - **Cân bằng tỷ lệ mô tả:** Không để tài liệu hệ thống viết 70% luật phạt nhưng chỉ mô tả năng lực mỗi bậc trong 1 dòng cộc lốc — sẽ khiến chính tác giả thấy hệ thống bị bóp nghẹt và khó dựng cảnh mãn nhãn.
+- **Chống chồng chất ràng buộc & khớp hạn tài nguyên với nhịp thời gian (*Anti-Constraint-Stacking & Expiry-Pacing Alignment*):** Không đặt thời hạn hết hiệu lực của vũ khí/bùa chú ngắn hơn nhịp bước nhảy thời gian trung bình của truyện (nếu truyện hay nhảy 1–3 tuần mà trang bị hết hạn sau 7 ngày, nhân vật sẽ bị nhốt vào vòng lặp bảo trì/cày đồ nhàm chán). Tránh xếp chồng quá nhiều phạt phụ lên kỹ năng thực chiến nền ở bậc thấp làm nhân vật bị bó tay; thiết kế chuẩn ngay từ gốc với cơ chế **tái sử dụng / tái chế phôi cũ** và giữ trần tự nhiên qua tải tinh thần, trọng lượng mang theo cùng nguyên liệu thật thay vì đẻ thêm luật chắp vá sửa lời thề về sau.
+- **Nâng tầng chi tiết theo cảnh giới (*Zoom-Out Granularity*):** Độ chi li về tiền lẻ, đạn dược và vật tư sinh tồn chỉ nên đặt nặng ở giai đoạn tầng đáy khởi đầu. Khi nhân vật lên tầng trung–cao, chủ động đẩy bảo trì, chế tạo lặp và vật tư phổ thông sang hậu trường (*off-screen*), **dịch chuyển đơn vị chi tiết văn chương lên tầm tương xứng** (*xu lẻ & đạn thường* → *cơ quan/bảo vật độc bản & địa chính trị* → *điều khoản luật & cái giá nhân tính*) và **dồn 80–90% dung lượng về cốt truyện chính, xung đột phe phái cùng bước ngoặt nhân vật** thay vì giải thích các tiểu tiết độc giả tự hiểu được — chỉ giữ lại 1–2 chi tiết nhỏ mang cảm xúc con người (*tia lửa ấm*) và giác quan vật lý sắc nét để văn không bị khô cứng hay bay bổng loãng chữ.
 
 ---
 
@@ -201,7 +210,7 @@ Cấm sắp thua mới rút ra món đồ chưa từng nhắc tới. Mọi đạ
 
 1. **Trinh sát & đọc vị:** quan sát tật, dấu vết, nguồn gốc để suy ra hệ sức mạnh, ràng buộc và tử huyệt đối thủ.
 2. **Địa hình, thời tiết, giờ giấc:** gió, nước, độ dốc, điểm mù ánh sáng, giờ đổi ca — biến bối cảnh thành bẫy.
-3. **Cảnh chế tác + Plan A/B + đường bỏ vỏ bọc:** cho thấy quá trình chuẩn bị trên trang.
+3. **Cảnh chế tác + Plan A/B + đường bỏ vỏ bọc:** cho thấy quá trình chuẩn bị trên trang — nhưng tuân chặt luật ***One-Time Craft & Off-Screen Maintenance*** ([02](./02-ky-thuat-van-chuong.md) Mục 5.5): chỉ tả kỹ thao tác chế tác lần đầu hoặc khi có món/biến cố mới; các lượt tái khắc, tái chế hay bổ sung lặp lại nén gọn 1–3 câu trong văn kể và khóa đủ số học ở `Continuity Delta`.
 4. **Mồi & ép bài tẩy:** kéo đối thủ vào sân nhà hoặc ép họ dùng át chủ bài trước.
 
 ### 6.2. Tỉ lệ 45 / 35 / 20 (chống một màu)
@@ -214,6 +223,7 @@ Cấm sắp thua mới rút ra món đồ chưa từng nhắc tới. Mọi đạ
 
 - **Cấm lặp mô-típ** (vd: "mua đồ → dựng bẫy phòng kín → dụ địch vào") hai trận liên tiếp.
 - **Phản mưu độc lập:** mọi nhân vật phụ chủ chốt đều tự giăng mồi ngược, cài dự phòng, soi sơ hở vỏ bọc của Main.
+- **Khóa mật độ chương chống "nước văn" (*Anti-Stretch Beat Density*):** Trận vòng ngoài, đụng độ phụ hoặc đột phá nhỏ gói gọn trong **1 chương**; chỉ trận trùm đóng Hồi hoặc hỗn chiến đa phe mới kéo **2–4 chương**. Cấm giãn một tình huống nhỏ ra 2–3 chương khiến người viết buộc phải bôi chi tiết kỹ thuật/giải phẫu thừa để đủ định mức chữ.
 
 ### 6.3. Thang hoành tráng theo tầng sức mạnh
 
@@ -265,6 +275,7 @@ Chia hành trình Main thành **3 giai đoạn trưởng thành** (vd: còn do d
 
 - Mỗi Quyển có **3–5 nhân vật địa phương** gắn với bối cảnh Quyển đó, sống vòng đời thật (già đi, chết, rời đi).
 - **1–2 cuộc tái ngộ** sau 8–15 năm trong truyện cho nhân vật cũ — đắt hơn giữ họ đi theo Main suốt.
+- **Mỏ neo phàm nhân mờ dần có chủ đích (*Tốt nghiệp vòng cung + 3 Cửa Sổ Thoáng Qua*):** Với truyện *Main Solo* có khoảng cách tầng sức mạnh ngày càng lớn, không cần kéo nhân vật thân thiết phàm nhân xuyên suốt mọi Quyển sau (dễ biến thành tuyến chính thứ hai làm loãng sự cô độc). Thay vào đó: (1) dồn đất diễn trọn vẹn và **đóng xong vòng cung cá nhân (tốt nghiệp)** của họ ở giai đoạn đầu–giữa để không mang cảm giác bỏ quên; (2) từ các Quyển sau cho họ lùi mờ có chủ đích nhưng giữ **2–3 "cửa sổ thoáng qua" cực ngắn** *(một lá thư ngắn, một cái nhìn từ ngoài khung cửa kính thấy họ già đi và sống bình dị trong thế giới riêng, một cảnh vĩ thanh)* nhằm khóa độ giật thời gian, sự lão hóa và lý do đạo đức khi Main bảo vệ ánh sáng bình thường mà bản thân không còn bước vào được nữa.
 - Hồ sơ 5 chiều đầy đủ **chỉ** cho nhân vật xuyên truyện + nhân vật Quyển đang viết. Quyển sau chỉ cần **khung vai trò** (*Role Blueprint*):
 
 | Mã | Khung vai trò | Tầng giai cấp & thế lực | Chức năng kịch tính & nguồn cảm hứng |
@@ -285,6 +296,7 @@ Khi nhân vật chính bản địa có thân phận thấp nhưng nắm kiến 
 - **Cho thấy vết sẹo học việc *(Show the Scar, Not Just the Answer)*:** Thay vì kể tóm tắt *"thầy từng dạy"*, rải các mảnh ký ức giác quan ngắn (`3–5` dòng) về **lần làm hỏng, vết bỏng/đòn phạt, mùi vị xưởng học việc và một câu thoại sống của người thầy** đúng lúc kỹ năng đó được dùng — không nhồi chương hồi tưởng dài làm chậm nhịp mở truyện.
 - **Giữ ngôn ngữ tư duy & phản xạ đúng thời đại:** Nội tâm nhân vật bản địa dùng từ vựng nghề nghiệp/thời đại của họ (tránh từ khóa kỹ sư hiện đại quá sạch mùi thời đại như *xác suất, biến số, tối ưu hóa, hệ thống*), đồng thời vẫn còn quán tính cảm xúc, nỗi sợ vô thức của thế giới đó.
 - **Chừa điểm mù ngoài chuyên môn & giữ độ chai lì khớp tiểu sử *(chống sửa quá tay)*:** Main giỏi đúng mảng được đào tạo, có thể lúng túng hoặc hớ ở mảng ngoài nghề, nhưng **tuyệt đối không hạ độ lỳ thành phản xạ yếu vía** (run gối, khô họng lạc giọng, mềm lòng sến) nếu tiểu sử đã là kẻ **trưởng thành sớm** từ đáy xã hội/chiến tranh; khi đó căng thẳng chỉ lộ qua tín hiệu thể lý cực kín và thái độ thực dụng tỉnh táo.
+- **Ngoại truyện Hậu Kết soi ngược Khởi Điểm *(Post-Finale Origin Side Story)*:** Nếu muốn độc giả nhìn lại bước chân chập chững thuở học việc của Main bên người thầy, **đặt thành ngoại truyện sau Vĩ thanh chính truyện** thay vì làm Chương 0 hay nhồi hồi tưởng dài ở Quyển 1 (tránh lộ bí mật sớm và tránh tự trói tay *Immutable Past* với các Quyển sau, đồng thời tạo tương phản tối đa giữa đỉnh cao cô độc và thuở còn non nớt). Khóa khung & neo sẵn *callback* nhỏ xuyên chính truyện, giữ nhân vật người thầy đầy khiếm khuyết (không tẩy trắng thành hiền triết toàn năng), và dùng một khung đóng–mở ngắn (*bookend*) nối trực tiếp từ mốc hậu-kết về quá khứ.
 
 ---
 
@@ -346,6 +358,11 @@ Chọn **một trục tư tưởng chủ đạo** của thế giới (vd: tri th
 2. Vì sao thế giới chưa sụp — trật tự này *giải quyết* được vấn đề thật nào?
 3. Kẻ phá vòng vây phải trả cái giá gì?
 
+**Ngưỡng chấp nhận thế giới quan (*Worldview Buy-In & Anti-Truman-Show*):** Một thế giới chặt trên giấy vẫn có thể bị độc giả bác bỏ là "giả" hoặc "mùi game" nếu vi phạm 3 chốt tiếp nhận sau:
+1. **Cầu nối Quen → Lạ (*Familiar-First Entry*):** Dẫn độc giả bước vào thế giới qua những nhu cầu, nỗi sợ và phép tính đời thường ai cũng hiểu (miếng cơm, tiền trọ, sĩ diện, quan hệ, luật tự nhiên quen thuộc), rồi mới bẻ **1–2 quy tắc dị thường** và cho thấy **cả xã hội bình thường thích nghi quanh quy tắc đó** (nghề nghiệp, giá cả, luật lệ, tai nạn). Thế giới càng lạ, phản ứng con người càng phải đời thật.
+2. **Thế giới vận hành độc lập ngoài Main (*Anti-Level-Scaling / Anti-Game-Instance*):** Tuyệt đối không để thế giới giống "phụ bản luyện cấp" xoay quanh nhân vật chính — cấm hiện tượng đi đâu cũng gặp đúng kẻ địch vừa tầm hoặc đúng lúc bí lại lòi ra đúng vật liệu/cơ duyên/sư phụ. Phải cho thấy thế giới tự vận động vì lợi ích của các phe khác: tồn tại cả những mối nguy vượt hẳn tầm Main buộc phải né, lẫn những biến cố/thị trường thay đổi mà không nhằm phục vụ việc nâng cấp của Main.
+3. **Nhịp mạnh lên hiếm & có lý (*Earned Progression Plausibility*):** Không ép đột phá, ngộ chiêu hay buff tiện tay mỗi lần đụng tường; nhiều bài toán phải giải bằng đúng vốn liếng đã có từ trước (hoặc chấp nhận thua/cắt lỗ/đổi hướng) để mỗi lần thăng cấp thực sự hiếm, nặng và thuyết phục.
+
 ### 10.2. Lịch sử theo kỷ nguyên
 
 3–4 kỷ nguyên, mỗi kỷ có: biến cố mở, biến cố khép, thứ còn sót lại ở hiện tại (phế tích, từ ngữ, tập tục). Kỷ hiện tại phải có **phiên bản chính thống** (tầng 1 tháp bí mật) khác với sự thật.
@@ -359,7 +376,7 @@ Chọn **một trục tư tưởng chủ đạo** của thế giới (vd: tri th
 
 ### 10.4. Địa lý & quy mô
 
-Kích thước lục địa, quy ước đơn vị đo, **thời gian di chuyển** giữa các điểm chính theo từng phương tiện, vùng chưa ai vượt qua (để mở cho phần sau).
+Kích thước lục địa, quy ước đơn vị đo, **thời gian di chuyển** giữa các điểm chính theo từng phương tiện, vùng chưa ai vượt qua (để mở cho phần sau). **Khóa đồng bộ la bàn & cự ly hai tầng:** bản đồ đại lục (vĩ mô) và bản đồ điểm khởi đầu (vi mô) phải khớp chặt bốn hướng Đông–Tây–Nam–Bắc và khoảng cách thực tế (nếu bản bộ thế lực nằm cách hàng trăm km thì cạnh điểm khởi đầu chỉ đặt *phân bến/trạm cửa ngõ*, tránh để âm thanh hay tầm nhìn xuyên cự ly phi lý).
 
 ### 10.5. Tầng lớp xã hội
 
