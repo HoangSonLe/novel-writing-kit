@@ -182,7 +182,7 @@ python3 tools/build-novel-ebook.py --project novels/01-ten-bo --author "Bút Dan
 
 ### Chú ý 6 — Đồng bộ ngược dàn khung, Kiểm toán tương lai 6 trục & Chống vòng lặp "cày–rèn–buff"
 - Kiểm định Chương `N` với Chương `N-1` chỉ khóa được **quá khứ**. Ngay khi một chương vừa viết làm lệch kế hoạch (mất đồ sớm hơn dự kiến, đổi mốc hẹn, thương tích dài ngày), hãy **sửa ngay các beat tương lai** trong `dan-khung-*.md`.
-- Cuối mỗi Chặng (7–10 chương), khi tool báo `[FORWARD AUDIT DUE]`, chạy `--audit-outline` và soát đủ **6 trục**: *(1) Giao kèo & hạn chót*, *(2) Tuổi tác & nhịp trôi thời gian*, *(3) Động cơ đi/ở lại của Main*, *(4) Tồn kho No-Asspull*, *(5) Đáp án nội bộ cho phục bút đã gieo*, và *(6) Chống vòng lặp cày–rèn–buff (`Anti-Treadmill`: cấm lặp `gặp khó → rèn/buff → vượt ải` 2 Chặng liên tiếp, bắt buộc đổi vĩnh viễn ít nhất 1 trục hiện trạng phi-chỉ-số như quan hệ/vị thế/sự thật/cục diện phe)* — đồng thời rà **Ngưỡng chấp nhận thế giới quan (*Anti-Truman-Show*)** để thế giới không mang mùi "phụ bản tự dọn sẵn kẻ địch vừa cấp cho Main".
+- Cuối mỗi Chặng (7–10 chương), khi tool báo `[FORWARD AUDIT DUE]`, chạy `--audit-outline` và soát đủ **6 trục**: *(1) Giao kèo & hạn chót*, *(2) Tuổi tác & nhịp trôi thời gian*, *(3) Động cơ đi/ở lại của Main*, *(4) Tồn kho No-Asspull*, *(5) Đáp án nội bộ cho phục bút đã gieo*, và *(6) Chống vòng lặp cày–rèn–buff (`Anti-Treadmill`: cấm lặp `gặp khó → rèn/buff → vượt ải` 2 Chặng liên tiếp, cấm dời vạch đích `Anti-Goalpost-Moving`, bắt buộc đổi vĩnh viễn ít nhất 1 trục hiện trạng phi-chỉ-số như quan hệ/vị thế/sự thật/cục diện phe)* — đồng thời rà **Ngưỡng chấp nhận thế giới quan (*Anti-Truman-Show*)** để thế giới vận hành độc lập chứ không tự dọn sẵn kẻ địch đúng cấp hay cơ duyên tiện tay cho Main.
 
 ### Chú ý 7 — Tảng Băng Trôi 80/20: Cấm biến truyện thành sổ kế toán chế đồ hay báo cáo kỹ thuật
 - Hậu trường vẫn tính toán chặt 100% logic & số học *No-Asspull*, nhưng lên trang **chỉ giữ 20% hình ảnh sờ–nghe–thấy trực quan**:
@@ -243,7 +243,7 @@ Repo đã tích hợp sẵn 3 file nhập môn ở thư mục gốc (`CLAUDE.md`
   - Khi bạn nhắn *"viết tiếp 3 chương cho bộ 01-ten-bo"*, Antigravity kích hoạt `run_workflow` chạy **Pipeline Vùng Xanh v2.0**:
     - **Pha 0 (0-token):** Python sinh `--context-pack`.
     - **Pha 1 (`Writer · inherit`):** Model mạnh nhất viết toàn văn chương + `Continuity Delta`.
-    - **Pha 2+2B (Song song):** Chạy 14 cổng JSON + **2 Critic song song** (`Critic-Logic · inherit` soi POV/Hình học/Tồn kho/Zero Idiot-Ball `||` `Critic-Craft · flash` soi từ thời đại/thoại/xưng hô/độ dài) → gom toàn bộ lỗi vào **1 lượt sửa duy nhất** + hậu kiểm 0-token.
+    - **Pha 2+2B (Song song):** Chạy 14 cổng JSON + Local Lint (gồm kiểm báo cáo kỹ thuật & chẻ lẻ phần mười giây) + **2 Critic song song** (`Critic-Logic · inherit` soi POV/Hình học/Tồn kho/Zero Idiot-Ball/Anti-Truman-Show `||` `Critic-Craft · flash` soi 4 trục: từ thời đại & báo cáo kỹ thuật / thoại–xưng hô / chống sổ kế toán chế đồ / chống điểm danh đồ thừa) → gom toàn bộ lỗi vào **1 lượt sửa duy nhất** + hậu kiểm 0-token.
     - **Pha 3 Gối Đầu (`Clerk · flash` + Sync 0-token):** Khi viết nhiều chương (`count > 1`), chạy song song đồng bộ Chương `N` với viết nháp Chương `N+1` (vẫn ghép Sổ Cái mới nhất 100% trước khi kiểm định Chương `N+1`).
 
 ---
