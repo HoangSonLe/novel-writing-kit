@@ -237,6 +237,23 @@ def fetch_context_pack(paths: dict, override_next: int | None = None) -> str:
     rc, pack_out, pack_err = run_py(paths["audit_script"], pack_cli, paths["ws_root"])
     if rc != 0:
         raise RuntimeError(f"Lỗi chạy --context-pack (rc={rc}): {pack_err or pack_out}")
+    # Nếu nguồn dàn khung chỉ rõ Quyển mới (vd `dan-khung-q2-tap2.md`) trong khi chương cuối trên đĩa
+    # vẫn thuộc Quyển cũ (vd `q1-c12.md`), tự đồng bộ prefix `q<V>-` trong đường dẫn mục tiêu.
+    m_hdr = re.search(
+        r"(##\s*1\.\s*Mục tiêu chương sắp viết:\s*`Chương\s+\d+:[^`]+`\s*→\s*`)([^`]+)(`)",
+        pack_out,
+    )
+    m_out = re.search(
+        r"-\s*\*\*Nguồn dàn khung:\*\*\s*`dan-khung-q(\d+)-[^`]+`",
+        pack_out,
+        flags=re.I,
+    )
+    if m_hdr and m_out:
+        out_vol = m_out.group(1)
+        old_rel = m_hdr.group(2).strip()
+        new_rel = re.sub(r"(^|[/\\])q\d+-c", rf"\g<1>q{out_vol}-c", old_rel, count=1)
+        if new_rel != old_rel:
+            pack_out = pack_out[: m_hdr.start(2)] + new_rel + pack_out[m_hdr.end(2) :]
     return pack_out
 
 
