@@ -64,7 +64,7 @@ novel-writing-kit/
 │       └── sang-tac-tieu-thuyet/          ← Skill + 2 Pipeline đa-model cho Antigravity (`run_workflow`)
 │           ├── SKILL.md
 │           ├── write_chapter_workflow.py  ← Pipeline Vùng Xanh v2.0 cho truyện dài kỳ tuyến tính
-│           └── write_anthology_workflow.py ← Pipeline Anthology v1.0 cho kho sưu tầm mở / tuyển tập hồ sơ độc lập
+│           └── write_anthology_workflow.py ← Pipeline Anthology v2.0 (Fan-Out / Serial-Merge) cho kho sưu tầm mở / tuyển tập hồ sơ độc lập
 ├── tools/                                 ← Công cụ Python thuần chuẩn (không cần cài thêm thư viện ngoài)
 │   ├── audit-novel-chapter.py             ← 14 cổng kiểm định · --context-pack · --audit-outline · --init-config --scaffold
 │   ├── sync-novel-chapter.py              ← Đồng bộ 0-token hậu kỳ (tien-do.json · ĐÃ VIẾT · --audit-gate · --sync-check)
@@ -247,10 +247,11 @@ Repo đã tích hợp sẵn 3 file nhập môn ở thư mục gốc (`CLAUDE.md`
       - **Pha 1 (`Writer · inherit`):** Model mạnh nhất viết toàn văn chương + `Continuity Delta`.
       - **Pha 2+2B (Song song):** Chạy 14 cổng JSON + Local Lint (gồm kiểm báo cáo kỹ thuật & chẻ lẻ phần mười giây) + **2 Critic song song** (`Critic-Logic · inherit` soi POV/Hình học/Tồn kho/Zero Idiot-Ball/Anti-Truman-Show `||` `Critic-Craft · flash` soi 4 trục: từ thời đại & báo cáo kỹ thuật / thoại–xưng hô / chống sổ kế toán chế đồ / chống điểm danh đồ thừa) → gom toàn bộ lỗi vào **1 lượt sửa duy nhất** + hậu kiểm 0-token.
       - **Pha 3 Gối Đầu (`Clerk · flash` + Sync 0-token):** Khi viết nhiều chương (`count > 1`), chạy song song đồng bộ Chương `N` với viết nháp Chương `N+1` (vẫn ghép Sổ Cái mới nhất 100% trước khi kiểm định Chương `N+1`).
-    - **`write_anthology_workflow.py` (Pipeline Anthology v1.0 — Kho sưu tầm mở / Tuyển tập hồ sơ độc lập):**
-      - Tự nhận diện vai trò khung hồ sơ (`standalone` / `open` / `middle` / `close`: *Lời Dẫn Lưu Trữ* `>` → `* * *` → *Thân Truyện Độc Lập* → `* * *` → *Ghi Chú Hậu Kiểm*), tự dò thư mục đa-layout và khóa chống lệch mốc 2 tầng (Tầng A lịch sử / Tầng B hiện tại) trong `Continuity Delta`.
+    - **`write_anthology_workflow.py` (Pipeline Anthology v2.0 Fan-Out / Serial-Merge — Kho sưu tầm mở / Tuyển tập hồ sơ độc lập):**
+      - Tự nhận diện vai trò khung hồ sơ (`standalone` / `open` / `middle` / `close`), tự trích xuất năm bối cảnh Tầng A động (không hardcode năm), tự dò thư mục đa-layout và khóa chống lệch mốc 2 tầng (Tầng A lịch sử / Tầng B hiện tại) trong `Continuity Delta`.
+      - **Fan-Out song song nhiều Hồ Sơ độc lập (`fanout=true`):** Khi batch có `>= 2` Hồ Sơ độc lập (qua `count` hoặc `chapters`), chạy `parallel()` toàn bộ Pha 0→1→2+2B cho từng Hồ Sơ độc lập (trong cùng 1 Hồ Sơ nhiều chương vẫn chạy tuần tự nội bộ và ghép Mục 2 race-free từ chương liền trước của chính Hồ Sơ đó).
       - **2 Critic Anthology song song:** `Critic-Logic · inherit` (xác thực thời đại Tầng A, kỷ luật *Mystery Folklore* không giảng luật siêu nhiên, *Plot Twist Cameo* gọn lạnh, cách ly POV & Cross-Links) `||` `Critic-Craft · flash` (khung 3 phần, phân hóa giọng Tầng B/Tầng A, khóa trượt đại từ hội thoại, chất văn dân gian & vệ sinh TTS).
-      - **Anthology Clerk (`flash`):** Cập nhật đúng bảng lưu trữ (số Hồ Sơ/Di Chứng/Dư âm, Dòng thời gian 2 tầng, Sổ Cross-Links) và tự chốt `milestoneUpdates` khi khép trọn Hồ Sơ.
+      - **Serial-Merge Pha 3 tuần tự 1 lượt & Build Dashboard 1 lần:** Đối soát liên chương 14 cổng (tự vá nhẹ Delta nếu cần) → chạy tuần tự `Anthology Clerk (flash)` + `sync-novel-chapter.py --audit-gate --skip-build` theo thứ tự số chương tăng dần → chỉ build Dashboard & `--sync-check` đúng 1 lần ở chương cuối batch.
 
 ---
 

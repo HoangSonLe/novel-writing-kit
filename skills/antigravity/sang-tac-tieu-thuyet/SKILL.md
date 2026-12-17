@@ -44,21 +44,27 @@ Skill điều phối quy trình viết truyện `O(1)` cho **Antigravity (`run_w
 
 ---
 
-## Chế Độ 1B — Viết Hồ Sơ / Truyện Ngắn Kho Sưu Tầm Mở (`write_anthology_workflow.py`)
+## Chế Độ 1B — Viết Hồ Sơ / Truyện Ngắn Kho Sưu Tầm Mở (`write_anthology_workflow.py` v2.0)
 
 Áp dụng cho **tuyển tập mở / kho hồ sơ độc lập** (*Anthology / Folklore Archive*: dị bản cổ tích, đồng dao/bài vè, truyền miệng đô thị, hồ sơ kỳ án đa thời đại có Khung Lưu Trữ 2 tầng: Tầng B = khung lưu trữ hiện tại, Tầng A = thân truyện độc lập nhiều thời đại).
 
 - **Trên Antigravity (gọi thẳng `run_workflow`):**
   - `ScriptPath`: đường dẫn tới `write_anthology_workflow.py` (trong `~/.gemini/config/skills/sang-tac-tieu-thuyet/` hoặc `skills/antigravity/sang-tac-tieu-thuyet/` của repo)
   - `Args` (tùy chọn): giống `write_chapter_workflow.py` (`project`, `count`, `next_chapter`, `extra_notes`, `fix_warnings`, `max_fix_rounds`, `pipeline`) + thêm:
-    - `framing_mode` *(string, mặc định `"auto"`)*: tự nhận diện từ dàn khung hoặc ép tường minh `"standalone"` *(Lời Dẫn + Thân Truyện + Lời Bạt)* | `"open"` *(Lời Dẫn + Phần 1)* | `"middle"` *(Thân Truyện thuần)* | `"close"` *(Phần Kết + Lời Bạt)*.
-- **Điểm chuyên biệt của `write_anthology_workflow.py` v1.0:**
-  1. **Tự dò đường dẫn đa repo & tự nhận diện khung 3 phần:** Tự động tìm `tools/` và file Bản lõi nóng O(1) từ thư mục dự án, tự nhận diện chương mở/giữa/khép hay hồ sơ độc lập 1 chương, tự nới trần chữ hợp lý cho hồ sơ 1 chương (bao gồm ~450 chữ Lời Dẫn + Lời Bạt).
-  2. **Tôn trọng cấu hình ngôn ngữ & xưng hô của bộ:** Tự đọc `pronouns.forbidRuralKinship` và miễn trừ từ hiện đại cho `trinh-tham-kinh-di` / `do-thi-viet-nam` / `sci-fi`, đồng thời khóa chặt **xác thực thời đại Tầng A** (cấm đồ công nghệ đi trước năm của Hồ Sơ) và **chống trượt đại từ hội thoại**.
-  3. **2 Critic Anthology song song:**
-     - `Critic-Logic` (`inherit`): soi xác thực thời đại Tầng A & mốc đơn điệu Tầng B, kỷ luật *Mystery Folklore* (cấm giảng luật siêu nhiên/trùm cuối), *Plot Twist Cameo* gọn lạnh (không chất đống lời nguyền lên Main), cách ly POV & Cross-Links mờ ảo.
-     - `Critic-Craft` (`flash`): soi cấu trúc khung `>` & `* * *`, vệ sinh TTS (cấm `,”`, cấm từ láy vấp TTS), phân hóa giọng kể Tầng B / Tầng A, không khí dân gian–tâm lý (Zero Jumpscare/Slop).
-  4. **Anthology Clerk (`flash`):** Cập nhật đúng các bảng lưu trữ (trạng thái Tầng B, số Hồ Sơ/Di Chứng/Dư âm, Dòng thời gian 2 tầng, trạng thái Cross-Links) và tự đánh dấu `milestoneUpdates` khi khép trọn Hồ Sơ.
+    - `chapters` *(list[int] hoặc chuỗi `"3,4,5,6"`, tùy chọn)*: chọn tường minh danh sách chương / nhiều Hồ Sơ độc lập cần viết trong cùng 1 batch.
+    - `fanout` *(bool, mặc định `true`)*: bật chế độ **Fan-Out / Serial-Merge** khi batch chứa `>= 2` Hồ Sơ độc lập (`false` để ép chạy tuần tự/gối đầu từng chương).
+    - `max_parallel_dossiers` *(int, mặc định `4`)*: số Hồ Sơ tối đa chạy song song mỗi đợt Fan-Out.
+    - `framing_mode` *(string, mặc định `"auto"`)*: tự nhận diện từ dàn khung hoặc ép tường minh `"standalone"` *(Lời Dẫn + Thân Truyện + Lời Bạt)* | `"open"` *(Lời Dẫn + Phần 1)* | `"middle"` *(Thân Truyện thuần)* | `"close"` *(Phần Kết + Lời Bạt)* khi viết 1 chương.
+- **Kiến trúc `write_anthology_workflow.py` v2.0 (Fan-Out / Serial-Merge):**
+  1. **Pha 0 đồng bộ trước khi rẽ nhánh:** Tự dò đường dẫn đa-layout 0-hardcode, nạp sạch `--context-pack` cho từng chương, tự nhận diện khung 3 phần (cắt sạch dòng `ĐIỂM DỪNG CỨNG` của chương kế), tự trích xuất năm bối cảnh Tầng A động (không hardcode năm) và gom thành các **Hồ Sơ độc lập**.
+  2. **Pha 1 + 2B Fan-Out song song (`parallel()` theo từng Hồ Sơ độc lập):**
+     - Khi batch có `>= 2` Hồ Sơ độc lập và `fanout=true`, toàn bộ Pha 1 (`Writer · inherit`) → Pha 2+2B (`14 cổng JSON` + Local Anthology Lint + `Critic-Logic inherit || Critic-Craft flash` + 1 lượt sửa gộp + hậu kiểm) chạy **song song giữa các Hồ Sơ độc lập** (theo đợt `max_parallel_dossiers`).
+     - **Trong cùng 1 Hồ Sơ nhiều chương** (`open → middle → close`), các chương vẫn chạy **tuần tự nội bộ**, tự ghép Mục 2 trực tiếp từ file chương liền trước của chính Hồ Sơ đó để chống race condition.
+     - Khi batch chỉ có 1 chương hoặc 1 Hồ Sơ nhiều chương → tự giữ động cơ gối đầu Zero-Quality-Loss (`Pha 3 Ch. N || Pha 1 Ch. N+1`).
+  3. **Pha 3 Serial-Merge tuần tự 1 lượt & Build Dashboard 1 lần duy nhất:**
+     - Sau khi mọi Hồ Sơ chốt file chương trên đĩa, sắp tăng dần theo số chương → chạy kiểm định liên chương 14 cổng (tự đối soát nhẹ `Continuity Delta` bằng Reconciler `flash` nếu lệch đếm G10/G11) → chạy tuần tự `Anthology Clerk (flash)` + `sync-novel-chapter.py --audit-gate --skip-build` cho từng chương để Sổ Cái & `tien-do.json` nối tiếp chuẩn xác 100%.
+     - Chương cuối cùng của batch chạy full `sync-novel-chapter.py --audit-gate` → **build Dashboard + `--sync-check` đúng 1 lần duy nhất** (có `finally` dự phòng).
+  4. **Kỷ luật chuyên biệt Anthology:** Đọc đúng `pronouns.forbidRuralKinship`, khóa chống lệch mốc 2 tầng G10 (chỉ giữ 1 ngày `DD/MM/YYYY` Tầng B trong `Continuity Delta`), giữ tinh thần *Mystery Folklore* không giảng luật siêu nhiên và *Plot Twist Cameo* gọn lạnh không chất đống lời nguyền lên Main.
 
 ---
 

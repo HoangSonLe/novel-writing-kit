@@ -1,44 +1,48 @@
 """
-O(1) Open-Ended Anthology / Folklore Archive Writing Workflow v1.0 for Antigravity (`run_workflow`).
+O(1) Open-Ended Anthology / Folklore Archive Writing Workflow v2.0 (Fan-Out / Serial-Merge Engine)
+for Antigravity (`run_workflow`).
 
 Chuyên biệt cho mô hình **Kho Truyện Sưu Tầm Mở / Tuyển Tập Hồ Sơ Độc Lập** (dị bản cổ tích,
 đồng dao/bài vè, truyền miệng đô thị, hồ sơ kỳ án đa thời đại có Khung Lưu Trữ 2 tầng:
 Tầng B = người lưu trữ/khung hiện tại; Tầng A = thân truyện độc lập nhiều thời đại):
-  - Pha 0 (0-token Python): Tự động dò layout thư mục (đa repo, không hardcode đường dẫn riêng),
-    sinh `--context-pack` phẫu thuật, nạp Bản lõi nóng, tự nhận diện **vai trò khung hồ sơ**
-    (`standalone` = Lời Dẫn + Thân Truyện + Lời Bạt | `open` = Lời Dẫn + Phần 1 |
-    `middle` = Thân Truyện thuần | `close` = Phần Kết + Lời Bạt).
-  - Pha 1 (Writer · model="inherit"): Viết chương hoàn chỉnh theo kỷ luật Anthology 2 tầng
-    (tách giọng Tầng B / Tầng A, xác thực thời đại Tầng A, Mystery Folklore không giảng luật,
-    Cross-Links lướt nhẹ, Plot Twist Cameo gọn lạnh nếu có) + `## Continuity Delta` chuẩn Tầng B.
-  - Pha 2 + 2B Hợp Nhất (1 lần audit JSON + 2 Critic Anthology chạy song song + 1 lượt sửa gộp):
-      • 0-token 14 cổng (`audit-novel-chapter.py --json`, gọi 1 lần) + Local Anthology Lint
-        (kiểm cấu trúc khung `>` & `* * *`, trần chữ theo loại chương, lỗi `,”`, từ vấp TTS,
-        rác Markdown, từ hiện đại chỉ khóa với thể loại cổ đại/giả tưởng).
-      • Chạy song song (`parallel`):
-          - `Critic-Logic` (model="inherit"): soi Xác thực Thời đại Tầng A & Mốc đơn điệu Tầng B (P0),
-            Tính độc lập / Mystery Folklore / Anti-Over-Explain / Anti-Curse-Bloat (P0–P1),
-            Cách ly POV & Hình học không gian–vật chứng (P0), Cross-Links, Ngoại hình trái/phải & Delta.
-          - `Critic-Craft` (model="flash"): soi Khung 3 phần & Vệ sinh TTS, Phân hóa giọng Tầng B/Tầng A
-            & Trượt đại từ hội thoại (P0–P1), Không khí dân gian–tâm lý (Zero Jumpscare/Slop),
-            Nhịp độ & Chống kéo giãn thừa.
-      • Gom toàn bộ lỗi vào ĐÚNG 1 lượt sửa duy nhất của chính Writer, rồi hậu kiểm 0-token 14 cổng
-        (tối đa `max_fix_rounds`). Còn lỗi cứng → chặn đồng bộ.
-  - Pha 3 (Anthology Clerk · model="flash" + Sync 0-token) & Pipelining Gối Đầu khi `count > 1`:
-      • Clerk cập nhật chính xác Sổ Cái Lưu Trữ (trạng thái Tầng B, số Hồ Sơ & Di Chứng/Dư âm,
-        Dòng thời gian Tầng B, đánh dấu `ĐÃ KỂ` Biên Niên Tầng A, trạng thái Cross-Links, Watchlist)
-        và sinh `--meta-json` (bao gồm `milestoneUpdates` nếu khép xong một Hồ Sơ có mốc trong `tien-do.json`).
-      • Chạy `sync-novel-chapter.py --audit-gate` (và tự chạy `--audit-outline` khi chạm mốc).
+
+1. **Chế độ Fan-Out / Serial-Merge (mặc định khi batch có `>= 2` Hồ Sơ độc lập & `fanout=True`):**
+   - **Pha 0 (0-token đồng bộ trước khi rẽ nhánh):** Nạp sạch gói `--context-pack` cho từng chương
+     mục tiêu, tự nhận diện khung hồ sơ (`standalone` / `open` / `middle` / `close`), tự bóc năm
+     bối cảnh Tầng A động (không hardcode năm), và gom chương thành từng **Hồ Sơ độc lập**.
+   - **Pha 1 + 2+2B Fan-Out song song (`parallel()` theo từng Hồ Sơ độc lập):**
+     • Mỗi Hồ Sơ độc lập chạy song song trọn chuỗi **Pha 0 → Pha 1 (Writer · `inherit`) →
+       Pha 2+2B (14 cổng JSON + Local Anthology Lint + `Critic-Logic inherit || Critic-Craft flash`
+       + 1 lượt sửa gộp + hậu kiểm 0-token)**, ghi ra file `chuong/qX-cNN.md` tách biệt nhau.
+     • **Trong cùng 1 Hồ Sơ nhiều chương** (vd `open → middle → close`), các chương vẫn chạy
+       **tuần tự nội bộ**, tự ghép Mục 2 (320 chữ đuôi + `Continuity Delta`) trực tiếp từ file
+       chương liền trước trong cùng Hồ Sơ (tránh 100% race condition khi Hồ Sơ anh em ghi đĩa).
+     • Tối đa `max_parallel_dossiers` Hồ Sơ chạy cùng đợt để bảo vệ hạn mức.
+   - **Pha 3 Serial-Merge tuần tự 1 lượt & Build Dashboard 1 lần duy nhất:**
+     • Gom toàn bộ chương đã chốt theo thứ tự tăng dần số chương.
+     • Hậu kiểm liên chương 14 cổng (tự đối soát/vá nhẹ `Continuity Delta` liên Hồ Sơ bằng
+       Reconciler `flash` nếu lệch đếm G10/G11 sau khi gộp) → chạy tuần tự `Anthology Clerk (flash)`
+       + `sync-novel-chapter.py --audit-gate --skip-build` cho từng chương để Sổ Cái & `tien-do.json`
+       tăng tiến nối tiếp chính xác 100%.
+     • Chương cuối cùng của toàn batch chạy full `sync-novel-chapter.py --audit-gate` (không
+       `--skip-build`) → **build Dashboard + Command Center + `--sync-check` đúng 1 lần duy nhất**
+       (có `finally` bảo vệ nếu dừng giữa chừng).
+
+2. **Chế độ 1 Hồ Sơ (khi `count == 1` hoặc toàn batch nằm trong cùng 1 Hồ Sơ nhiều chương, hoặc `fanout=False`):**
+   - Giữ nguyên động cơ gối đầu Zero-Quality-Loss (`Pha 3 Ch. N || Pha 1 Ch. N+1` khi `pipeline=True`).
 
 Args (tất cả tùy chọn):
   - project (str): Tên thư mục bộ truyện hoặc đường dẫn tương đối/tuyệt đối. Bỏ trống → tự dò nếu chỉ có 1 bộ.
-  - count (int): Số chương viết liên tiếp trong 1 lần chạy. Mặc định: 1
-  - next_chapter (int | None): Ép số chương bắt đầu (cho phép viết nhảy Hồ Sơ tự do). Mặc định: chương mới nhất + 1
-  - framing_mode (str): `"auto"` (mặc định, tự đọc từ dàn khung) | `"standalone"` | `"open"` | `"middle"` | `"close"`
-  - extra_notes (str): Ghi chú bổ sung của tác giả (tông cảm xúc, cameo, chi tiết vùng miền…). Mặc định: ""
+  - count (int): Số chương viết liên tiếp trong 1 lần chạy (bỏ qua nếu truyền `chapters`). Mặc định: 1
+  - next_chapter (int | None): Ép số chương bắt đầu (khi dùng `count`). Mặc định: chương mới nhất + 1
+  - chapters (list[int] | None): Danh sách số chương cụ thể cần viết (vd `[3, 4, 5, 6]` hoặc `[2, 12]`). Mặc định: None
+  - fanout (bool): Bật Fan-Out song song nhiều Hồ Sơ độc lập + Serial-Merge Pha 3. Mặc định: True
+  - max_parallel_dossiers (int): Số Hồ Sơ tối đa chạy song song mỗi đợt Fan-Out. Mặc định: 4
+  - framing_mode (str): `"auto"` (mặc định) | `"standalone"` | `"open"` | `"middle"` | `"close"` (áp dụng khi viết 1 chương)
+  - extra_notes (str): Ghi chú bổ sung của tác giả. Mặc định: ""
   - fix_warnings (bool): Tự sửa luôn cảnh báo 14 cổng. Mặc định: True
   - max_fix_rounds (int): Số vòng hậu kiểm sửa thêm tối đa sau lượt sửa gộp. Mặc định: 2
-  - pipeline (bool): Bật gối đầu Pha 3 (Ch. N) || Pha 1 (Ch. N+1) khi count > 1. Mặc định: True
+  - pipeline (bool): Khi chỉ có 1 Hồ Sơ nhiều chương (không Fan-Out), bật gối đầu Pha 3 || Pha 1. Mặc định: True
 """
 
 import json
@@ -119,7 +123,6 @@ def _find_kit_assets(proj_dir: Path, ws_root: Path) -> tuple[Path, Path, Path, P
             if direct_card.exists():
                 hot_card = direct_card
             else:
-                # Generic shallow scan inside immediate subdirectories (e.g. Skills folder)
                 for pat in ("*/*ban-loi-nong*.md", "*/*Bản lõi nóng*.md"):
                     matches = sorted(root.glob(pat))
                     if matches:
@@ -250,6 +253,13 @@ def parse_target_from_pack(pack_text: str) -> tuple[int, str, str]:
     return int(m.group(1)), m.group(2).strip(), m.group(3).strip()
 
 
+def parse_dossier_heading_from_pack(pack_text: str) -> str:
+    """Extract the outline section/dossier heading (after `·`) from Mục 1 of --context-pack."""
+    sec1 = extract_h2_section(pack_text, 1)
+    m = re.search(r"-\s*\*\*Nguồn dàn khung:\*\*\s*`[^`]+`\s*·\s*(.+)", sec1)
+    return m.group(1).strip() if m else ""
+
+
 def extract_delta_block(chapter_text: str) -> str:
     m = re.search(r"(##\s*Continuity Delta[\s\S]*)$", chapter_text)
     return m.group(1).strip() if m else chapter_text[-1800:].strip()
@@ -282,6 +292,36 @@ def splice_fresh_ledger_and_meta(pack_pre: str, fresh_pack: str) -> str:
     return updated
 
 
+def build_prev_chapter_section(prev_ch_path: Path, tail_words: int = 320) -> str:
+    """Build an exact Mục 2 snippet directly from a specific predecessor file (race-free inside Fan-Out)."""
+    raw = prev_ch_path.read_text(encoding="utf-8")
+    parts = re.split(r"\r?\n---\s*(?:\r?\n)+##\s+Continuity Delta", raw, maxsplit=1, flags=re.I)
+    head_body = parts[0].strip()
+    delta_raw = ("## Continuity Delta" + parts[1]).strip() if len(parts) == 2 else ""
+
+    lines = head_body.splitlines()
+    title = lines[0].lstrip("#").strip() if lines and lines[0].startswith("#") else prev_ch_path.stem
+    body = "\n".join(lines[1:]).strip() if lines and lines[0].startswith("#") else head_body
+    words = body.split()
+    paras = [p.strip() for p in re.split(r"\r?\n\s*\r?\n", body) if p.strip()]
+    picked: list[str] = []
+    acc = 0
+    for para in reversed(paras):
+        picked.append(para)
+        acc += len(para.split())
+        if acc >= tail_words:
+            break
+    tail_snippet = "\n\n".join(reversed(picked))
+
+    return (
+        f"## 2. Chương liền trước trong cùng Hồ Sơ: `{prev_ch_path.name}` — {title} ({len(words)} chữ)\n\n"
+        f"### Đoạn cuối nối mạch (~{acc} chữ · trọn đoạn)\n"
+        f"{tail_snippet}\n\n"
+        f"### Continuity Delta cuối chương\n"
+        f"{delta_raw or '(chưa có)'}"
+    )
+
+
 def inject_pipeline_notice(pack_text: str, prev_ch_num: int) -> str:
     notice = (
         f"> ⚠️ **LƯU Ý PIPELINE GỐI ĐẦU:** Ảnh chụp Sổ Cái ở Mục 3 dưới đây được lấy ngay trước "
@@ -295,12 +335,98 @@ def inject_pipeline_notice(pack_text: str, prev_ch_num: int) -> str:
     return notice + pack_text
 
 
+def inject_fanout_notice(
+    pack_text: str,
+    dossier_label: str,
+    group_idx: int,
+    total_groups: int,
+    expected_prev_dossiers: int | None,
+    sibling_labels: list[str],
+) -> str:
+    """Clarify isolation & expected archive counter for a dossier running in parallel Fan-Out."""
+    counter_line = (
+        f"- **Số Hồ Sơ dự kiến đã lưu TRƯỚC khi mở Hồ Sơ này:** `{expected_prev_dossiers}` hồ sơ "
+        f"(khi chương khép Hồ Sơ này hoàn tất, cập nhật tăng +1 lên `{expected_prev_dossiers + 1}` hồ sơ trong `Continuity Delta`).\n"
+        if expected_prev_dossiers is not None
+        else ""
+    )
+    siblings_txt = "; ".join(sibling_labels) if sibling_labels else "(các hồ sơ khác trong batch)"
+    notice = (
+        f"> 🔀 **CHẾ ĐỘ FAN-OUT SONG SONG ({group_idx + 1}/{total_groups} · {dossier_label}):**\n"
+        f"- Hồ Sơ này đang được viết **song song độc lập** với các Hồ Sơ khác trong cùng batch ({siblings_txt}); "
+        f"Pha 3 Serial-Merge sẽ gộp tuần tự Sổ Cái & `tien-do.json` sau khi mọi Hồ Sơ chốt bản.\n"
+        f"{counter_line}"
+        f"- **Cách ly tuyệt đối:** Cấm tham chiếu các chi tiết nội bộ chưa viết của Hồ Sơ đứng trước trong cùng batch; "
+        f"giữ đúng mốc ngày/giờ **Tầng B** theo dàn khung ở Mục 1 (chỉ dùng 1 ngày `DD/MM/YYYY` duy nhất là mốc Tầng B trong `Continuity Delta`).\n\n"
+    )
+    m = re.search(r"^##\s+3\.", pack_text, flags=re.MULTILINE)
+    if m:
+        return pack_text[: m.start()] + notice + pack_text[m.start() :]
+    return notice + pack_text
+
+
+def _extract_years(text: str) -> list[str]:
+    """Extract distinct 4-digit historical/modern years (1000–2099) preserving order."""
+    return list(dict.fromkeys(re.findall(r"\b(?:1\d{3}|20\d{2})\b", text)))
+
+
+def _infer_tier_b_year(beat_only: str, pack_text: str) -> str | None:
+    """Dynamically infer Tầng B current frame year from Tầng B markers in pack (zero hardcoded years)."""
+    for scope in (beat_only, extract_h2_section(pack_text, 7), extract_h2_section(pack_text, 2), extract_h2_section(pack_text, 3)):
+        if not scope:
+            continue
+        m = re.search(r"(?i)Tầng\s+B[^·\n\)]{0,100}?\b(1\d{3}|20\d{2})\b", scope)
+        if m:
+            return m.group(1)
+        m_dt = re.search(r"\b\d{1,2}/\d{1,2}/(1\d{3}|20\d{2})\b", scope)
+        if m_dt and scope is not beat_only:
+            return m_dt.group(1)
+    return None
+
+
+def _extract_tier_a_era_hints(beat_only: str, pack_text: str) -> list[str]:
+    """Extract Tầng A (story body) era years dynamically without hardcoding any calendar year."""
+    # Priority 1: Explicit Tầng A / Thân Truyện markers inside this chapter's beat
+    explicit_chunks: list[str] = []
+    explicit_chunks.extend(re.findall(r"(?i)Tầng\s+A[^·\)\n]{0,120}", beat_only))
+    explicit_chunks.extend(re.findall(r"(?i)Thân\s+Truyện[^\n:]{0,120}", beat_only))
+    p1_years = _extract_years(" ".join(explicit_chunks))
+    if p1_years:
+        return p1_years
+
+    # Priority 2: Dossier header line (`- **Nguồn dàn khung:** ... · ## ...`)
+    dossier_head = parse_dossier_heading_from_pack(pack_text)
+    p2_years = _extract_years(dossier_head)
+    if p2_years:
+        return p2_years
+
+    # Priority 3: Strip Tầng B / Lời Dẫn / Ghi Chú Hậu Kiểm clauses, then inspect remaining beat text
+    cleaned = re.sub(r"(?i)Tầng\s+B[^·\)\n]{0,120}", " ", beat_only)
+    cleaned = re.sub(r"(?im)^\s*-\s*\*(?:Lời Dẫn|Ghi Chú Hậu Kiểm|Lời Bạt)[^\n]*$", " ", cleaned)
+    p3_years = _extract_years(cleaned)
+    if p3_years:
+        return p3_years
+
+    # Priority 4: Fallback to all years in beat_only (filter Tầng B year ONLY if distinct historical years also exist)
+    all_years = _extract_years(beat_only)
+    tier_b_year = _infer_tier_b_year(beat_only, pack_text)
+    if tier_b_year:
+        non_b = [y for y in all_years if y != tier_b_year]
+        if non_b:
+            return non_b
+    return all_years
+
+
 def detect_dossier_framing(pack_text: str, framing_override: str = "auto") -> dict:
-    """Detect whether this chapter opens/closes a dossier (Lời Dẫn / Ghi Chú Hậu Kiểm) from Section 1."""
+    """Detect dossier framing role (`standalone`/`open`/`middle`/`close`) and dynamic Tầng A era years."""
     mode = (framing_override or "auto").strip().lower()
     sec1 = extract_h2_section(pack_text, 1)
-    # Strip the general "### Kỷ luật khóa cứng" block so we inspect ONLY the target chapter's own beat
-    beat_only = re.split(r"^###\s+Kỷ luật khóa cứng", sec1, maxsplit=1, flags=re.MULTILINE)[0]
+    beat_only = re.split(
+        r"^>\s*\*\*ĐIỂM DỪNG CỨNG|^###\s+Kỷ luật khóa cứng",
+        sec1,
+        maxsplit=1,
+        flags=re.MULTILINE,
+    )[0]
 
     if mode == "standalone":
         needs_intro, needs_outro = True, True
@@ -312,7 +438,7 @@ def detect_dossier_framing(pack_text: str, framing_override: str = "auto") -> di
         needs_intro, needs_outro = False, True
     else:
         needs_intro = bool(
-            re.search(r"(?i)(?:Lời Dẫn|Mở đầu lưu trữ|Hồ sơ mở đầu|Mở Ngăn)", beat_only)
+            re.search(r"(?i)(?:Lời Dẫn|Mở đầu lưu trữ|Hồ sơ mở đầu)", beat_only)
         )
         needs_outro = bool(
             re.search(r"(?i)(?:Ghi Chú Hậu Kiểm|Lời Bạt|Kết HS\d+|Hậu kiểm\s*\()", beat_only)
@@ -326,9 +452,8 @@ def detect_dossier_framing(pack_text: str, framing_override: str = "auto") -> di
         else:
             mode = "middle"
 
-    # Extract dossier era hint (e.g. 1991, 1983, 2006) if present
-    era_matches = re.findall(r"\b(18\d{2}|19\d{2}|20[0-2]\d)\b", beat_only)
-    tier_a_years = [y for y in dict.fromkeys(era_matches) if y != "2024"]
+    tier_a_years = _extract_tier_a_era_hints(beat_only, pack_text)
+    dossier_heading = parse_dossier_heading_from_pack(pack_text)
 
     return {
         "mode": mode,
@@ -336,7 +461,60 @@ def detect_dossier_framing(pack_text: str, framing_override: str = "auto") -> di
         "needs_outro": needs_outro,
         "is_standalone": needs_intro and needs_outro,
         "era_hints": tier_a_years,
+        "dossier_heading": dossier_heading,
     }
+
+
+def group_items_into_dossiers(items: list[dict]) -> list[list[dict]]:
+    """Group pre-packed chapter items into independent dossiers (preserving sequential order inside each dossier)."""
+    groups: list[list[dict]] = []
+    heading_to_group_idx: dict[str, int] = {}
+
+    for item in items:
+        framing = item["framing"]
+        ch_num = item["ch_num"]
+        heading = (framing.get("dossier_heading") or "").strip()
+
+        # Standalone 1-chapter dossier is ALWAYS its own independent group (even under a shared volume heading)
+        if framing["is_standalone"]:
+            groups.append([item])
+            continue
+
+        # Multi-chapter dossier (`open` / `middle` / `close`):
+        # If heading matches an existing open/non-closed dossier group and this item isn't starting a new `open`, append to it.
+        if heading and heading in heading_to_group_idx:
+            g_idx = heading_to_group_idx[heading]
+            prev_last = groups[g_idx][-1]
+            if not framing["needs_intro"] and not prev_last["framing"]["needs_outro"]:
+                groups[g_idx].append(item)
+                continue
+
+        # Otherwise start a new group (or attach `middle`/`close` without heading to the immediately preceding unclosed group)
+        if not heading and not framing["needs_intro"] and groups and not groups[-1][-1]["framing"]["needs_outro"]:
+            groups[-1].append(item)
+            continue
+
+        groups.append([item])
+        if heading:
+            heading_to_group_idx[heading] = len(groups) - 1
+
+    return groups
+
+
+def estimate_current_dossier_count(paths: dict, pack_text: str) -> int | None:
+    """Estimate current stored Hồ Sơ count from the latest written chapter's Continuity Delta or Sổ Cái."""
+    sec2 = extract_h2_section(pack_text, 2)
+    m = re.search(r"(?:tổng số\s+Hồ Sơ[^0-9\n]{0,20}|đã lưu trữ\s+)(\d+)", sec2, flags=re.I)
+    if not m:
+        m = re.search(r"(\d+)\s*Hồ Sơ\b", sec2, flags=re.I)
+    if m:
+        return int(m.group(1))
+    if paths["ledger"].exists():
+        ltxt = paths["ledger"].read_text(encoding="utf-8")
+        m2 = re.search(r"Hồ Sơ đã lưu[^\n]*\|\s*`?(\d+)`?\s*hồ sơ", ltxt, flags=re.I)
+        if m2:
+            return int(m2.group(1))
+    return None
 
 
 def get_length_bounds(cfg: dict, framing: dict) -> tuple[int, int, int]:
@@ -347,7 +525,6 @@ def get_length_bounds(cfg: dict, framing: dict) -> tuple[int, int, int]:
     hard_max_w = int(len_cfg.get("maxWords") or max(soft_max_w, 4200))
 
     if framing.get("is_standalone"):
-        # 1-chapter standalone dossier includes ~450w of Lời Dẫn + Lời Bạt, so allow generous ceiling inside maxWords
         target_max_w = min(hard_max_w - 150, max(soft_max_w + 450, 3800))
         target_min_w = max(min_w, 2600)
         return target_min_w, target_max_w, hard_max_w
@@ -364,7 +541,6 @@ def is_milestone_chapter(cfg: dict, ch_num: int) -> bool:
 
 
 def read_pending_milestones(paths: dict) -> str:
-    """Read compact list of pending milestones from tien-do.json (0-token helper for Clerk)."""
     pj = paths["progress_json"]
     if not pj.exists():
         return "(Không có tien-do.json)"
@@ -440,7 +616,6 @@ def extra_local_lint(
     preset = str(cfg.get("genrePreset", "trinh-tham-kinh-di")).lower()
     findings: list[str] = []
 
-    # 1. Word count bounds
     if words_with_h1 < min_w:
         findings.append(
             f"[LOCAL · Độ dài] Chương chỉ dài {words_with_h1} chữ (dưới ngưỡng tối thiểu {min_w} chữ — "
@@ -452,7 +627,6 @@ def extra_local_lint(
             f"hãy cắt gọn mượt về {min_w}–{target_max_w - 30} chữ)."
         )
 
-    # 2. Framing Device structural verification
     dividers = re.findall(r"(?m)^\s*\*\s*\*\s*\*\s*$", body_no_h1)
     first_nonempty = next((ln.strip() for ln in body_no_h1.splitlines() if ln.strip()), "")
     has_blockquote_intro = first_nonempty.startswith(">")
@@ -482,13 +656,11 @@ def extra_local_lint(
                 "(dễ kích hoạt lỗi G2 in nghiêng tên riêng & thiếu dấu chấm cuối dòng) — viết bằng văn xuôi thường."
             )
 
-    # 3. Parenthetical (tháng ...) inside spoken dialogue
     for m in re.finditer(r"“[^”\n]*\(tháng\s+[^)]+\)[^”\n]*”", body):
         findings.append(
             f"[LOCAL · Thoại có chú thích tháng] Không đặt '(tháng ...)' trong lời thoại: {m.group(0)[:90]}"
         )
 
-    # 4. TTS identical-syllable stutters (safe for legitimate folklore onomatopoeia like 'bập bùng', 'tò te', 'lộc cộc')
     stutter_re = re.compile(r"(?i)\b(đều đều|rào rào|keng keng|ngà ngà|là là|phăm phăm)\b")
     for m in stutter_re.finditer(body_no_h1):
         start = max(0, m.start() - 25)
@@ -499,7 +671,6 @@ def extra_local_lint(
             f"(đổi sang từ thuần tự nhiên như 'đều đặn', 'rào rạt', 'vang khẽ'…)"
         )
 
-    # 5. Modern science/industrial loanwords out of era (skip for modern/horror/sci-fi presets)
     if preset not in MODERN_EXEMPT_PRESETS:
         modern_re = re.compile(
             r"(?i)\b(?:ô-xít|oxit|đối lưu|địa chất|tần số|bazan|bavia|ê-tô|đặc vụ|"
@@ -513,7 +684,6 @@ def extra_local_lint(
                 f"[LOCAL · Từ hiện đại lạc thời đại] '{m.group(0)}' trong: ...{snippet}..."
             )
 
-    # 6. Heavy textbook/engineering-report jargon (ALL presets)
     tech_report_re = re.compile(
         r"(?i)\b(?:không trở kháng|trở kháng|lõi ferit|điện dung|trục trống đảo pha|"
         r"trường định pha|khe hở gốm cách điện|đốt sống ngực thứ|biên độ dao động|"
@@ -528,7 +698,6 @@ def extra_local_lint(
             f"(đổi sang hình ảnh giác quan/từ đời thường trực quan hơn)"
         )
 
-    # 7. Over-slicing fractional seconds like a lab log
     frac_sec_matches = re.findall(
         r"(?i)(?:(?:một|hai|ba|bốn|năm|sáu|bảy|tám|chín)\s+phần\s+(?:mười|trăm)\s+giây|\b0,[1-9]\s*(?:giây|s)\b)",
         body,
@@ -539,7 +708,7 @@ def extra_local_lint(
             f"({', '.join(frac_sec_matches[:5])}) — đổi sang 'một nhịp tim / nửa hơi thở / chớp mắt'."
         )
 
-    # 8. Dual-Timeline G10 Guard: Continuity Delta should ONLY use DD/MM/YYYY for Tầng B
+    # Dual-Timeline G10 Guard: Continuity Delta should ONLY use DD/MM/YYYY for Tầng B
     delta_parts = re.split(r"\r?\n---\s*(?:\r?\n)+##\s*Continuity Delta", chapter_text, maxsplit=1)
     if len(delta_parts) == 2:
         delta_dates = re.findall(r"\b\d{1,2}/\d{1,2}/(\d{3,4})\b", delta_parts[1])
@@ -554,14 +723,24 @@ def extra_local_lint(
     return findings
 
 
+def _is_inter_chapter_gate(msg: str) -> bool:
+    return bool(re.match(r"^\s*\[G10\s*·\s*Timeline\]|^\s*\[G11\s*·\s*Tồn kho", msg))
+
+
 def run_audit_once(
     paths: dict,
     ch_filename: str,
     ch_abs_path: Path,
     ch_num: int,
     framing: dict,
+    defer_inter_chapter_gates: bool = False,
 ) -> dict:
-    """Run audit-novel-chapter.py --json ONCE (zero redundant calls) + local anthology lint."""
+    """Run audit-novel-chapter.py --json ONCE + local anthology lint.
+
+    When `defer_inter_chapter_gates=True` (cross-dossier boundary chapter during parallel Fan-Out),
+    transient G10/G11 messages against unfinished sibling dossiers are separated into `deferred_gates`
+    and strictly enforced during Pha 3 Serial-Merge once all files are complete on disk.
+    """
     rc, out_json_raw, err_txt = run_py(
         paths["audit_script"],
         ["--project", str(paths["proj_dir"]), "--chapter", ch_filename, "--json"],
@@ -569,6 +748,7 @@ def run_audit_once(
     )
     errors: list[str] = []
     warnings: list[str] = []
+    deferred_gates: list[str] = []
     words_h1 = 0
     ledger_warn = ""
     forward_due = is_milestone_chapter(paths["cfg"], ch_num)
@@ -581,9 +761,23 @@ def run_audit_once(
         chapters = parsed.get("chapters") or parsed.get("results") or []
         if chapters:
             c0 = chapters[0]
-            errors = list(c0.get("errors") or [])
-            warnings = list(c0.get("warnings") or [])
+            raw_errors = list(c0.get("errors") or [])
+            raw_warnings = list(c0.get("warnings") or [])
             words_h1 = int(c0.get("wordsWithH1") or 0)
+            if defer_inter_chapter_gates:
+                for e in raw_errors:
+                    if _is_inter_chapter_gate(e):
+                        deferred_gates.append(f"ERR(deferred): {e}")
+                    else:
+                        errors.append(e)
+                for w in raw_warnings:
+                    if _is_inter_chapter_gate(w):
+                        deferred_gates.append(f"WARN(deferred): {w}")
+                    else:
+                        warnings.append(w)
+            else:
+                errors = raw_errors
+                warnings = raw_warnings
     except Exception:
         if rc != 0:
             errors = [err_txt or out_json_raw or f"audit-novel-chapter.py exit={rc}"]
@@ -606,6 +800,7 @@ def run_audit_once(
         "words_h1": words_h1,
         "errors": errors,
         "warnings": warnings,
+        "deferred_gates": deferred_gates,
         "local_issues": local_issues,
         "ledger_warn": ledger_warn,
         "forward_audit_due": forward_due,
@@ -686,6 +881,15 @@ CRITIC_SCHEMA = {
         },
     },
     "required": ["passed", "issues"],
+}
+
+RECONCILE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "fixed": {"type": "boolean"},
+        "note": {"type": "string"},
+    },
+    "required": ["fixed", "note"],
 }
 
 CLERK_SCHEMA = {
@@ -788,14 +992,14 @@ async def write_anthology_phase1(
 
     writer = agent(
         prompt=writer_standing,
-        role=f"Anthology Writer · Chương {ch_num}",
+        role=f"Anthology Writer · Ch.{ch_num}",
         model="inherit",
     )
     w_res = await writer(writer_prompt, WRITER_SCHEMA)
     if not ch_abs_path.exists():
         raise RuntimeError(f"Writer kết thúc nhưng không thấy file chương tại {ch_abs_path}")
     log(
-        f"Writer hoàn tất Chương {ch_num} (framing={framing['mode']}): "
+        f"Writer hoàn tất Ch.{ch_num} (khung={framing['mode']}): "
         f"{w_res.get('chapter_title', ch_title)}"
     )
     return writer, w_res
@@ -812,9 +1016,12 @@ async def review_and_repair_anthology(
     ch_filename: str,
     fix_warnings: bool,
     max_fix_rounds: int,
+    defer_inter_chapter_gates: bool = False,
+    emit_phase: bool = True,
 ) -> dict:
     """Phase 2 + 2B Unified: 0-token 14-gate audit + Parallel Anthology Critics (Logic inherit || Craft flash) -> 1 unified repair."""
-    phase(f"Pha 2+2B · Kiểm định 14 cổng & Phản biện Anthology song song Chương {ch_num}")
+    if emit_phase:
+        phase(f"Pha 2+2B · Kiểm định 14 cổng & Phản biện Anthology song song Chương {ch_num}")
 
     novel_title = str(paths["cfg"].get("novelTitle") or paths["proj_dir"].name)
     min_w, target_max_w, hard_max_w = get_length_bounds(paths["cfg"], framing)
@@ -825,31 +1032,37 @@ async def review_and_repair_anthology(
     )
     pronoun_rule = build_pronoun_rule_text(paths["cfg"])
 
-    # Step 1: 0-token 14-gate audit (1 single JSON call) + local anthology lint
-    audit_info = run_audit_once(paths, ch_filename, ch_abs_path, ch_num, framing)
+    audit_info = run_audit_once(
+        paths,
+        ch_filename,
+        ch_abs_path,
+        ch_num,
+        framing,
+        defer_inter_chapter_gates=defer_inter_chapter_gates,
+    )
     forward_audit_due = audit_info["forward_audit_due"]
+    defer_tag = f", hoãn liên chương={len(audit_info['deferred_gates'])}" if defer_inter_chapter_gates else ""
     log(
         f"Audit sơ bộ Ch.{ch_num}: exit={audit_info['exit_code']}, chữ={audit_info['words_h1']}, "
         f"lỗi={len(audit_info['errors'])}, cảnh báo={len(audit_info['warnings'])}, "
-        f"local={len(audit_info['local_issues'])}"
+        f"local={len(audit_info['local_issues'])}{defer_tag}"
     )
 
-    # Step 2: Parallel Anthology Dual Critics — Logic on `inherit`, Craft on `flash`
     chapter_text = ch_abs_path.read_text(encoding="utf-8")
 
     logic_prompt = f"""Bạn là Biên Tập Viên Phản Biện Logic, Thời Đại & Canon (Adversarial Anthology Critic) cực kỳ khắt khe cho kho truyện 《{novel_title}》. Nhiệm vụ của bạn là BẮT LỖI thật sâu, KHÔNG khen xã giao, KHÔNG bỏ qua lỗ hổng nhỏ.
 
 Bỏ qua lỗi dấu câu/từ vấp TTS (đã có Critic Văn Phong xử lý song song) — dồn 100% tập trung vào **4 trục sát thủ cho Kho Truyện Sưu Tầm Mở**:
 1. **Xác Thực Thời Đại Tầng A (`{era_hint_str}`) & Dòng Thời Gian Đơn Điệu Tầng B (P0):**
-   - Trong Thân Truyện Độc Lập (Tầng A), có bất kỳ vật dụng, công nghệ, tiền tệ, ánh sáng, cách sinh hoạt hay thuật ngữ nào đi trước thời đại của Hồ Sơ đó không? (Vd: năm 1991/1994 mà có đèn LED trắng hiện đại, điện thoại thông minh, mã QR, nhựa công nghiệp hiện đại lạc thời…).
-   - Trong `## Continuity Delta`, mốc ngày/giờ PHẢI là ngày của **Tầng B** và tăng tiến đơn điệu so với chương trước ở Mục 2 & Mục 3; mọi số đếm Hồ Sơ / Di Chứng Thực phải cộng–trừ chuẩn xác 100%.
+   - Trong Thân Truyện Độc Lập (Tầng A), có bất kỳ vật dụng, công nghệ, tiền tệ, ánh sáng, cách sinh hoạt hay thuật ngữ nào đi trước thời đại của Hồ Sơ đó không?
+   - Trong `## Continuity Delta`, CHỈ ghi DUY NHẤT 1 ngày dạng `DD/MM/YYYY` là mốc của **Tầng B** (đơn điệu đúng dàn khung); mốc Tầng A trong ngoặc chỉ ghi `tháng MM/YYYY` hoặc `năm YYYY`; số đếm Hồ Sơ / Di Chứng Thực khớp 100%.
 2. **Tính Độc Lập, Kỷ Luật *Mystery Folklore* & Chống Lời Nguyền Nặng Nề (P0–P1):**
    - Vai trò khung chương này là `{framing['mode']}` (`needs_intro={framing['needs_intro']}`, `needs_outro={framing['needs_outro']}`). Thân truyện độc lập có bị Người Lưu Trữ Tầng B nhảy ngang cắt nhịp không? Nếu là hồ sơ 1 chương (`standalone`), câu chuyện có trọn vẹn cao trào–nhân quả–dư âm không?
    - Có đoạn nào sa đà **giảng giải cơ chế siêu nhiên thành bảng luật**, lộ mùi âm mưu trùm cuối/tận thế, hay rò rỉ **Lore Loại 2** không?
    - Nếu Lời Bạt có *Plot Twist Cameo* nhá hàng: có giữ gọn lạnh, bỏ ngỏ tự nhiên (1–3 câu) thay vì chất đống lời nguyền nặng nề lên Người Lưu Trữ không?
 3. **Cách Ly POV, Hình Học Không Gian & Tính Thực Tế Vật Chứng (P0 — Zero Knowledge Leak & Zero Idiot-Ball):**
-   - Nhân chứng Tầng A CHỈ biết những gì chính họ trực tiếp thấy/nghe/trải qua trong câu chuyện (tuyệt đối không biết chuyện của năm 2024 hay thông tin của Hồ Sơ khác).
-   - Hình học không gian (cầu gỗ, dòng nước, bến rạch, đèn pin, độ trơn, vị trí túi tiền/vật chứng, khoảng cách…) và phản ứng tâm lý nhân vật có hợp lý thực tế không, có ai bị hạ trí bất hợp lý không?
+   - Nhân chứng Tầng A CHỈ biết những gì chính họ trực tiếp thấy/nghe/trải qua trong câu chuyện (tuyệt đối không biết chuyện của Tầng B hay thông tin của Hồ Sơ khác).
+   - Hình học không gian, đạo cụ, khoảng cách và phản ứng tâm lý nhân vật có hợp lý thực tế không, có ai bị hạ trí bất hợp lý không?
 4. **Cross-Links Mờ Ảo, Ngoại Hình Trái–Phải Bất Biến & Khớp `## Continuity Delta` (P1):**
    - Cross-Links (nếu dàn khung yêu cầu) có lướt tự nhiên 1–2 câu như hạt bụi (không giải thích lộ liễu) không?
    - Mọi đặc điểm trái/phải bất biến (tay thuận, vết sẹo, nốt ruồi, vết bớt…) có khớp 100% Mục 3 không?
@@ -872,10 +1085,10 @@ Bỏ qua phân tích logic lịch sử đa tầng (đã có Critic Logic xử l�
    - Sạch 100% cú pháp thoại thuần Việt (`“...”`, CẤM `,”`), CẤM in nghiêng tên riêng, CẤM `(tháng ...)` trong thoại, CẤM dấu `/` hay `...` ASCII, CẤM từ láy trùng âm đôi vấp TTS (`đều đều`, `rào rào`…) hoặc lặp từ cận kề.
 2. **Phân Hóa Giọng Tầng B / Tầng A & Khóa Trượt Đại Từ (P0–P1):**
    - Giọng Tầng B (người lưu trữ điềm tĩnh, chừng mực) có tách bạch rõ với giọng Tầng A (khẩu khí địa phương/nhân chứng riêng của Hồ Sơ này) không?
-   - {pronoun_rule} Soi CỰC KỸ từng đoạn hội thoại để bắt lỗi **trượt đại từ giữa chừng** (vd đang xưng `cháu – chú` bỗng trượt sang `tôi – chú`, hay đổi `mày – tao` sang `ông – tôi` vô cớ trong cùng cảnh)!
+   - {pronoun_rule} Soi CỰC KỸ từng đoạn hội thoại để bắt lỗi **trượt đại từ giữa chừng**!
    - Kiểm tra lại trái/phải vết sẹo, nốt ruồi, vết bớt theo Mục 3.
 3. **Chất Văn Dân Gian, Không Khí & Chống Sáo Ngữ AI / Jumpscare Rẻ Tiền (P1):**
-   - Không khí rờn rợn/bi thương/tội lỗi có được dựng từ giác quan đời thực (mùi, tiếng, ánh sáng, thói quen nghề nghiệp) thay vì jumpscare la hét rẻ tiền không?
+   - Không khí rờn rợn/bi thương/tội lỗi có được dựng từ giác quan đời thực thay vì jumpscare la hét rẻ tiền không?
    - Bắt sạch Danh sách Đen & câu kết triết lý giáo điều (`chạy dọc sống lưng`, `lạnh sống lưng`, `không khỏi`, `bất giác`, `một cách `, `tựa hồ`, `nhất thời`, `quả nhiên`, `đồng tử co rút mạnh`, câu tổng kết răn dạy).
 4. **Độ Dài, Nhịp Đoạn Văn & Điểm Dừng Cứng (P1):**
    - Thân chương + H1 nằm gọn trong `{min_w}–{target_max_w}` chữ (hiện tại ~`{audit_info['words_h1']}` chữ, trần cứng `{hard_max_w}`)?
@@ -907,7 +1120,6 @@ CHỈ trả về `passed: true` khi thực sự sạch lỗi đáng kể ở 4 t
         f"Craft(flash) passed={craft_res.get('passed')} ({len(craft_issues)} lỗi)"
     )
 
-    # Step 3: Merge ALL findings into ONE unified repair call
     audit_block = format_audit_for_fix(audit_info, fix_warnings)
     logic_block = format_critic_issues("CRITIC-LOGIC", logic_res)
     craft_block = format_critic_issues("CRITIC-CRAFT", craft_res)
@@ -933,10 +1145,16 @@ Sửa xong gọi `finish`.
 """
         await writer(unified_fix_prompt, WRITER_SCHEMA)
 
-        # Step 4: 0-token post-repair 14-gate verification (bounded fallback)
         audit_passed = False
         for re_attempt in range(max_fix_rounds + 1):
-            audit_info = run_audit_once(paths, ch_filename, ch_abs_path, ch_num, framing)
+            audit_info = run_audit_once(
+                paths,
+                ch_filename,
+                ch_abs_path,
+                ch_num,
+                framing,
+                defer_inter_chapter_gates=defer_inter_chapter_gates,
+            )
             if audit_info["forward_audit_due"]:
                 forward_audit_due = True
             err_n = len(audit_info["errors"])
@@ -954,7 +1172,7 @@ Sửa xong gọi `finish`.
                 if err_n == 0:
                     audit_passed = True
                     log(
-                        f"Ch.{ch_num} còn cảnh báo nhỏ sau hết vòng hậu kiểm, 0 lỗi cứng → tiếp tục đồng bộ."
+                        f"Ch.{ch_num} còn cảnh báo nhỏ sau hết vòng hậu kiểm, 0 lỗi cứng → tiếp tục."
                     )
                 break
             tail_fix = format_audit_for_fix(audit_info, fix_warnings)
@@ -978,7 +1196,58 @@ Sửa xong gọi `finish`.
         "craft_issues_fixed": len(craft_issues),
         "warnings_remaining": len(audit_info["warnings"]),
         "local_remaining": len(audit_info["local_issues"]),
+        "deferred_gates": audit_info["deferred_gates"],
     }
+
+
+async def reconcile_serial_merge_gates(
+    paths: dict,
+    item: dict,
+    max_reconcile_rounds: int = 2,
+) -> dict:
+    """Strict full 14-gate sequential check right before Clerk+Sync in Serial-Merge.
+    Auto-reconciles any cross-dossier G10/G11 Continuity Delta discrepancy using a lightweight flash agent.
+    """
+    ch_num = item["ch_num"]
+    ch_fname = item["ch_fname"]
+    ch_abs = item["ch_abs"]
+    framing = item["framing"]
+
+    for attempt in range(max_reconcile_rounds + 1):
+        audit_info = run_audit_once(
+            paths,
+            ch_fname,
+            ch_abs,
+            ch_num,
+            framing,
+            defer_inter_chapter_gates=False,
+        )
+        if len(audit_info["errors"]) == 0:
+            return audit_info
+        if attempt >= max_reconcile_rounds:
+            raise RuntimeError(
+                f"SERIAL-MERGE BỊ CHẶN: {item['ch_rel']} còn lỗi cứng liên chương:\n{audit_info['report_text']}"
+            )
+        err_block = "\n".join(f"- {e}" for e in audit_info["errors"])
+        ledger_snip = paths["ledger"].read_text(encoding="utf-8") if paths["ledger"].exists() else ""
+        reconcile_prompt = f"""Kiểm định liên chương Serial-Merge cho `{ch_abs}` (Chương {ch_num}) phát hiện lỗi cứng sau khi gộp song song các Hồ Sơ:
+
+{err_block}
+
+### Sổ Cái hiện tại (đã đồng bộ xong các chương đứng trước)
+{ledger_snip}
+
+Hãy đọc đúng đoạn cuối (`## Continuity Delta`) hoặc dòng liên quan trong `{ch_abs}` và dùng `edit_file` đối soát sửa dứt điểm lỗi cứng trên (KHÔNG phá hỏng thân truyện hay văn phong, đảm bảo `Continuity Delta` chỉ chứa 1 ngày `DD/MM/YYYY` của Tầng B và khớp số đếm tài nguyên/Hồ Sơ liên chương). Xong gọi `finish`.
+"""
+        rec = await agent(
+            prompt=reconcile_prompt,
+            schema=RECONCILE_SCHEMA,
+            role=f"Serial-Merge Reconciler · Ch.{ch_num}",
+            model="flash",
+        )
+        log(f"Reconciler Ch.{ch_num} vòng {attempt + 1}: {rec.get('note', '')}")
+
+    raise RuntimeError(f"SERIAL-MERGE BỊ CHẶN: không thể đối soát {item['ch_rel']}")
 
 
 async def sync_anthology_phase3(
@@ -1103,9 +1372,9 @@ async def sync_anthology_phase3(
         log(f"[FORWARD AUDIT · Ch.{ch_num}] {outline_audit_msg}")
 
     prog = (sync_data.get("steps") or {}).get("progressJson") or sync_data.get("progressJson") or {}
-    mode_tag = "skip-build (chờ chốt cuối batch)" if skip_build else "full sync + sync-check"
+    mode_tag = "skip-build (chờ chốt cuối batch)" if skip_build else "full sync + build Dashboard + sync-check"
     log(
-        f"Hoàn tất đồng bộ Chương {ch_num} ({mode_tag}): {prog.get('words', '?')} chữ · "
+        f"Hoàn tất đồng bộ Ch.{ch_num} ({mode_tag}): {prog.get('words', '?')} chữ · "
         f"Tổng {prog.get('totalChapters', '?')} chương ({prog.get('totalWords', '?')} chữ)"
     )
 
@@ -1123,14 +1392,118 @@ async def sync_anthology_phase3(
     }
 
 
+async def run_dossier_fanout_worker(
+    paths: dict,
+    hot_card_text: str,
+    group_items: list[dict],
+    group_idx: int,
+    total_groups: int,
+    expected_prev_dossiers: int | None,
+    sibling_labels: list[str],
+    extra_notes: str,
+    fix_warnings: bool,
+    max_fix_rounds: int,
+) -> list[dict]:
+    """Execute Pha 1 -> Pha 2+2B sequentially for every chapter inside ONE independent dossier."""
+    dossier_label = (
+        group_items[0]["framing"].get("dossier_heading")
+        or f"Hồ Sơ Ch.{group_items[0]['ch_num']}"
+    )
+    ch_span = ", ".join(f"Ch.{it['ch_num']}({it['framing']['mode']})" for it in group_items)
+    log(f"[Fan-Out Hồ Sơ {group_idx + 1}/{total_groups}] Bắt đầu {dossier_label} [{ch_span}]")
+
+    written: list[dict] = []
+    prev_ch_abs: Path | None = None
+
+    for local_idx, item in enumerate(group_items):
+        ch_num = item["ch_num"]
+        ch_title = item["ch_title"]
+        ch_rel = item["ch_rel"]
+        ch_abs = item["ch_abs"]
+        ch_fname = item["ch_fname"]
+        framing = item["framing"]
+
+        # Build race-free context pack for this chapter:
+        # - First chapter of dossier uses pre-batch pack (+ Fan-Out isolation contract if group_idx > 0).
+        # - Subsequent chapters inside the SAME multi-chapter dossier splice Mục 2 directly from the
+        #   just-finalized predecessor in this same dossier (zero race with sibling parallel dossiers!).
+        pack_for_ch = item["pre_pack"]
+        if local_idx > 0 and prev_ch_abs is not None:
+            in_dossier_sec2 = build_prev_chapter_section(prev_ch_abs, tail_words=320)
+            pack_for_ch = replace_h2_section(pack_for_ch, 2, in_dossier_sec2)
+
+        if group_idx > 0 or total_groups > 1:
+            pack_for_ch = inject_fanout_notice(
+                pack_for_ch,
+                dossier_label=dossier_label,
+                group_idx=group_idx,
+                total_groups=total_groups,
+                expected_prev_dossiers=expected_prev_dossiers,
+                sibling_labels=sibling_labels,
+            )
+
+        writer, w_res = await write_anthology_phase1(
+            paths=paths,
+            hot_card_text=hot_card_text,
+            pack_out=pack_for_ch,
+            framing=framing,
+            ch_num=ch_num,
+            ch_title=ch_title,
+            ch_abs_path=ch_abs,
+            extra_notes=extra_notes,
+            pipelined_prev_ch=None,
+        )
+
+        # Defer G10/G11 ONLY on cross-dossier boundary (local_idx == 0 and group_idx > 0),
+        # because its true Ch. N-1 lives in an earlier sibling dossier still running in parallel.
+        defer_inter = (local_idx == 0) and (group_idx > 0)
+        rev = await review_and_repair_anthology(
+            paths=paths,
+            writer=writer,
+            pack_fresh=pack_for_ch,
+            framing=framing,
+            ch_num=ch_num,
+            ch_rel_path=ch_rel,
+            ch_abs_path=ch_abs,
+            ch_filename=ch_fname,
+            fix_warnings=fix_warnings,
+            max_fix_rounds=max_fix_rounds,
+            defer_inter_chapter_gates=defer_inter,
+            emit_phase=False,
+        )
+
+        prev_ch_abs = ch_abs
+        written.append(
+            {
+                "ch_num": ch_num,
+                "ch_title": ch_title,
+                "ch_rel": ch_rel,
+                "ch_abs": ch_abs,
+                "ch_fname": ch_fname,
+                "framing": framing,
+                "forward_audit_due": rev["forward_audit_due"],
+                "summary": w_res.get("summary", ""),
+                "words_h1": rev["words_h1"],
+                "logic_issues_fixed": rev["logic_issues_fixed"],
+                "craft_issues_fixed": rev["craft_issues_fixed"],
+            }
+        )
+
+    log(f"[Fan-Out Hồ Sơ {group_idx + 1}/{total_groups}] Hoàn tất Pha 1+2B cho {dossier_label} ({len(written)} chương)")
+    return written
+
+
 # ======================================================================
-# Entry point (Open-Ended Anthology Zero-Quality-Loss Pipelined Engine)
+# Entry point (Anthology v2.0: Fan-Out / Serial-Merge + Single-Dossier Engine)
 # ======================================================================
 project_arg = str(args.get("project", ""))
 count = max(1, int(args.get("count", 1)))
 next_chapter_arg = args.get("next_chapter", None)
 if next_chapter_arg is not None:
     next_chapter_arg = int(next_chapter_arg)
+chapters_arg = args.get("chapters", None)
+fanout_enabled = bool(args.get("fanout", True))
+max_parallel_dossiers = max(1, int(args.get("max_parallel_dossiers", 4)))
 framing_arg = str(args.get("framing_mode", "auto"))
 extra_notes_arg = str(args.get("extra_notes", ""))
 fix_warnings_arg = bool(args.get("fix_warnings", True))
@@ -1142,187 +1515,373 @@ hot_card_text = paths["hot_card"].read_text(encoding="utf-8")
 
 results: list[dict] = []
 batch_state = {"needs_fallback_refresh": False}
+execution_mode = "single-dossier"
 
 try:
-    phase("Pha 0 · Nạp gói ngữ cảnh Anthology O(1)")
-    cur_override = next_chapter_arg
-    cur_pack = fetch_context_pack(paths, cur_override)
-    cur_num, cur_title, cur_rel = parse_target_from_pack(cur_pack)
-    cur_framing = detect_dossier_framing(cur_pack, framing_arg)
-    cur_abs = (paths["proj_dir"] / cur_rel).resolve()
-    cur_fname = cur_abs.name
+    # ------------------------------------------------------------------
+    # Pha 0 · Pre-flight: Resolve target chapters, fetch clean pre-batch
+    # context packs synchronously (0-token) & group into independent dossiers
+    # ------------------------------------------------------------------
+    phase("Pha 0 · Nạp gói ngữ cảnh Anthology O(1) & Phân nhóm Hồ Sơ")
+
+    pre_items: list[dict] = []
+    if chapters_arg is not None:
+        if isinstance(chapters_arg, str):
+            raw_list = [int(x.strip()) for x in chapters_arg.split(",") if x.strip()]
+        else:
+            raw_list = [int(x) for x in chapters_arg]
+        target_nums = sorted(dict.fromkeys(raw_list))
+        if not target_nums:
+            raise ValueError("Tham số `chapters` không được rỗng.")
+        for n in target_nums:
+            pk = fetch_context_pack(paths, n)
+            c_num, c_title, c_rel = parse_target_from_pack(pk)
+            c_framing = detect_dossier_framing(pk, framing_arg if len(target_nums) == 1 else "auto")
+            c_abs = (paths["proj_dir"] / c_rel).resolve()
+            pre_items.append(
+                {
+                    "ch_num": c_num,
+                    "ch_title": c_title,
+                    "ch_rel": c_rel,
+                    "ch_abs": c_abs,
+                    "ch_fname": c_abs.name,
+                    "framing": c_framing,
+                    "pre_pack": pk,
+                }
+            )
+    else:
+        first_pk = fetch_context_pack(paths, next_chapter_arg)
+        first_num, first_title, first_rel = parse_target_from_pack(first_pk)
+        first_framing = detect_dossier_framing(first_pk, framing_arg if count == 1 else "auto")
+        first_abs = (paths["proj_dir"] / first_rel).resolve()
+        pre_items.append(
+            {
+                "ch_num": first_num,
+                "ch_title": first_title,
+                "ch_rel": first_rel,
+                "ch_abs": first_abs,
+                "ch_fname": first_abs.name,
+                "framing": first_framing,
+                "pre_pack": first_pk,
+            }
+        )
+        for offset in range(1, count):
+            n = first_num + offset
+            pk = fetch_context_pack(paths, n)
+            c_num, c_title, c_rel = parse_target_from_pack(pk)
+            c_framing = detect_dossier_framing(pk, "auto")
+            c_abs = (paths["proj_dir"] / c_rel).resolve()
+            pre_items.append(
+                {
+                    "ch_num": c_num,
+                    "ch_title": c_title,
+                    "ch_rel": c_rel,
+                    "ch_abs": c_abs,
+                    "ch_fname": c_abs.name,
+                    "framing": c_framing,
+                    "pre_pack": pk,
+                }
+            )
+
+    dossier_groups = group_items_into_dossiers(pre_items)
+    group_summaries = [
+        f"G{i + 1}:[" + ",".join(f"Ch.{it['ch_num']}({it['framing']['mode']})" for it in grp) + "]"
+        for i, grp in enumerate(dossier_groups)
+    ]
     log(
-        f"Mục tiêu đầu tiên: Chương {cur_num}: {cur_title} → {cur_rel} "
-        f"(khung={cur_framing['mode']}, bối cảnh={cur_framing['era_hints'] or ['auto']})"
+        f"Đã nạp {len(pre_items)} chương thuộc {len(dossier_groups)} Hồ Sơ độc lập: "
+        + " · ".join(group_summaries)
     )
 
-    phase(f"Pha 1 · Viết Chương {cur_num}: {cur_title} ({cur_framing['mode']})")
-    cur_writer, cur_w_res = await write_anthology_phase1(
-        paths=paths,
-        hot_card_text=hot_card_text,
-        pack_out=cur_pack,
-        framing=cur_framing,
-        ch_num=cur_num,
-        ch_title=cur_title,
-        ch_abs_path=cur_abs,
-        extra_notes=extra_notes_arg,
-        pipelined_prev_ch=None,
-    )
+    # ==================================================================
+    # BRANCH A: FAN-OUT / SERIAL-MERGE (when >= 2 independent dossiers)
+    # ==================================================================
+    if fanout_enabled and len(dossier_groups) >= 2:
+        execution_mode = "fan-out-serial-merge"
+        base_hoso_count = estimate_current_dossier_count(paths, pre_items[0]["pre_pack"])
 
-    for idx in range(count):
-        is_last = idx == (count - 1)
+        # Precompute expected dossier counters & labels per group before parallel fan-out
+        group_specs: list[dict] = []
+        prior_closed = 0
+        all_labels = [
+            (grp[0]["framing"].get("dossier_heading") or f"Hồ Sơ Ch.{grp[0]['ch_num']}")
+            for grp in dossier_groups
+        ]
+        for g_idx, grp in enumerate(dossier_groups):
+            expected_prev = (base_hoso_count + prior_closed) if base_hoso_count is not None else None
+            siblings = [lbl for j, lbl in enumerate(all_labels) if j != g_idx]
+            group_specs.append(
+                {
+                    "group_idx": g_idx,
+                    "items": grp,
+                    "expected_prev": expected_prev,
+                    "siblings": siblings,
+                }
+            )
+            if any(it["framing"]["needs_outro"] for it in grp):
+                prior_closed += 1
 
-        rev = await review_and_repair_anthology(
-            paths=paths,
-            writer=cur_writer,
-            pack_fresh=cur_pack,
-            framing=cur_framing,
-            ch_num=cur_num,
-            ch_rel_path=cur_rel,
-            ch_abs_path=cur_abs,
-            ch_filename=cur_fname,
-            fix_warnings=fix_warnings_arg,
-            max_fix_rounds=max_fix_rounds_arg,
+        phase(
+            f"Pha 1+2B · Fan-Out song song {len(dossier_groups)} Hồ Sơ độc lập "
+            f"(tối đa {max_parallel_dossiers} Hồ Sơ/đợt)"
         )
 
-        if is_last:
-            phase(f"Pha 3 · Anthology Clerk & Đồng bộ chốt Chương {cur_num}")
+        all_written: list[dict] = []
+        for wave_start in range(0, len(group_specs), max_parallel_dossiers):
+            wave = group_specs[wave_start : wave_start + max_parallel_dossiers]
+            wave_results = await parallel(
+                wave,
+                lambda spec: run_dossier_fanout_worker(
+                    paths=paths,
+                    hot_card_text=hot_card_text,
+                    group_items=spec["items"],
+                    group_idx=spec["group_idx"],
+                    total_groups=len(dossier_groups),
+                    expected_prev_dossiers=spec["expected_prev"],
+                    sibling_labels=spec["siblings"],
+                    extra_notes=extra_notes_arg,
+                    fix_warnings=fix_warnings_arg,
+                    max_fix_rounds=max_fix_rounds_arg,
+                ),
+            )
+            for grp_written in wave_results:
+                all_written.extend(grp_written)
+
+        # Sort strictly ascending by chapter number for deterministic Serial-Merge
+        all_written.sort(key=lambda x: x["ch_num"])
+
+        phase(
+            f"Pha 3 · Serial-Merge tuần tự {len(all_written)} chương "
+            f"(Đối soát 14 cổng → Clerk → Sync · Build Dashboard 1 lần cuối)"
+        )
+        for m_idx, item in enumerate(all_written):
+            is_final = m_idx == (len(all_written) - 1)
+
+            # Strict sequential 14-gate audit (with lightweight Reconciler if cross-dossier Delta differs)
+            await reconcile_serial_merge_gates(paths, item, max_reconcile_rounds=2)
+
+            # Fetch 100% fresh Sổ Cái (Mục 3) & Dashboard meta (Mục 7) post-previous chapter
+            fresh_pack_for_clerk = fetch_context_pack(paths, item["ch_num"])
             res = await sync_anthology_phase3(
                 paths=paths,
+                ch_num=item["ch_num"],
+                ch_title=item["ch_title"],
+                ch_rel_path=item["ch_rel"],
+                ch_abs_path=item["ch_abs"],
+                ch_filename=item["ch_fname"],
+                pack_fresh=fresh_pack_for_clerk,
+                framing=item["framing"],
+                forward_audit_due=item["forward_audit_due"],
+                summary=item["summary"],
+                skip_build=not is_final,
+            )
+            results.append(res)
+            batch_state["needs_fallback_refresh"] = not is_final
+
+    # ==================================================================
+    # BRANCH B: SINGLE-DOSSIER / SEQUENTIAL-PIPELINED ENGINE
+    # (1 chapter, OR multiple chapters inside 1 single dossier, OR fanout=False)
+    # ==================================================================
+    else:
+        execution_mode = "single-dossier-pipelined" if (len(pre_items) > 1 and pipeline_enabled) else "single-dossier"
+        cur = pre_items[0]
+        cur_pack = cur["pre_pack"]
+        cur_num, cur_title, cur_rel, cur_abs, cur_fname, cur_framing = (
+            cur["ch_num"],
+            cur["ch_title"],
+            cur["ch_rel"],
+            cur["ch_abs"],
+            cur["ch_fname"],
+            cur["framing"],
+        )
+        log(
+            f"Mục tiêu đầu tiên: Chương {cur_num}: {cur_title} → {cur_rel} "
+            f"(khung={cur_framing['mode']}, bối cảnh={cur_framing['era_hints'] or ['auto']})"
+        )
+
+        phase(f"Pha 1 · Viết Chương {cur_num}: {cur_title} ({cur_framing['mode']})")
+        cur_writer, cur_w_res = await write_anthology_phase1(
+            paths=paths,
+            hot_card_text=hot_card_text,
+            pack_out=cur_pack,
+            framing=cur_framing,
+            ch_num=cur_num,
+            ch_title=cur_title,
+            ch_abs_path=cur_abs,
+            extra_notes=extra_notes_arg,
+            pipelined_prev_ch=None,
+        )
+
+        for idx in range(len(pre_items)):
+            is_last = idx == (len(pre_items) - 1)
+
+            rev = await review_and_repair_anthology(
+                paths=paths,
+                writer=cur_writer,
+                pack_fresh=cur_pack,
+                framing=cur_framing,
                 ch_num=cur_num,
-                ch_title=cur_title,
                 ch_rel_path=cur_rel,
                 ch_abs_path=cur_abs,
                 ch_filename=cur_fname,
-                pack_fresh=cur_pack,
-                framing=cur_framing,
-                forward_audit_due=rev["forward_audit_due"],
-                summary=cur_w_res.get("summary", ""),
-                skip_build=False,
-            )
-            results.append(res)
-            batch_state["needs_fallback_refresh"] = False
-            break
-
-        next_override = (next_chapter_arg + idx + 1) if next_chapter_arg is not None else (cur_num + 1)
-
-        if pipeline_enabled:
-            next_pack_pre = fetch_context_pack(paths, next_override)
-            next_num, next_title, next_rel = parse_target_from_pack(next_pack_pre)
-            next_framing = detect_dossier_framing(next_pack_pre, "auto")
-            next_abs = (paths["proj_dir"] / next_rel).resolve()
-            next_fname = next_abs.name
-
-            phase(f"Pha Gối Đầu · Đồng bộ Ch.{cur_num} || Viết Ch.{next_num}: {next_title}")
-            log(
-                f"Gối đầu song song: Clerk+Sync Ch.{cur_num} || "
-                f"Anthology Writer Ch.{next_num} (khung={next_framing['mode']}) → {next_rel}"
+                fix_warnings=fix_warnings_arg,
+                max_fix_rounds=max_fix_rounds_arg,
+                defer_inter_chapter_gates=False,
+                emit_phase=True,
             )
 
-            async def _run_prev_sync(
-                _num=cur_num,
-                _title=cur_title,
-                _rel=cur_rel,
-                _abs=cur_abs,
-                _fname=cur_fname,
-                _pack=cur_pack,
-                _framing=cur_framing,
-                _fwd=rev["forward_audit_due"],
-                _sum=cur_w_res.get("summary", ""),
-            ):
-                sync_res = await sync_anthology_phase3(
+            if is_last:
+                phase(f"Pha 3 · Anthology Clerk & Đồng bộ chốt Chương {cur_num}")
+                res = await sync_anthology_phase3(
                     paths=paths,
-                    ch_num=_num,
-                    ch_title=_title,
-                    ch_rel_path=_rel,
-                    ch_abs_path=_abs,
-                    ch_filename=_fname,
-                    pack_fresh=_pack,
-                    framing=_framing,
-                    forward_audit_due=_fwd,
-                    summary=_sum,
+                    ch_num=cur_num,
+                    ch_title=cur_title,
+                    ch_rel_path=cur_rel,
+                    ch_abs_path=cur_abs,
+                    ch_filename=cur_fname,
+                    pack_fresh=cur_pack,
+                    framing=cur_framing,
+                    forward_audit_due=rev["forward_audit_due"],
+                    summary=cur_w_res.get("summary", ""),
+                    skip_build=False,
+                )
+                results.append(res)
+                batch_state["needs_fallback_refresh"] = False
+                break
+
+            nxt = pre_items[idx + 1]
+            next_num, next_title, next_rel, next_abs, next_fname, next_framing = (
+                nxt["ch_num"],
+                nxt["ch_title"],
+                nxt["ch_rel"],
+                nxt["ch_abs"],
+                nxt["ch_fname"],
+                nxt["framing"],
+            )
+
+            if pipeline_enabled:
+                next_pack_pre = replace_h2_section(
+                    nxt["pre_pack"],
+                    2,
+                    build_prev_chapter_section(cur_abs, tail_words=320),
+                )
+
+                phase(f"Pha Gối Đầu · Đồng bộ Ch.{cur_num} || Viết Ch.{next_num}: {next_title}")
+                log(
+                    f"Gối đầu song song: Clerk+Sync Ch.{cur_num} || "
+                    f"Anthology Writer Ch.{next_num} (khung={next_framing['mode']}) → {next_rel}"
+                )
+
+                async def _run_prev_sync(
+                    _num=cur_num,
+                    _title=cur_title,
+                    _rel=cur_rel,
+                    _abs=cur_abs,
+                    _fname=cur_fname,
+                    _pack=cur_pack,
+                    _framing=cur_framing,
+                    _fwd=rev["forward_audit_due"],
+                    _sum=cur_w_res.get("summary", ""),
+                ):
+                    sync_res = await sync_anthology_phase3(
+                        paths=paths,
+                        ch_num=_num,
+                        ch_title=_title,
+                        ch_rel_path=_rel,
+                        ch_abs_path=_abs,
+                        ch_filename=_fname,
+                        pack_fresh=_pack,
+                        framing=_framing,
+                        forward_audit_due=_fwd,
+                        summary=_sum,
+                        skip_build=True,
+                    )
+                    batch_state["needs_fallback_refresh"] = True
+                    return sync_res
+
+                async def _run_next_write(
+                    _pack=next_pack_pre,
+                    _framing=next_framing,
+                    _num=next_num,
+                    _title=next_title,
+                    _abs=next_abs,
+                    _prev=cur_num,
+                ):
+                    return await write_anthology_phase1(
+                        paths=paths,
+                        hot_card_text=hot_card_text,
+                        pack_out=_pack,
+                        framing=_framing,
+                        ch_num=_num,
+                        ch_title=_title,
+                        ch_abs_path=_abs,
+                        extra_notes=extra_notes_arg,
+                        pipelined_prev_ch=_prev,
+                    )
+
+                prev_res, (next_writer, next_w_res) = await parallel(
+                    ["sync_prev", "write_next"],
+                    lambda branch: _run_prev_sync() if branch == "sync_prev" else _run_next_write(),
+                )
+                results.append(prev_res)
+
+                fresh_snapshot = fetch_context_pack(paths, next_num)
+                cur_pack = splice_fresh_ledger_and_meta(next_pack_pre, fresh_snapshot)
+                cur_num, cur_title, cur_rel, cur_abs, cur_fname, cur_framing = (
+                    next_num,
+                    next_title,
+                    next_rel,
+                    next_abs,
+                    next_fname,
+                    next_framing,
+                )
+                cur_writer, cur_w_res = next_writer, next_w_res
+            else:
+                phase(f"Pha 3 · Anthology Clerk & Đồng bộ Chương {cur_num}")
+                prev_res = await sync_anthology_phase3(
+                    paths=paths,
+                    ch_num=cur_num,
+                    ch_title=cur_title,
+                    ch_rel_path=cur_rel,
+                    ch_abs_path=cur_abs,
+                    ch_filename=cur_fname,
+                    pack_fresh=cur_pack,
+                    framing=cur_framing,
+                    forward_audit_due=rev["forward_audit_due"],
+                    summary=cur_w_res.get("summary", ""),
                     skip_build=True,
                 )
                 batch_state["needs_fallback_refresh"] = True
-                return sync_res
+                results.append(prev_res)
 
-            async def _run_next_write(
-                _pack=next_pack_pre,
-                _framing=next_framing,
-                _num=next_num,
-                _title=next_title,
-                _abs=next_abs,
-                _prev=cur_num,
-            ):
-                return await write_anthology_phase1(
+                phase(f"Pha 0 · Nạp gói ngữ cảnh Anthology O(1) Chương {next_num}")
+                cur_pack = fetch_context_pack(paths, next_num)
+                cur_num, cur_title, cur_rel = parse_target_from_pack(cur_pack)
+                cur_framing = detect_dossier_framing(cur_pack, "auto")
+                cur_abs = (paths["proj_dir"] / cur_rel).resolve()
+                cur_fname = cur_abs.name
+
+                phase(f"Pha 1 · Viết Chương {cur_num}: {cur_title} ({cur_framing['mode']})")
+                cur_writer, cur_w_res = await write_anthology_phase1(
                     paths=paths,
                     hot_card_text=hot_card_text,
-                    pack_out=_pack,
-                    framing=_framing,
-                    ch_num=_num,
-                    ch_title=_title,
-                    ch_abs_path=_abs,
+                    pack_out=cur_pack,
+                    framing=cur_framing,
+                    ch_num=cur_num,
+                    ch_title=cur_title,
+                    ch_abs_path=cur_abs,
                     extra_notes=extra_notes_arg,
-                    pipelined_prev_ch=_prev,
+                    pipelined_prev_ch=None,
                 )
-
-            prev_res, (next_writer, next_w_res) = await parallel(
-                ["sync_prev", "write_next"],
-                lambda branch: _run_prev_sync() if branch == "sync_prev" else _run_next_write(),
-            )
-            results.append(prev_res)
-
-            fresh_snapshot = fetch_context_pack(paths, next_num)
-            cur_pack = splice_fresh_ledger_and_meta(next_pack_pre, fresh_snapshot)
-            cur_num, cur_title, cur_rel, cur_abs, cur_fname, cur_framing = (
-                next_num,
-                next_title,
-                next_rel,
-                next_abs,
-                next_fname,
-                next_framing,
-            )
-            cur_writer, cur_w_res = next_writer, next_w_res
-        else:
-            phase(f"Pha 3 · Anthology Clerk & Đồng bộ Chương {cur_num}")
-            prev_res = await sync_anthology_phase3(
-                paths=paths,
-                ch_num=cur_num,
-                ch_title=cur_title,
-                ch_rel_path=cur_rel,
-                ch_abs_path=cur_abs,
-                ch_filename=cur_fname,
-                pack_fresh=cur_pack,
-                framing=cur_framing,
-                forward_audit_due=rev["forward_audit_due"],
-                summary=cur_w_res.get("summary", ""),
-                skip_build=True,
-            )
-            batch_state["needs_fallback_refresh"] = True
-            results.append(prev_res)
-
-            phase(f"Pha 0 · Nạp gói ngữ cảnh Anthology O(1) Chương {next_override}")
-            cur_pack = fetch_context_pack(paths, next_override)
-            cur_num, cur_title, cur_rel = parse_target_from_pack(cur_pack)
-            cur_framing = detect_dossier_framing(cur_pack, "auto")
-            cur_abs = (paths["proj_dir"] / cur_rel).resolve()
-            cur_fname = cur_abs.name
-
-            phase(f"Pha 1 · Viết Chương {cur_num}: {cur_title} ({cur_framing['mode']})")
-            cur_writer, cur_w_res = await write_anthology_phase1(
-                paths=paths,
-                hot_card_text=hot_card_text,
-                pack_out=cur_pack,
-                framing=cur_framing,
-                ch_num=cur_num,
-                ch_title=cur_title,
-                ch_abs_path=cur_abs,
-                extra_notes=extra_notes_arg,
-                pipelined_prev_ch=None,
-            )
 finally:
     if batch_state["needs_fallback_refresh"]:
         log("Chạy đồng bộ dự phòng Dashboard sau khi dừng giữa batch...")
         fallback_refresh_dashboard(paths)
 
-print(json.dumps({"completed": results}, ensure_ascii=False, indent=2))
+print(
+    json.dumps(
+        {"mode": execution_mode, "dossier_groups": len(dossier_groups), "completed": results},
+        ensure_ascii=False,
+        indent=2,
+    )
+)
