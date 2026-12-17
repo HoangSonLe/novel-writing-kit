@@ -132,6 +132,14 @@ chuong/qX-cNN.md  (đã có Continuity Delta)
 
 Kiểm đồng bộ riêng lẻ (nếu cần): `py -3 tools/audit-novel-chapter.py --project <bo> --sync-check`.
 
+### C.2. Kỷ luật biên tập hàng loạt chương cũ (*Edit-Safety*)
+
+Khi rà soát hoặc chỉnh sửa hàng loạt chương đã viết (không đi qua `--context-pack`):
+
+1. **Nạp lại luật riêng của bộ trước khi đụng file:** bắt buộc đọc `story-bible.md` (lịch, xưng hô, đơn vị đo, giọng văn), mục *Ghi đè luật chung* trong `thiet-lap-co-ban.md` và `novel-audit.config.json` — tuyệt đối không tự ý ghi đè quy ước riêng của bộ (vd: quy tắc tên tháng dân gian kèm chú thích hay bảng xưng hô khóa cứng).
+2. **Sửa phẫu thuật, giữ nguyên xương sống:** không cắt mất cảnh áp lực/không khí đắt giá, không độn chữ hoặc nhét thoại xã giao/cà khịa giữa trận khi sửa lỗi lặp từ hay nhịp điệu.
+3. **Đọc soát `git diff` từng dòng trước khi chốt:** kiểm lỗi lặp từ trong cùng vế câu, lệch đại từ nhân vật và sự toàn vẹn dấu câu; sau đó đồng bộ tất cả chương đã sửa (`--no-outline --no-log --skip-build`), chạy lại chương mới nhất để tái dựng Dashboard (nếu có) và kiểm định `--all` sạch lỗi.
+
 ---
 
 ## D. Đặt tên file & cấu trúc thư mục

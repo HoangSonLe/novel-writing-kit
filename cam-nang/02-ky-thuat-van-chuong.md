@@ -10,7 +10,7 @@ Chuẩn này tối ưu cho đọc trên điện thoại và **đọc bằng gi�
 
 | Hạng mục | Luật | Khóa config / cổng |
 | :--- | :--- | :--- |
-| **Lời thoại** | Chọn **một** kiểu cho cả bộ và giữ 100%: ngoặc kép cong `“...”` (khuyên dùng) hoặc gạch đầu dòng `—`. Luôn có dấu kết câu (`.` `?` `!` `…`) trước dấu đóng ngoặc, tách rõ lời thoại với dẫn chuyện. Ví dụ: `“Trà nguội rồi.” Bà đặt chén xuống. “Uống đi hay đổ đi?”` | `tts.dialogueStyle`, `forbidStraightQuotes` |
+| **Lời thoại** | Chọn **một** kiểu cho cả bộ và giữ 100%: ngoặc kép cong `“...”` (khuyên dùng) hoặc gạch đầu dòng `—`. Luôn có dấu kết câu (`.` `?` `!` `…`) trước dấu đóng ngoặc (cấm dấu phẩy kiểu dịch tiếng Anh `,”`), tách rõ lời thoại với dẫn chuyện. Ví dụ: `“Trà nguội rồi.” Bà đặt chén xuống. “Uống đi hay đổ đi?”` | `tts.dialogueStyle`, `forbidStraightQuotes`, `forbidEnglishCommaQuote` |
 | **Dấu ba chấm** | Dùng ký tự `…`, không gõ ba dấu chấm rời. | `forbidAsciiEllipsis` |
 | **Dấu gạch chéo** | Cấm `/` trong thân chương (TTS đọc thành "trên"). | `forbidSlash` |
 | **Ngày tháng** | Nếu buộc phải nêu (trích công văn, đại lễ) thì viết bằng chữ; cấm `12/3`, cấm chữ số Ả Rập cho ngày tháng trong thân chương. Sổ Cái và `Continuity Delta` mới dùng dạng số `DD/MM/năm`. | `style.max*` (Mục 3.3) |

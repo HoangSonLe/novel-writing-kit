@@ -190,6 +190,7 @@ BASE_GENERIC_CONFIG: dict[str, Any] = {
     "tts": {
         "dialogueStyle": "quotes",
         "forbidStraightQuotes": True,
+        "forbidEnglishCommaQuote": True,
         "forbidSlash": True,
         "forbidAsciiEllipsis": True,
         "checkSpacing": True,
@@ -272,7 +273,7 @@ def build_preset_config(preset: str, novel_title: str = "Tiểu Thuyết Mới")
         cfg["style"]["maxDialogueCalendarDates"] = 0
         cfg["style"]["maxBodyCalendarDates"] = 1
         cfg["worldRules"]["anachronismsRegex"] = (
-            r"(?i)\b(?:bệnh viện|bác sĩ|trên huyện|công an|cảnh sát|camera|radar|robot|laser|radio|điện thoại|nhựa dẻo|nilon|xăng)\b"
+            r"(?i)\b(?:bệnh viện|bác sĩ|trên huyện|công an|cảnh sát|camera|radar|robot|laser|radio|điện thoại|nhựa dẻo|nilon|xăng|milimet|xentimet|centimet|kilomet|kilogam)\b"
         )
     elif preset == "co-trang-tien-hiep":
         cfg["length"]["minWords"] = 2000
@@ -281,7 +282,7 @@ def build_preset_config(preset: str, novel_title: str = "Tiểu Thuyết Mới")
         cfg["pronouns"]["forbidRuralKinship"] = False
         cfg["worldRules"]["maxDayPerMonth"] = 30
         cfg["worldRules"]["anachronismsRegex"] = (
-            r"(?i)\b(?:ok|logic|phần trăm|tâm lý|phản xạ|nhún vai|bệnh viện|bác sĩ|công an|cảnh sát|điện thoại|camera|xăng|nhựa|nilon)\b"
+            r"(?i)\b(?:ok|logic|phần trăm|tâm lý|phản xạ|nhún vai|bệnh viện|bác sĩ|công an|cảnh sát|điện thoại|camera|xăng|nhựa|nilon|milimet|xentimet|centimet|kilomet|kilogam)\b"
         )
     elif preset == "do-thi-viet-nam":
         cfg["length"]["minWords"] = 2000
@@ -490,6 +491,10 @@ def audit_chapter(
             errors.append(f"[G2 · TTS · L{line_no}] Còn dấu '/' trong văn xuôi: {check_s[:90]}")
         if tts_cfg.get("forbidStraightQuotes", True) and '"' in check_s:
             errors.append(f"[G2 · TTS · L{line_no}] Còn ngoặc kép thẳng '\"' thay vì “...”")
+        if dialogue_style == "quotes" and tts_cfg.get("forbidEnglishCommaQuote", True) and ",”" in check_s:
+            warnings.append(
+                f"[G2 · TTS · L{line_no}] Dấu phẩy đóng ngoặc kép kiểu dịch tiếng Anh ',”' — hãy kết câu bằng dấu chấm/hỏi/than rồi tách Action Beat thuần Việt"
+            )
         if tts_cfg.get("forbidAsciiEllipsis", True) and "..." in check_s:
             warnings.append(f"[G2 · TTS · L{line_no}] Dùng ba chấm ASCII '...' thay vì dấu ba chấm chuẩn '…'")
         if tts_cfg.get("checkSpacing", True):
