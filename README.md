@@ -214,7 +214,7 @@ python3 tools/build-novel-ebook.py --project novels/01-ten-bo --author "Bút Dan
 | **9** | Khóa bất biến ngoại hình nhân vật (trái–phải mắt/tay/sẹo) & chống trùng âm tên gọi khi nghe TTS |
 | **10** | Luật bối cảnh (giới nghiêm, ràng buộc chặng) & tính đơn điệu dòng thời gian (không nhảy lùi ngày) |
 | **11** | Kiểm toán tồn kho tài nguyên liên chương (`Ch. N-1 → N` qua `Continuity Delta`) |
-| **12** | Nhịp văn học & chống lặp nạng từ (tường chữ quá dài, mở đoạn lặp liên tiếp, khóa ngày–giờ 3 tầng) |
+| **12** | Nhịp văn học & chống lặp nạng từ (tường chữ quá dài, mở đoạn lặp, khóa ngày–giờ 3 tầng, chống lặp kính ngữ, thiếu thoại `< 18%` & lặp thước đo bước chân `> 6`) |
 | **13** | Cấu trúc `Continuity Delta`, trần 260 dòng Sổ Cái Nóng `O(1)` & đối chiếu đồng bộ `--sync-check` |
 | **14** | Kiểm toán dàn khung tương lai (`--audit-outline` trên `dan-khung-*.md` & `lo-trinh-cac-arc.md`) |
 
@@ -222,12 +222,12 @@ python3 tools/build-novel-ebook.py --project novels/01-ten-bo --author "Bút Dan
 
 | Preset | Phù hợp với | Điểm nhấn cấu hình mặc định |
 | :--- | :--- | :--- |
-| `dark-fantasy-quy-bi` | Huyền huyễn u tối, quỷ bí, phương Tây cận đại | Ngặt nhất: 2.800–3.500 chữ, khóa mùi nhật ký 3 tầng, cấm từ hiện đại & họ hàng Việt làng xóm |
-| `co-trang-tien-hiep` | Cổ trang, kiếm hiệp, tiên hiệp, cung đấu | 2.500–3.500 chữ, lịch 30 ngày, cấm từ Tây hóa/hiện đại (*ok, logic, phần trăm, nhún vai...*) |
-| `do-thi-viet-nam` | Đô thị, đời thường, tâm lý, tech-thriller Việt Nam | 2.200–3.200 chữ, cấm thoại dịch phim Mỹ & từ cổ trang lạc tông |
-| `trinh-tham-kinh-di` | Trinh thám, kinh dị, linh dị hiện đại | 2.200–3.200 chữ, đoạn văn gọn hơn (`maxParagraphWords: 200`) giữ nhịp căng |
-| `sci-fi` | Khoa học viễn tưởng, cyberpunk, space opera | 2.500–3.500 chữ, miễn kiểm từ khoa học hiện đại |
-| `generic` | Thể loại khác / tự tùy biến từ đầu | 2.400–3.500 chữ, cấu hình nền sạch dễ mở rộng |
+| `dark-fantasy-quy-bi` | Huyền huyễn u tối, quỷ bí, phương Tây cận đại | Ngặt nhất: 2.000–3.500 chữ linh hoạt (*Zero Padding*), khóa mùi nhật ký 3 tầng, cấm từ hiện đại & họ hàng Việt làng xóm |
+| `co-trang-tien-hiep` | Cổ trang, kiếm hiệp, tiên hiệp, cung đấu | 2.000–3.500 chữ linh hoạt, lịch 30 ngày, cấm từ Tây hóa/hiện đại (*ok, logic, phần trăm, nhún vai...*) |
+| `do-thi-viet-nam` | Đô thị, đời thường, tâm lý, tech-thriller Việt Nam | 2.000–3.200 chữ linh hoạt, cấm thoại dịch phim Mỹ & từ cổ trang lạc tông |
+| `trinh-tham-kinh-di` | Trinh thám, kinh dị, linh dị hiện đại | 2.000–3.200 chữ linh hoạt, đoạn văn gọn hơn (`maxParagraphWords: 200`) giữ nhịp căng |
+| `sci-fi` | Khoa học viễn tưởng, cyberpunk, space opera | 2.000–3.500 chữ linh hoạt, miễn kiểm từ khoa học hiện đại |
+| `generic` | Thể loại khác / tự tùy biến từ đầu | 2.000–3.500 chữ linh hoạt, cấu hình nền sạch dễ mở rộng |
 
 ---
 

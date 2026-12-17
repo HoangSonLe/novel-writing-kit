@@ -27,12 +27,12 @@ py -3 tools/audit-novel-chapter.py --project novels/01-ten-bo --init-config --sc
 
 | Preset | Hợp với |
 | :--- | :--- |
-| `dark-fantasy-quy-bi` | Huyền huyễn u tối, quỷ bí, phương Tây cận đại (luật ngặt nhất: 2.800–3.500 chữ, khóa mùi nhật ký) |
+| `dark-fantasy-quy-bi` | Huyền huyễn u tối, quỷ bí, phương Tây cận đại (luật ngặt nhất: 2.000–3.500 chữ linh hoạt *Zero Padding*, khóa mùi nhật ký, chống lặp kính ngữ & thiếu thoại) |
 | `co-trang-tien-hiep` | Cổ trang, tiên hiệp, cung đấu |
 | `do-thi-viet-nam` | Đô thị, đời thường Việt Nam |
 | `trinh-tham-kinh-di` | Trinh thám, kinh dị hiện đại |
 | `sci-fi` | Khoa học viễn tưởng |
-| `generic` | Còn lại; 2.400–3.500 chữ, ít khóa |
+| `generic` | Còn lại; 2.000–3.500 chữ linh hoạt, ít khóa |
 
 ### A.3. Giai đoạn 1 — Dựng World Bible (trước Chương 1)
 

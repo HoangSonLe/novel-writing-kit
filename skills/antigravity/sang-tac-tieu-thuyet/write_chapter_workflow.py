@@ -190,7 +190,7 @@ def inject_pipeline_notice(pack_text: str, prev_ch_num: int) -> str:
 
 def get_length_bounds(cfg: dict) -> tuple[int, int]:
     len_cfg = cfg.get("length", {}) if isinstance(cfg, dict) else {}
-    min_w = int(len_cfg.get("minWords") or 2800)
+    min_w = int(len_cfg.get("minWords") or 2000)
     soft_max_w = int(len_cfg.get("softMaxWords") or len_cfg.get("maxWords") or 3500)
     return min_w, soft_max_w
 

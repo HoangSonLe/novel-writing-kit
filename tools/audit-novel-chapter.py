@@ -177,7 +177,7 @@ BASE_GENERIC_CONFIG: dict[str, Any] = {
         "progressJson": "tien-do.json",
     },
     "length": {
-        "minWords": 2400,
+        "minWords": 2000,
         "maxWords": 3500,
         "exemptFiles": [],
         "titleMinWords": 2,
@@ -222,9 +222,11 @@ BASE_GENERIC_CONFIG: dict[str, Any] = {
         "maxExactMinuteClocks": -1,
         "maxDialogueCalendarDates": -1,
         "maxBodyCalendarDates": -1,
-        "minDialogueRatioPct": 0,
+        "minDialogueRatioPct": 18,
         "dialogueCheckFromChapter": 1,
-        "crutchCaps": {},
+        "maxStepDistanceMentions": 6,
+        "stepCheckFromChapter": 1,
+        "crutchCaps": {"thưa ngài": 3},
         "endingMoralizePatterns": list(COMMON_ENDING_MORALIZE),
     },
     "slop": {
@@ -260,7 +262,7 @@ def build_preset_config(preset: str, novel_title: str = "Tiểu Thuyết Mới")
     cfg["pronouns"]["preset"] = preset
 
     if preset == "dark-fantasy-quy-bi":
-        cfg["length"]["minWords"] = 2800
+        cfg["length"]["minWords"] = 2000
         cfg["length"]["maxWords"] = 3500
         cfg["pronouns"]["forbidNguoiUpToVolume"] = 3
         cfg["pronouns"]["forbidRuralKinship"] = True
@@ -273,7 +275,7 @@ def build_preset_config(preset: str, novel_title: str = "Tiểu Thuyết Mới")
             r"(?i)\b(?:bệnh viện|bác sĩ|trên huyện|công an|cảnh sát|camera|radar|robot|laser|radio|điện thoại|nhựa dẻo|nilon|xăng)\b"
         )
     elif preset == "co-trang-tien-hiep":
-        cfg["length"]["minWords"] = 2500
+        cfg["length"]["minWords"] = 2000
         cfg["length"]["maxWords"] = 3500
         cfg["pronouns"]["forbidNguoiUpToVolume"] = 0
         cfg["pronouns"]["forbidRuralKinship"] = False
@@ -282,7 +284,7 @@ def build_preset_config(preset: str, novel_title: str = "Tiểu Thuyết Mới")
             r"(?i)\b(?:ok|logic|phần trăm|tâm lý|phản xạ|nhún vai|bệnh viện|bác sĩ|công an|cảnh sát|điện thoại|camera|xăng|nhựa|nilon)\b"
         )
     elif preset == "do-thi-viet-nam":
-        cfg["length"]["minWords"] = 2200
+        cfg["length"]["minWords"] = 2000
         cfg["length"]["maxWords"] = 3200
         cfg["pronouns"]["forbidNguoiUpToVolume"] = 99
         cfg["pronouns"]["forbidRuralKinship"] = False
@@ -291,13 +293,13 @@ def build_preset_config(preset: str, novel_title: str = "Tiểu Thuyết Mới")
             r"(?i)\b(?:tại hạ|bổn tọa|đạo hữu|tiền bối|chết tiệt|đồ khốn kiếp|anh bạn đùa)\b"
         )
     elif preset == "trinh-tham-kinh-di":
-        cfg["length"]["minWords"] = 2200
+        cfg["length"]["minWords"] = 2000
         cfg["length"]["maxWords"] = 3200
         cfg["pronouns"]["forbidNguoiUpToVolume"] = 99
         cfg["style"]["maxParagraphWords"] = 200
         cfg["worldRules"]["maxDayPerMonth"] = 31
     elif preset == "sci-fi":
-        cfg["length"]["minWords"] = 2500
+        cfg["length"]["minWords"] = 2000
         cfg["length"]["maxWords"] = 3500
         cfg["pronouns"]["forbidNguoiUpToVolume"] = 99
         cfg["worldRules"]["maxDayPerMonth"] = 31
@@ -834,6 +836,19 @@ def audit_chapter(
             f"[G12 · Thiếu thoại] Tỉ lệ đối thoại {stats['dialogueRatioPct']}% < {min_dlg_pct:.0f}% "
             "(tránh đối đầu câm hoặc tả cảnh lặp máy móc; bỏ qua nếu là chương solo 1 nhân vật)"
         )
+    max_step_mentions = int(style_cfg.get("maxStepDistanceMentions", 0))
+    step_from_ch = int(style_cfg.get("stepCheckFromChapter", 1))
+    if max_step_mentions > 0 and ch_num >= step_from_ch:
+        step_rx = re.compile(
+            r"(?i)\b(?:cách|còn|chưa đầy|hơn|đúng|chừng|khoảng)?\s*"
+            r"(?:\d+|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|vài|chục)\s+bước(?:\s+chân)?\b"
+        )
+        step_hits = step_rx.findall(body)
+        if len(step_hits) > max_step_mentions:
+            warnings.append(
+                f"[G12 · Lặp thước đo bước chân] Có {len(step_hits)} cụm đo cự ly 'X bước' (ngưỡng <= {max_step_mentions}) "
+                "— hãy thay bằng vị trí tự nhiên (sát vai, ngay ngưỡng cửa, góc tường) khi không quyết định tầm bắn"
+            )
     return {
         "file": path.name,
         "volume": vol,

@@ -48,11 +48,14 @@
 1. **Co giãn khoảng cách tâm thức (*Psychic Distance*) & Lời nửa trực tiếp (*Free Indirect Discourse*):**
    - Kéo ống kính ra xa khi chuyển cảnh hoặc nén thời gian; zoom sát vào nhịp thở và dòng ý thức của nhân vật ở thời khắc sinh tử.
    - Nhuộm lời dẫn chuyện bằng chính từ vựng và thế giới quan của nhân vật góc nhìn thay vì lặp cụm *"Hắn nghĩ rằng..."*, *"Cô tự hỏi..."*.
-2. **Tả bằng giác quan có chọn lọc (*Sensory Grounding* & *Show, don't tell*):**
+2. **Tả bằng giác quan có chọn lọc, Neo cảnh 1 lần & Chống lặp thước đo bước chân (*Sensory Grounding · One-Time Scene Anchor · Anti-Step-Counter*):**
    - Chi tiết không gian phải lọc qua con mắt nghề nghiệp và tâm thế của nhân vật (kẻ săn mồi để ý hướng gió và lối thoát; thương nhân để ý chất vải và vết sứt đồng tiền; y sư ngửi mùi thuốc lẫn trong mồ hôi).
+   - **Neo cảnh 1 lần:** Khi mở cảnh mới chỉ neo ánh sáng–mùi–không gian **đúng 1 lần gọn (2–3 câu)** rồi cấm lặp lại mô tả thời tiết/sương/đèn ở các đoạn kế tiếp trong cùng cảnh; chỉ nêu cự ly `cách X bước` khi thật sự quyết định tầm bắn/sinh tử (`<= 6` lần/chương), còn lại tả bằng vị trí tự nhiên (*ngay ngưỡng cửa, sát vai, bên góc tường*).
    - Thay mọi câu gán nhãn cảm xúc (*"hắn vô cùng phẫn nộ"*, *"cô rất hồi hộp"*) bằng cử chỉ vật lý cụ thể.
-3. **Đối thoại hai tầng (*Subtext*) & Nhịp hành động (*Action Beats*):**
+3. **Đối thoại hai tầng (*Subtext*), Cấm đối đầu câm (*No Mute Confrontations*), Chống lặp kính ngữ (*Anti-Sir-Spam*) & Nhịp hành động (*Action Beats*):**
    - Khi có xung đột hoặc dò xét, người thật hiếm khi nói toạc 100% điều mình nghĩ: họ nói lảng, trả lời chệch câu hỏi, hỏi ngược, bỏ lửng hoặc im lặng. Khoảng trống giữa *lời nói ra* và *ý thực sự* là nơi tạo chiều sâu.
+   - **Cấm đối đầu câm:** Mọi cảnh chạm mặt/giao tranh có ≥ 2 nhân vật có trí tuệ bắt buộc có đối thoại sống động xen nhịp hành động (dò bài, kích tướng, đấu lập trường — giữ tỉ lệ thoại `~28–38%` chương thường, `>= 18%` chương hành động).
+   - **Gọi chức danh gọn & Chống lặp kính ngữ (*Anti-Sir-Spam*):** Với chức danh không độc tôn, cấm gọi trần `Thưa <Chức danh dài>` hay ghép sượng `Thưa <Chức danh ≥ 3 âm tiết> <Họ>` trong thoại thường ngày (thuộc hạ trực tiếp dùng `Thưa ngài`; người ngoài hoặc khi cần phân định dùng `Thưa Ngài <Họ>` / `Ngài <Họ>`). Trong cùng 1 mạch thoại chỉ bắt nhịp kính ngữ **1 lần ở câu mở đầu**, cấm đóng dấu `thưa ngài` lặp từng lượt hỏi–đáp (xen `Rõ.` hoặc *Action Beat*; trần cả chương `thưa ngài <= 3`, tôn xưng cao `<= 2`).
    - Dùng hành động đi kèm (*đặt chén trà xuống không thành tiếng, gõ nhẹ đốt ngón tay lên mặt bàn*) thay cho trạng từ mô tả cách nói (*nói một cách lạnh lùng, cười một cách bí hiểm*).
    - Phân hóa giọng thoại theo tuổi tác, xuất thân và địa vị (che tên người nói đi vẫn phân biệt được ai đang mở miệng).
 4. **Cấm đổ Bách khoa toàn thư (*Anti-Infodump*) — nhưng BẮT BUỘC Neo Thứ Bậc Khi Chạm Lần Đầu:**
@@ -125,18 +128,18 @@ Trước khi viết, xác định rõ bộ truyện thuộc hệ nào (từ `Sto
 ### Bước 2 — Phân cảnh & Viết nháp
 - Chia dàn ý thành các cảnh có nhịp thở (căng – chùng xen nhau: khoảng lặng trước/sau biến cố giúp biến cố có sức nặng).
 - Chủ động xem xét cài **1 cảnh cắt song song nhân vật phụ (`300–600 chữ`, không có mặt Main)** khi chương có màn phản mưu phòng kín, đối chất giữa 2 nhân vật phụ hoặc thời điểm cần đẩy *Dramatic Irony* chuẩn điện ảnh (giữ nhịp trung bình 1 cảnh cắt / 4–7 chương).
-- Giữ độ dài chương đạt đúng mục tiêu người dùng yêu cầu (mặc định tiểu thuyết mạng/chương tiêu chuẩn: **2.200 – 3.500 chữ** trừ khi người dùng chỉ định khác).
+- Giữ độ dài chương **linh hoạt theo nhịp cảnh** (mặc định tiểu thuyết mạng/chương tiêu chuẩn: **2.000 – 3.500 chữ**, chương hành động tốc độ cao kết gọn ở `2.200–2.600` chữ — **tuyệt đối cấm vẽ thêm tả cảnh lặp để cố chạm mốc chữ *Zero Padding***).
 
 ### Bước 3 — Vòng Tự Kiểm 2 Pha (Script 0 Token + Tinh Đọc Ngữ Nghĩa 10 Điểm)
 - **Pha A — Cổng Kiểm Định Cơ Học 0 Token (BẮT BUỘC khi ghi file trong bất kỳ dự án tiểu thuyết nào):** Ngay sau khi lưu bản nháp vào `chuong/`, chạy `py -3 tools/audit-novel-chapter.py --project "<thư-mục-truyện>" --latest` *(nếu `novels/` chỉ có 1 bộ duy nhất thì có thể bỏ `--project`)* để rà tự động **14 cổng dựa trên `novel-audit.config.json` của riêng bộ truyện**: (1) số chữ & tiêu đề, (2) vệ sinh TTS/Markdown/dấu câu, (3) in nghiêng tên riêng, (4) AI slop & câu kết triết lý AI, (5) hệ xưng hô theo Preset thể loại & chống trộn `tôi – ngươi`, (6) Lore Loại 2 theo Quyển & tên cũ/cấm toàn cục, (7) tiền tệ & lịch bản địa, (8) lỗi chữ/lặp chữ TTS, (9) **khóa bất biến ngoại hình trái–phải** & **chống trùng âm TTS**, (10) **luật bối cảnh (giới nghiêm) & đơn điệu dòng thời gian**, (11) **kiểm định tồn kho liên chương `Ch. N-1 → N`**, (12) **nhịp văn (tường chữ, lặp mở đoạn, ngưỡng nạng từ)**, (13) `Continuity Delta`, trần dòng Sổ Cái Nóng `O(1)` & đối chiếu đồng bộ `--sync-check` (`chuong/*.md ↔ tien-do.json`), và (14) **kiểm toán dàn khung tương lai `--audit-outline` (tự động chạy trong `--all` + bật cảnh báo `[FORWARD AUDIT DUE]` mỗi mốc kết Chặng)**. Sửa sạch mọi `ERROR` trước khi chốt.
   - *Khởi tạo bộ truyện mới (đa thể loại):* Chạy 1 lệnh duy nhất `py -3 tools/audit-novel-chapter.py --project "novels/01-<ten-bo>" --init-config --scaffold --preset <preset> --title "<Tên Truyện>"` — tool tự chép đủ 8 file mẫu từ `cam-nang/mau/` và sinh cấu trúc `O(1)` (hỗ trợ 6 preset: `dark-fantasy-quy-bi`, `co-trang-tien-hiep`, `do-thi-viet-nam`, `trinh-tham-kinh-di`, `sci-fi`, `generic`).
 - **Pha B — Vòng Tự Kiểm Ngầm 11 Điểm (Tập trung 100% trí tuệ LLM vào logic & văn phong — không in bản nháp lỗi ra màn hình):**
 - [ ] **Kiểm tra Xung Đột Khung Sườn (*Ask-Before-Override*):** Có chênh lệch lớn nào làm gãy khung sườn World Bible / chương cũ hoặc cần bổ sung cơ chế mới không? Nếu có → **DỪNG LẠI hỏi tác giả xác nhận trước**; còn chi tiết nhỏ/chuyển cảnh vặt không phá canon thì tự chủ chỉnh khớp và đồng bộ ngược dàn khung.
-- [ ] Có beat nào bị tua nhanh như tóm tắt, hoặc viết lố quá điểm dừng cuối của dàn ý không?
+- [ ] Có beat nào bị tua nhanh như tóm tắt, viết lố quá điểm dừng cuối dàn ý, hoặc bôi thêm cảnh lặp để kéo chữ (*Zero Padding*) không?
 - [ ] **Kiểm định Logic, Đối Thoại & Từ Ngữ Bắt Buộc (*Zero-Contradiction Gate — viết xong khóa sạch, tránh phải sửa lại chương cũ*):**
-  - Rà kỹ **mọi đoạn đối thoại**: kiểm tra chiều hành động & động cơ đối chiếu thẳng với **Sổ Giao Kèo & Đồng Hồ Đang Mở** (ai đưa/nhận gì, ai lo giấy tờ/thuốc cho ai, có bị ngược chiều hoặc nhảy logic nói dối–bóc mẽ khiến độc giả khó hiểu không), kiểm tra không để nhân vật nói ra thông tin họ chưa thể biết.
-  - Rà kỹ **số học, vật liệu, đồ vật & ngoại hình**: khớp 100% số đạn, tiền mặt, số người, giờ giới nghiêm/lịch 30 ngày, vật liệu hợp lý (không viết sai bản chất như gọt đồng từ kẽm), nhất quán 1 tên gọi cho cùng 1 đồ vật trong cảnh (không lúc *bình*, lúc *chén*, lúc *ca*), khớp tay/mắt/vết sẹo trái–phải theo `Model Sheet`.
-  - Rà kỹ **từ ngữ & ngữ vực bối cảnh**: không lặp chữ vấp TTS (kiểu *cặp mắt một mắt*, *qua qua*), không lọt từ hiện đại/hành chính Việt lạc tông (như *bệnh viện*, *trên huyện*), mỗi khái niệm mới đều có ngữ cảnh rõ ràng.
+  - Rà kỹ **mọi đoạn đối thoại**: kiểm tra chiều hành động & động cơ đối chiếu thẳng với **Sổ Giao Kèo & Đồng Hồ Đang Mở** (ai đưa/nhận gì, ai lo giấy tờ/thuốc cho ai, có bị ngược chiều hoặc nhảy logic nói dối–bóc mẽ khiến độc giả khó hiểu không), kiểm tra không để nhân vật nói ra thông tin họ chưa thể biết, đảm bảo **không có cảnh đối đầu câm** (`>= 18%` thoại) và **không lặp kính ngữ máy móc** (`thưa ngài <= 3`).
+  - Rà kỹ **số học, vật liệu, đồ vật & ngoại hình**: khớp 100% số đạn, tiền mặt, số người, giờ giới nghiêm/lịch 30 ngày ở hậu trường (nhưng KHÔNG điểm danh đồ không dùng trong thân chương), chế đồ trực quan (*Visual-Only Crafting*), nhất quán 1 tên gọi cho cùng 1 đồ vật trong cảnh, khớp tay/mắt/vết sẹo trái–phải theo `Model Sheet`.
+  - Rà kỹ **từ ngữ, nhịp cảnh & ngữ vực bối cảnh**: không lặp chữ vấp TTS (kiểu *cặp mắt một mắt*, *qua qua*), không lặp tả cảnh/thước đo bước chân (`<= 6`), không hồi tưởng "ông thầy vạn năng" (*Anti-Omniscient-Mentor*), không lọt từ hiện đại/hành chính Việt lạc tông (như *bệnh viện*, *trên huyện*), mỗi khái niệm mới đều có ngữ cảnh rõ ràng.
 - [ ] Có nhân vật nào biết thông tin vượt quá POV hiện tại, hoặc phản diện/nhân vật phụ bị "hạ trí", thiếu tính kế sâu, hoặc lặp mô-típ Main dựng sẵn phòng kín dụ địch vào không?
 - [ ] **Kiểm chứng Chống Hàng Trí (*Zero Idiot-Ball*):** Trong mọi màn lừa gạt, đàm phán hay giao tranh của chương này, đối thủ có bị cố tình làm ngu (dễ tin tin giả, bỏ qua dấu vết bất thường, đứng nói nhiều lúc đang thắng, thả Main đi vô lý, hay quên đòn cũ của Main) chỉ để Main thắng đẹp không? Nếu có → sửa lại cho đối thủ phản ứng sắc bén nhất có thể theo đúng dữ kiện họ có!
 - [ ] Cặp đại từ **xưng hô** giữa các nhân vật có bám chặt **1 phong cách thống nhất** trong `Story Bible` không? (**Tuyệt đối không trộn lẫn hệ Việt làng xóm – Cổ trang Trung – Phương Tây cận đại; cấm tuyệt đối cặp lỗi `tôi – ngươi` và không để `anh/chị/em` thân mật lọt vào cảnh đối đầu kẻ thù, tra khảo hay kề dao súng**; mọi sự chuyển đổi xưng hô phải có dụng ý phân tầng rõ ràng).
@@ -184,7 +187,7 @@ Mỗi khi tác giả góp ý, sửa, chê, khen hoặc đưa kỹ thuật mới 
 
 - **Thể loại & Tông chủ đạo:** (VD: Trinh thám hiện đại lạnh lùng / Cổ đại quyền mưu Grimdark / Đô thị đời thường...)
 - **Ngôi kể & Quy ước thoại:** (VD: Ngôi 3 giới hạn theo góc nhìn từng cảnh; lời thoại dùng gạch đầu dòng `—`)
-- **Độ dài mục tiêu mỗi chương:** (VD: 2.500 – 3.000 chữ)
+- **Độ dài mục tiêu mỗi chương:** (VD: 2.000 – 3.500 chữ linh hoạt theo nhịp cảnh, *Zero Padding*)
 
 ## Đoạn văn mẫu khóa giọng (Voice Sample — 150–300 chữ)
 > [Dán 1–2 đoạn văn mẫu có nhịp câu, mật độ từ vựng và không khí đúng gu nhất cho bộ truyện này]
