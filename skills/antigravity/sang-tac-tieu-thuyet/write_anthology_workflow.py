@@ -593,7 +593,7 @@ def build_framing_instructions(framing: dict) -> str:
     if mode == "standalone":
         return (
             "**CẤU TRÚC KHUNG 3 PHẦN BẮT BUỘC (HỒ SƠ ĐỘC LẬP 1 CHƯƠNG):**\n"
-            "1. **Lời Dẫn Lưu Trữ (`180–320` chữ):** Viết bằng khối trích dẫn `> ...` ngay dưới tiêu đề H1 (giọng Ngôi 1 của Người Lưu Trữ Tầng B — điềm tĩnh, chừng mực; KHÔNG in nghiêng tên riêng; KHÔNG đặt dấu `/` hay ngày tháng số dạng `DD/MM/YYYY` trong thân văn kể; giới thiệu mã hồ sơ, nguồn tư liệu, bút phê nếu có).\n"
+            "1. **Lời Dẫn Lưu Trữ (`180–320` chữ):** Viết bằng khối trích dẫn `> ...` ngay dưới tiêu đề H1 (giọng Ngôi 1 của Người Lưu Trữ Tầng B — điềm tĩnh, chừng mực; dùng văn xuôi thuần Việt gọn sạch kiểu `> Hồ sơ số XX, Ngăn Y — Tên Ngăn.`; **CẤM** dấu chấm giữa `·`, ngoặc đơn `(...)`, nháy đơn `'...'`, ký hiệu `&`, dấu `/` hay ngày tháng số `DD/MM/YYYY`; KHÔNG in nghiêng tên riêng; giới thiệu mã hồ sơ, nguồn tư liệu, bút phê nếu có).\n"
             "2. Dòng ngăn cách độc lập `* * *`.\n"
             "3. **Thân Truyện Độc Lập (phần trọng tâm):** Giọng kể/bối cảnh/thời đại riêng hoàn toàn của nhân chứng hoặc câu chuyện Tầng A. Tuyệt đối KHÔNG để Người Lưu Trữ Tầng B nhảy ngang bình luận phá nhịp giữa thân truyện. Kết trọn vẹn câu chuyện với dư âm lạnh gáy/ám ảnh.\n"
             "4. Dòng ngăn cách độc lập `* * *`.\n"
@@ -602,7 +602,7 @@ def build_framing_instructions(framing: dict) -> str:
     if mode == "open":
         return (
             "**CẤU TRÚC KHUNG 2 PHẦN BẮT BUỘC (CHƯƠNG MỞ HỒ SƠ NHIỀU CHƯƠNG):**\n"
-            "1. **Lời Dẫn Lưu Trữ (`180–300` chữ):** Viết bằng khối trích dẫn `> ...` ngay dưới tiêu đề H1 (giọng Ngôi 1 Tầng B).\n"
+            "1. **Lời Dẫn Lưu Trữ (`180–300` chữ):** Viết bằng khối trích dẫn `> ...` ngay dưới tiêu đề H1 (giọng Ngôi 1 Tầng B; dòng mở gọn sạch kiểu `> Hồ sơ số XX, Ngăn Y — Tên Ngăn.`, **CẤM** dấu `·`, `(...)`, `'...'`, `&`, `/`).\n"
             "2. Dòng ngăn cách độc lập `* * *`.\n"
             "3. **Thân Truyện Phần 1:** Dựng trọn vẹn bối cảnh thời đại Tầng A và đẩy căng thẳng tới đúng ĐIỂM DỪNG CỨNG (cliffhanger sắc). **TUYỆT ĐỐI KHÔNG** viết Ghi Chú Hậu Kiểm / Lời Bạt ở cuối chương này!"
         )
@@ -996,7 +996,7 @@ async def write_anthology_phase1(
    - Cross-Links (nếu dàn khung có) chỉ lướt tự nhiên 1–2 câu như hạt bụi cho độc giả tinh mắt tự ghép.
    - Plot Twist Cameo ở cuối Lời Bạt (nếu có): cực gọn, lạnh gáy, bỏ ngỏ tinh tế (1–3 câu), KHÔNG chất đống lời nguyền nặng nề lên Người Lưu Trữ.
 5. **Xưng hô & Ngoại hình bất biến:** {pronoun_rule} Khớp tuyệt đối trái/phải mọi vết sẹo, nốt ruồi, vết bớt, tay thuận trong Sổ Cái Mục 3.
-6. **Vệ sinh TTS & Cú pháp thuần Việt:** Ngoặc kép cong `“...”`, dấu ba chấm `…`, **CẤM** dấu phẩy đóng ngoặc kiểu tiếng Anh `,”`, **CẤM** dấu `/`, **CẤM** `...` ASCII, **CẤM** `*Tên Riêng*`, **CẤM** `**bold**` hay `` `code` `` trong thân chương, **CẤM** `(tháng ...)` trong lời thoại, tránh từ láy trùng âm đôi vấp TTS (`đều đều`, `rào rào`, `ngà ngà`, `là là`, `keng keng`), sạch 100% Danh sách Đen (`không chỉ... mà còn`, `một cách `, `chạy dọc sống lưng`, `lạnh sống lưng`, `tựa hồ`, `nhất thời`, `không khỏi`, `bất giác`, `thầm nghĩ`, `bỗng dưng`, `quả nhiên`, `đồng tử co rút mạnh`).
+6. **Vệ sinh TTS, Chuẩn Viết Hoa & Cú pháp thuần Việt:** Ngoặc kép cong `“...”`, dấu ba chấm `…`, **CẤM** dấu phẩy đóng ngoặc kiểu tiếng Anh `,”`, **CẤM** dấu `/`, `·`, `&`, ngoặc đơn `(...)`, nháy đơn `'...'`, `...` ASCII, vạch `---` giữa thân chương (chỉ dùng `* * *`), tượng thanh tiếng Anh viết hoa, phá tường thứ 4 (`Quyển Một/Hai`), `*Tên Riêng*`, `**bold**` hay `` `code` `` trong thân chương; **chỉ viết hoa danh từ riêng chuẩn tiếng Việt** (cấm Title Case kiểu skill game cho khái niệm chung); kiềm chế `! <= 30`, `!! <= 3`, `lập tức <= 5`; tránh lặp tên riêng/biệt danh đụng từ thường cùng vế câu, tránh mâu thuẫn cảm giác–nhiệt độ nội câu, tránh từ láy trùng âm đôi vấp TTS (`đều đều`, `rào rào`, `ngà ngà`, `là là`, `keng keng`), sạch 100% Danh sách Đen (`không chỉ... mà còn`, `một cách `, `chạy dọc sống lưng`, `lạnh sống lưng`, `tựa hồ`, `nhất thời`, `không khỏi`, `bất giác`, `thầm nghĩ`, `bỗng dưng`, `quả nhiên`, `đồng tử co rút mạnh`).
 7. **Khóa ngày–giờ 3 tầng:** `0` ngày lịch số trong thoại; hạn chế tối đa ngày lịch số dạng `DD/MM/YYYY` và giờ phút lẻ trong thân chương (diễn bằng chữ thuần Việt như `tháng Tám năm chín mốt`, `nửa đêm`, `ba tháng sau`…).
 8. **Khối `## Continuity Delta` chuẩn Anthology cuối file:**
    - Ngăn bằng dòng `---` rồi `## Continuity Delta` gồm đúng 4 gạch đầu dòng:
@@ -1099,7 +1099,7 @@ CHỈ trả về `passed: true` khi thực sự sạch 0 lỗi P0 và 0 lỗi P1
 Bỏ qua phân tích logic lịch sử đa tầng (đã có Critic Logic xử lý song song) — dồn 100% tập trung vào **4 trục Văn Phong Anthology**:
 1. **Cấu Trúc Khung Lưu Trữ & Vệ Sinh Định Dạng TTS (P1):**
    - Khớp đúng vai trò khung `{framing['mode']}` (`needs_intro={framing['needs_intro']}`, `needs_outro={framing['needs_outro']}`): Lời Dẫn dùng `> ...`, ngăn cách bằng `* * *`, Lời Bạt viết văn xuôi thường không bọc `*...*`.
-   - Sạch 100% cú pháp thoại thuần Việt (`“...”`, CẤM `,”`), CẤM in nghiêng tên riêng, CẤM `(tháng ...)` trong thoại, CẤM dấu `/` hay `...` ASCII, CẤM từ láy trùng âm đôi vấp TTS (`đều đều`, `rào rào`…) hoặc lặp từ cận kề.
+   - Sạch 100% cú pháp thoại thuần Việt (`“...”`, CẤM `,”`), CẤM in nghiêng tên riêng, CẤM dấu `/`, `·`, `&`, ngoặc đơn `(...)`, nháy đơn `'...'`, `...` ASCII, vạch `---` giữa thân chương, tượng thanh tiếng Anh, phá tường thứ 4 (`Quyển Một/Hai`); kiểm chuẩn viết hoa tiếng Việt (cấm Title Case cho danh từ thường), kiềm chế `! <= 30`, `!! <= 3`, `lập tức <= 5`; bắt lỗi lặp tên riêng đụng từ thường cùng vế câu, mâu thuẫn cảm giác–nhiệt độ nội câu và từ láy trùng âm đôi vấp TTS (`đều đều`, `rào rào`…).
 2. **Phân Hóa Giọng Tầng B / Tầng A & Khóa Trượt Đại Từ (P0–P1):**
    - Giọng Tầng B (người lưu trữ điềm tĩnh, chừng mực) có tách bạch rõ với giọng Tầng A (khẩu khí địa phương/nhân chứng riêng của Hồ Sơ này) không?
    - {pronoun_rule} Soi CỰC KỸ từng đoạn hội thoại để bắt lỗi **trượt đại từ giữa chừng**!
