@@ -588,6 +588,31 @@ def build_pronoun_rule_text(cfg: dict) -> str:
     )
 
 
+def build_mature_horror_text(cfg: dict) -> tuple[str, str]:
+    """Return (writer_directive, critic_directive) when style.matureHorror is enabled in config."""
+    style_cfg = cfg.get("style", {}) if isinstance(cfg, dict) else {}
+    if not bool(style_cfg.get("matureHorror", False)):
+        return "", ""
+    writer_block = (
+        "\n   - **CHUẨN KINH DỊ TRƯỞNG THÀNH 18+ CHO TẦNG A (*Mature Folk Horror* — chỉ áp dụng Tầng A, giữ Tầng B điềm tĩnh làm đối trọng):** "
+        "(a) **Cấm cắt cảnh né giây ghê nhất (*Zero Off-Screen Cop-Out*):** tả thẳng cận cảnh giác quan vật lý "
+        "(mùi tử khí, phân hủy, máu/dịch, da thịt bóc lỏng, khớp xương trật/gãy, dị vật cựa dưới da, cơn đói xé ruột) "
+        "bằng văn chương lạnh lùng, sắc nét — không gore bắn máu vô nghĩa hay la hét giật gân; "
+        "(b) **Nhục cảm lạnh & mặt tối người lớn (*Sensual-Macabre · Dark Adult Taboo*):** khai thác góc tối tâm lý trưởng thành "
+        "(ghen tuông xác thịt, ngoại tình thủ tiêu, chiếm hữu bệnh hoạn, bạo lực kín giữa ruột thịt, dục vọng trộn tử khí — "
+        "tuyệt đối KHÔNG khiêu dâm thô tục câu view); "
+        "(c) **Kết cục tàn khốc/đắt giá (`>= 60%` hồ sơ):** hạn chế kiểu công an/y tế khép gọn quá êm, ưu tiên cái giá máu thịt "
+        "hoặc tâm thần vĩnh viễn cho đúng chất kinh dị trưởng thành (trừ các hồ sơ dàn khung định vị thuần bi thương thơ mộng)."
+    )
+    critic_block = (
+        "\n   - **Kiểm chuẩn Kinh Dị Trưởng Thành 18+ Tầng A (nếu hồ sơ thuộc tông kinh dị/nhục thể/tội lỗi):** "
+        "BẮT LỖI P1 ngay nếu tác giả cắt cảnh né giây ghê nhất (*off-screen cop-out* kiểu nghe qua vách/ngất đi rồi sáng ra tóm tắt), "
+        "tả thân xác/hậu quả quá 'hiền' kiểu truyền hình, hoặc ép kết cục công an/y tế an toàn quá mức so với dàn khung — "
+        "đồng thời giữ ranh giới văn chương sắc lạnh (không gore rác hay thô tục)."
+    )
+    return writer_block, critic_block
+
+
 def build_framing_instructions(framing: dict) -> str:
     mode = framing["mode"]
     if mode == "standalone":
@@ -950,6 +975,7 @@ async def write_anthology_phase1(
     """Phase 1: Anthology Writer (inherit) writes full chapter + Tầng B Continuity Delta."""
     min_w, target_max_w, hard_max_w = get_length_bounds(paths["cfg"], framing)
     pronoun_rule = build_pronoun_rule_text(paths["cfg"])
+    mature_writer_block, _ = build_mature_horror_text(paths["cfg"])
     framing_rules = build_framing_instructions(framing)
     era_hint_str = (
         ", ".join(framing["era_hints"])
@@ -992,7 +1018,7 @@ async def write_anthology_phase1(
 2. **Xác thực thời đại Tầng A (`{era_hint_str}`):** Từng chi tiết sinh hoạt, phương tiện, ánh sáng, tiền tệ, khẩu khí vùng miền trong Thân Truyện Độc Lập phải khớp 100% bối cảnh lịch sử–địa phương của Hồ Sơ đó — **CẤM đồ công nghệ/ngôn ngữ hiện đại đi trước thời đại**.
 3. **Phân tách giọng kể 2 tầng & Không khí dân gian–tâm lý:**
    - Giọng Tầng B (Người Lưu Trữ): điềm tĩnh, cổ kính vừa đủ, chừng mực, văn phong khảo cứu.
-   - Giọng Tầng A (Nhân chứng / câu chuyện độc lập): đổi hẳn khẩu khí, nhịp thở, sắc thái cảm xúc đúng chất Hồ Sơ này (mộc mạc, tội lỗi, ám ảnh sông nước / đường đêm / bao cấp / đô thị…). Tuyệt đối không dùng jumpscare rẻ tiền hay triết lý sáo rỗng.
+   - Giọng Tầng A (Nhân chứng / câu chuyện độc lập): đổi hẳn khẩu khí, nhịp thở, sắc thái cảm xúc đúng chất Hồ Sơ này (mộc mạc, tội lỗi, ám ảnh sông nước / đường đêm / bao cấp / đô thị…). Tuyệt đối không dùng jumpscare rẻ tiền hay triết lý sáo rỗng.{mature_writer_block}
 4. **Kỷ luật *Mystery Folklore*, Cross-Links & *Plot Twist Cameo*:**
    - Cấm giảng giải cơ chế siêu nhiên thành bảng luật/giáo trình; cấm kéo về âm mưu trùm cuối hay đại kết thúc vũ trụ; tuyệt đối `0` rò rỉ Lore Loại 2.
    - Cross-Links (nếu dàn khung có) chỉ lướt tự nhiên 1–2 câu như hạt bụi cho độc giả tinh mắt tự ghép.
@@ -1050,6 +1076,7 @@ async def review_and_repair_anthology(
         else "đúng năm trong dàn khung"
     )
     pronoun_rule = build_pronoun_rule_text(paths["cfg"])
+    _, mature_critic_block = build_mature_horror_text(paths["cfg"])
 
     audit_info = run_audit_once(
         paths,
@@ -1107,7 +1134,7 @@ Bỏ qua phân tích logic lịch sử đa tầng (đã có Critic Logic xử l�
    - {pronoun_rule} Soi CỰC KỸ từng đoạn hội thoại để bắt lỗi **trượt đại từ giữa chừng**!
    - Kiểm tra lại trái/phải vết sẹo, nốt ruồi, vết bớt theo Mục 3.
 3. **Chất Văn Dân Gian, Không Khí & Chống Sáo Ngữ AI / Jumpscare Rẻ Tiền (P1):**
-   - Không khí rờn rợn/bi thương/tội lỗi có được dựng từ giác quan đời thực thay vì jumpscare la hét rẻ tiền không?
+   - Không khí rờn rợn/bi thương/tội lỗi có được dựng từ giác quan đời thực thay vì jumpscare la hét rẻ tiền không?{mature_critic_block}
    - Bắt sạch Danh sách Đen & câu kết triết lý giáo điều (`chạy dọc sống lưng`, `lạnh sống lưng`, `không khỏi`, `bất giác`, `một cách `, `tựa hồ`, `nhất thời`, `quả nhiên`, `đồng tử co rút mạnh`, câu tổng kết răn dạy).
 4. **Độ Dài, Nhịp Đoạn Văn & Điểm Dừng Cứng (P1):**
    - Thân chương + H1 nằm gọn trong `{min_w}–{target_max_w}` chữ (hiện tại ~`{audit_info['words_h1']}` chữ, trần cứng `{hard_max_w}`)?
