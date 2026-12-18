@@ -6,7 +6,7 @@
 
 ## 1. Năm Kỷ Luật Vàng (Bắt buộc mọi chương)
 
-1. **Bung cảnh sống, cấm tua nhanh dàn ý:** Diễn từng beat thành chuỗi **Neo giác quan lọc qua POV → Hành động vật lý → Đối thoại hai tầng (Subtext) + Action Beats → Hệ quả**. Cấm tóm tắt xong sự kiện rồi độn độc thoại nội tâm rỗng.
+1. **Bung cảnh sống, cấm tua nhanh dàn ý & cấm đọc tóm tắt giữa cơn sinh tử (*Zero Crisis Info-Dump · Stake-Bearing POV · Zero Self-Spoiler*):** Diễn từng beat thành chuỗi **Neo giác quan lọc qua POV → Hành động vật lý → Đối thoại hai tầng (Subtext) + Action Beats → Hệ quả**. Cấm tóm tắt xong sự kiện rồi độn độc thoại nội tâm rỗng; cấm để nhân vật đang gặp nguy lại thuyết minh trọn gói quá khứ/cơ chế lore trong khi mối đe dọa đứng chờ (phải xé ra từng mảnh qua đối chất); tránh người kể vô can chỉ làm camera đặt câu hỏi mồi, và cấm lời dẫn/mở cảnh tự lộ trước cú chốt cuối chương.
 2. **Cách ly POV & Cắt cảnh song song điện ảnh (*Cinematic Cutaway*):**
    - Nhân vật chỉ biết đúng những gì mình trực tiếp chứng kiến hoặc suy luận được đến khoảnh khắc đó; không đọc suy nghĩ nhân vật ngoài POV.
    - Khi dàn ý có cảnh cắt song song (`300–600` chữ, tách bằng dòng trống + câu neo không gian/thời gian ở dòng đầu, KHÔNG dùng `* * *` hay `---`): chiếu thẳng phòng kín nhân vật phụ/phản diện (không cho Main nghe lỏm); khi quay lại Main, cách ly tri thức 100%.
