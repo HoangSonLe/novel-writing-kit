@@ -401,3 +401,18 @@ Khóa sẵn trong World Bible nhưng **chỉ lồng khi câu chuyện chạm t�
 2. Khi phát hiện mâu thuẫn giữa dàn khung và canon đã viết: **canon thắng**, sửa dàn khung (đồng bộ ngược).
 3. Khi buộc phải đổi luật cốt lõi: dừng và hỏi tác giả (*Ask-Before-Override*), rồi ghi quyết định vào `story-bible.md` Mục 7.
 4. Đưa sự thật bất biến quan trọng vào `immutableTraits` và `outlineAudit.lockedFacts` trong config để tool canh.
+
+---
+
+## 12. Kiến trúc Tuyển tập / Kho Sưu Tầm Mở (*Open-Ended Anthology*) & Khóa Đa Sắc
+
+Dùng cho các bộ truyện cấu trúc **2 tầng mở** (Tầng A gồm các truyện ngắn/hồ sơ độc lập đa thời đại; Tầng B là khung lưu trữ/người dẫn truyện không chạy về đại chiến trùm cuối):
+
+1. **Bắt buộc gắn "Thẻ Khóa Sắc 5 dòng" ngay trong dàn khung mỗi hồ sơ** để đo và giữ quota thật từ gốc (không chờ viết xong mới phát hiện lệch):
+   - **Kỹ thuật xử lý / dị bản:** luân phiên *đẩy logic gốc · đảo góc nhìn / người kể không đáng tin · va chạm 2 quy tắc · ngụy tạo/Rashomon · kinh dị nhận thức* — **cấm kể lại 1-1 thứ tự beat của chất liệu gốc** (sửa chữ mà giữ sườn 1-1 thì lỗi tái sinh).
+   - **Sắc thái:** xoay vòng theo ma trận sắc thái riêng của bộ, **cấm 2 hồ sơ liên tiếp trùng cùng sắc thái và cùng kiểu kết**.
+   - **Kiểu kết & khóa quota:** phá độc tôn *"ác giả ác báo"* bằng tỷ lệ tối thiểu **`~35–40%` phi-nhân-quả / lệch chuẩn đạo đức** (quy luật vô cảm, kẻ mưu mô thoát nhờ thế mạng, hoặc cái giá lệch bậc), xen khoảng sáng **`~1/8` ấm dị / đẹp buồn có cái giá thật** (tách bạch rõ với kết *minh oan hành chính* ấm áp thông thường).
+   - **Neo Khẩu Khí & vùng/thời đại:** khóa sẵn nhịp câu, vốn từ nghề và khẩu ngữ vùng/thời đại riêng của Tầng A (xem [02](./02-ky-thuat-van-chuong.md) Mục 6.5).
+   - **Định dạng tài liệu, đầu mối mở & nhịp dư âm/cameo:** đa dạng hình thức tài liệu (băng thu, thư thiếu trang, biên bản mâu thuẫn, tin nhắn, điền dã trực tiếp ~30%) và sau giai đoạn mở màn định hình không khí, **chủ động giãn tỷ lệ dư âm/cameo cuối hồ sơ về `~50–60%`** để độc giả không đoán trước được khi nào truyện khép hẳn trên giấy.
+2. **Kỷ luật chương đầu của truyện 2–3 phần:** Chương đầu của hồ sơ nhiều phần **bắt buộc có bước ngoặt tự thân** (đảo chiều nhận thức, vết nứt nghi kỵ hoặc tổn thất cục bộ ngay trong chương) — cấm viết chương 1 chỉ dựng nền + cắt cliffhanger rồi dồn hết cao trào sang chương 2.
+3. **Khóa trần chữ khung 2 tầng:** Giữ gọn **Lời Dẫn (`180–320` chữ)** và **Hậu Kiểm / Lời Bạt (`150–280` chữ)**; cắt sạch xác nhận hành chính thừa và mỗi chương chỉ giữ **1 cú kết chính** sắc lạnh.

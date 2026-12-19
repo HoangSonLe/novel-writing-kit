@@ -138,7 +138,7 @@ Khi rà soát hoặc chỉnh sửa hàng loạt chương đã viết (không đi
 
 1. **Nạp lại luật riêng của bộ trước khi đụng file:** bắt buộc đọc `story-bible.md` (lịch, xưng hô, đơn vị đo, giọng văn), mục *Ghi đè luật chung* trong `thiet-lap-co-ban.md` và `novel-audit.config.json` — tuyệt đối không tự ý ghi đè quy ước riêng của bộ (vd: quy tắc tên tháng dân gian kèm chú thích hay bảng xưng hô khóa cứng).
 2. **Sửa phẫu thuật, giữ nguyên xương sống:** không cắt mất cảnh áp lực/không khí đắt giá, không độn chữ hoặc nhét thoại xã giao/cà khịa giữa trận khi sửa lỗi lặp từ hay nhịp điệu.
-3. **Đọc soát `git diff` từng dòng trước khi chốt:** kiểm lỗi lặp từ trong cùng vế câu, lệch đại từ nhân vật và sự toàn vẹn dấu câu; sau đó đồng bộ tất cả chương đã sửa (`--no-outline --no-log --skip-build`), chạy lại chương mới nhất để tái dựng Dashboard (nếu có) và kiểm định `--all` sạch lỗi.
+3. **Đọc soát `git diff` từng dòng trước khi chốt:** kiểm lỗi lặp từ trong cùng vế câu, lệch đại từ nhân vật và sự toàn vẹn dấu câu; kiểm thêm **độ biến thiên câu ngắn/dài** (chống bị công cụ biên tập ngoài làm phẳng nhịp), mật độ motif bão hòa (`crutchCaps`) và trần chữ khung Lời dẫn/Hậu kiểm (nếu là bộ Tuyển tập); sau đó đồng bộ tất cả chương đã sửa (`--no-outline --no-log --skip-build`), chạy lại chương mới nhất để tái dựng Dashboard (nếu có) và kiểm định `--all` sạch lỗi.
 
 ---
 
@@ -212,6 +212,7 @@ novel-writing-kit/
 - [ ] **Chống vòng lặp cày–rèn–buff (*Anti-Treadmill*):** Chặng vừa qua có đổi phương thức giải quyết so với Chặng trước (không lặp công thức `gặp khó → rèn/buff → vượt ải`) và có thay đổi vĩnh viễn ít nhất 1 trục hiện trạng phi-chỉ-số (quan hệ / vị thế / tầng sự thật / cục diện phe) không?
 - [ ] **Ngưỡng chấp nhận thế giới quan (*Anti-Truman-Show*):** Có đoạn nào mang mùi "thế giới tự dọn sẵn kẻ địch đúng cấp / vật liệu / cơ duyên vừa lúc Main cần" không?
 - [ ] Nhân vật cảnh nền / biến số đúng ngân sách Hồi chưa?
+- [ ] *(Nếu là Tuyển tập Mở / Khép Cuốn):* Đếm lại quota thực tế trên bảng **Thẻ Khóa Sắc** (tỷ lệ phi-nhân-quả, ấm dị thật, điền dã/định dạng, nhịp giãn dư âm `50–60%`), kiểm `100%` Lời dẫn (`180–320`) & Hậu kiểm (`150–280`) đạt chuẩn, và rà tần suất motif bão hòa trong `crutchCaps`.
 
 ### F.2. Cuối Hồi (25–35 chương) — Nén cuốn chiếu
 
