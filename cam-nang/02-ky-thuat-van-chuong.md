@@ -120,6 +120,10 @@ Nguồn chuẩn: [Skill §I–III](../skills/sang-tac-va-bien-tap-tieu-thuyet.md
 | **Thoại hai tầng + action beat** | Người thật nói lảng, hỏi ngược, im lặng. Thay "nói lạnh lùng" bằng một hành động đi kèm. Che tên người nói vẫn nhận ra ai. | Thoại toạc 100%; mọi nhân vật cùng một giọng. |
 | **Phân tầng trí tuệ** | 3 tầng: số đông bản năng · khôn vặt có nghề · Main/phản diện lớn ứng biến khi vỡ kịch bản. | "Cả thế giới 200 IQ" hoặc "cả thế giới ngu". |
 | **Bộ chuyển hệ thể loại** | Khóa từ vựng và nhịp câu theo hệ (cổ trang · gothic · đô thị Việt · trinh thám · sci-fi) trước khi viết. | Lẫn "đan điền" vào thế giới Tây; "ok" vào cổ trang. |
+| **Mở cảnh ăn ngay & Căng thẳng vi mô** | Xoay vòng 4 kiểu mở cảnh (nghịch lý lạnh · giữa hành động · thoại xung đột · bối cảnh có mồi lệch); cảnh tĩnh vẫn giữ 1 ma sát ngầm (*Micro-Tension*). | Chương nào cũng mở thời tiết chậm nóng; cảnh đối thoại/nghỉ bị phẳng, "chết". |
+| **Giọng kể có thái độ (*Opinionated Voice*)** | Nhuộm lời kể cận POV bằng góc nhìn nghề nghiệp và châm biếm khô đúng tông (*4 Style Dials* ở Skill §II.7). | Văn sạch lỗi nhưng vô cảm như ống kính camera. |
+| **Hứa hẹn → Tiến độ → Trả thưởng & Nhịp Căng–Xả** | Mỗi chương nhích rõ tiến độ 1 mồi câu đang treo; tận dụng chênh lệch thông tin không hạ trí; xen khoảng thở/mỏ neo nhân tính ngắn. | Chương dậm chân tại chỗ; kéo u ám liên tục làm độc giả chai sạn. |
+| **Chủ động bẻ bàn cờ & Khách qua đường có hồn** | Main chủ động tạo thế với nguyên tắc sắc nét; NPC ngắn vai có 1 nét riêng + 1 lựa chọn bộc lộ khí chất trước khi rời cảnh. | Main chỉ bị động đỡ đòn; nhân vật phụ mờ nhạt như công cụ. |
 
 ---
 
@@ -178,8 +182,9 @@ Kiến trúc tri thức (phân tầng, kênh xuất xứ, tháp bí mật) ở [
 5. **Nhận thức không đáng tin (dùng tiết chế).** Một cảnh hội thoại tự nhiên, rồi một chi tiết lệch (bóng đổ ngược, nhắc chuyện chưa từng xảy ra) khiến người đọc lạnh gáy nhận ra nãy giờ có gì đó sai.
 6. **Tài nguyên đếm ngược.** Nỗi sợ thật đến từ việc đếm được: số đạn, số liều thuốc, số giờ đèn dầu, số người còn lại.
 7. **Vũ trụ thờ ơ mạnh hơn ác nhân căm ghét.** Thảm họa lớn nhất thường không nhắm vào ai — chỉ là thứ gì đó cựa mình.
-8. **Đưa bất thường lên sớm, xé nhỏ tiền truyện (*Early Hook, Fragmented Backstory*):** Cấm đổ 60–70% chương mở đầu thành khối hồi ức/tiền truyện liên tục rồi cuối chương mới thả yếu tố kinh dị. Đưa tín hiệu bất thường lên ngay **1/3 đầu chương**, rồi xé nhỏ tiền truyện đan xen qua va chạm hiện tại.
-9. **Đồng nhất đạo cụ – tiêu đề – lời dẫn (*Chekhov Folklore Rule*):** Mọi đạo cụ, vật chứng hay vế câu vè/đồng dao đã đưa lên tiêu đề chương, bút phê mở đầu hoặc lời trích bắt buộc khớp nguyên văn và có vai trò thật trong diễn biến hoặc cách thoát thân — cấm đặt lên tiêu đề rồi để làm phông nền trang trí.
+8. **Khoảng trống kinh dị (*Negative Space* — chừa chỗ cho não người đọc tự sợ).** Thứ không tả hết đáng sợ hơn thứ giải thích đủ 100%. Neo cảnh bằng **1 chi tiết đời thường cực cụ thể nhưng lệch đúng 1 milimét** (cửa vốn khóa nay hé một đốt tay, giọng người quen đều quá mức) rồi **cắt im lặng** — cấm tả cặn kẽ diện mạo quái vật hay thuyết minh hết cơ chế dị tượng.
+9. **Đưa bất thường lên sớm, xé nhỏ tiền truyện (*Early Hook, Fragmented Backstory*):** Cấm đổ 60–70% chương mở đầu thành khối hồi ức/tiền truyện liên tục rồi cuối chương mới thả yếu tố kinh dị. Đưa tín hiệu bất thường lên ngay **1/3 đầu chương**, rồi xé nhỏ tiền truyện đan xen qua va chạm hiện tại.
+10. **Đồng nhất đạo cụ – tiêu đề – lời dẫn (*Chekhov Folklore Rule*):** Mọi đạo cụ, vật chứng hay vế câu vè/đồng dao đã đưa lên tiêu đề chương, bút phê mở đầu hoặc lời trích bắt buộc khớp nguyên văn và có vai trò thật trong diễn biến hoặc cách thoát thân — cấm đặt lên tiêu đề rồi để làm phông nền trang trí.
 
 ---
 
@@ -197,14 +202,14 @@ Một đoạn mẫu tốt chứa đủ:
 - [ ] **Cách Main phản ứng với áp lực** bằng hành động tiết chế, không bằng cảm thán.
 - [ ] Không có câu nào trong danh sách đen Mục 3.
 
-Khung gợi ý:
+Khung gợi ý *(chỉ là 1 trong 4 kiểu mở — khi viết chương thật cần xoay vòng mở bằng nghịch lý lạnh, giữa hành động hoặc thoại xung đột theo Skill §II.7 để tránh chậm nóng; đồng thời khóa 4 Núm Chỉnh Gu Giọng Văn *Style Dials* ngay dưới Voice Sample)*:
 
-> [Câu mở: thời tiết hoặc ánh sáng + một mùi đặc trưng của thế giới.] [Câu hai: một chất liệu cụ thể đang bị thời tiết đó làm gì.]
+> [Câu mở — chọn 1 trong 4: (a) một nghịch lý lạnh định nghĩa ngay cá tính POV; (b) mở thẳng giữa hành động nghề nghiệp/rắc rối; (c) một câu thoại đâm thẳng xung đột; hoặc (d) thời tiết/ánh sáng + mùi đặc trưng nhưng ngay câu 2 có một chi tiết lệch quy luật.]
 >
-> [Tên Main] [hành động nghề nghiệp bằng tay, có dụng cụ cụ thể]. [Chi tiết thị giác trên dụng cụ.] [Âm thanh của thiết chế/tín ngưỡng vang lên; người ngoài phố phản ứng theo tập tục.]
+> [Tên Main] [hành động nghề nghiệp bằng tay, có dụng cụ cụ thể]. [Một câu dẫn cận POV có "thái độ" — nhận xét lạnh hoặc châm biếm khô về thiết chế/xung quanh.] [Âm thanh của thiết chế/tín ngưỡng hoặc ma sát vi mô với người đối diện.]
 >
-> [Câu ngắn tách dòng: thứ không ai để ý nhưng người đọc cần thấy.]
+> [Câu ngắn tách dòng: thứ không ai để ý nhưng người đọc cần thấy (*Punchline / Uncanny 1mm*).]
 >
-> [Main kiểm tra một bí mật cá nhân; dấu hiệu nó đang thay đổi.]
+> [Main kiểm tra một bí mật cá nhân hoặc mồi câu đang đếm ngược; dấu hiệu nó vừa dịch chuyển.]
 >
-> [Main không phản ứng bằng cảm xúc. Họ làm một việc nhỏ, chính xác, rồi tránh khỏi tầm mắt của quyền lực.]
+> [Main không phản ứng bằng cảm thán rỗng. Họ làm một nước đi chủ động, chính xác, rồi đẩy nhịp sang bước kế tiếp.]
