@@ -44,7 +44,6 @@ Vì mục tiêu đường dài là **đủ chuẩn chuyển thể phim điện �
 - **Không làm ngu đối thủ để nâng Main.** Kẻ sống lâu, có quyền, có tổ chức thì phải đa mưu thật: luôn có phương án B/C/D, quân cờ dự phòng, đọc vị lợi ích nhanh, sẵn sàng biến bẫy của đối phương thành đòn bẩy cho mình.
 - **Ngoại lệ có rào chắn:** đối thủ suy giảm lý trí vì độc, lời nguyền, ô nhiễm tinh thần… chỉ hợp lệ khi **đã gieo dấu hiệu từ trước** và chính họ cũng có biện pháp phòng ngừa. Cấm dùng như "công tắc hạ trí" cứu Main phút chót.
 - **Main chỉ được thắng/thoát nhờ:** bất đối xứng thông tin · mượn đao giết người (xung đột lợi ích giữa các thế lực) · đánh vào điểm mù nhận thức hoặc kiêu ngạo **có cơ sở** · trả một cái giá thật.
-- **Chống thú tội trọn gói & giải pháp hành chính miễn phí (*Zero Villain Info-Dump Confession & No Free Administrative Fix*):** Kẻ phản diện cáo già khi đụng chứng cứ chỉ thú phần không chối được hoặc khai quanh co giảm tội (tội ẩn phải lộ qua điều tra chéo hoặc hậu kiểm) — cấm đột ngột khai tuốt cả tội chưa có chứng cứ như máy giải thích án. Mọi giải pháp đời thực/hành chính (thu hồi vật chứng, ký biên bản, đàm phán) đều phải gặp **kháng lực thật** và để lại **cái giá thật** (tiến độ, tài chính, kỷ luật, thương tổn), cấm khép êm kiểu *win-win* không mất gì.
 
 | ✅ Nên | ❌ Tránh |
 | :--- | :--- |
@@ -102,7 +101,6 @@ Vì mục tiêu đường dài là **đủ chuẩn chuyển thể phim điện �
 - **Người yếu thắng kẻ mạnh** nhờ đọc vị năng lực, giải mã điều kiện, chuẩn bị địa hình/vật phẩm, ép đối thủ phạm điều kiện của chính họ. Không thắng bằng "sức mạnh tình bạn" hay đột phá vô lý giữa trận.
 - **Vòng khắc chế:** các nhánh sức mạnh khắc nhau; Main có thiên địch cứng, vẫn phải thua trận chiến thuật khi mất lợi thế chuẩn bị.
 - **Zero mirror-match:** cùng một hệ nhưng mỗi người một điều kiện/khuyết điểm riêng nên lối đánh, cự ly, tử huyệt khác hẳn.
-- **Kỷ luật luật nợ — Chống phạt chồng & Chống bùa kế toán (*No Double-Punishment & No Ledger-Magic*):** Khi lời nguyền hay khế ước đặt điều kiện định lượng rõ ràng và nhân vật đã trả đủ nợ → cái giá dừng đúng luật đã khóa, **cấm phạt chồng** thêm chuỗi thảm họa thừa (hóa điên/chết cóng/tàn tật bồi thêm) làm loãng sức nặng cái giá chính. Ngược lại, **cấm "bùa kế toán"** (vừa trả đủ tiền + lãi là lời nguyền vỡ *tách* tắt ngay như thanh toán hóa đơn — luôn giữ giới hạn của bồi thường và khoảng tối nhân–quả lệch).
 
 | ✅ Nên | ❌ Tránh |
 | :--- | :--- |

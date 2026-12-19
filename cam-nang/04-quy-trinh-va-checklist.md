@@ -132,14 +132,13 @@ chuong/qX-cNN.md  (đã có Continuity Delta)
 
 Kiểm đồng bộ riêng lẻ (nếu cần): `py -3 tools/audit-novel-chapter.py --project <bo> --sync-check`.
 
-### C.2. Kỷ luật biên tập hàng loạt chương cũ (*Edit-Safety · Diagnostic-First · 0 Missing Facts*)
+### C.2. Kỷ luật biên tập hàng loạt chương cũ (*Edit-Safety*)
 
 Khi rà soát hoặc chỉnh sửa hàng loạt chương đã viết (không đi qua `--context-pack`):
 
-1. **Nạp lại luật riêng của bộ & Chẩn đoán trước, sửa sau (*Diagnostic-First*):** Bắt buộc đọc `story-bible.md` (lịch, xưng hô, đơn vị đo, giọng văn), mục *Ghi đè luật chung* trong `thiet-lap-co-ban.md` và `novel-audit.config.json` — tuyệt đối không tự ý ghi đè quy ước riêng của bộ. Chạy quét định lượng toàn bộ các chương trước (độ dài câu TB/Max, số câu `> 45` từ, câu ngắn `≤ 8` từ, mật độ `—`/`;`/dấu phẩy, trần `crutchCaps`, trần Lời dẫn/Hậu kiểm) để **chỉ phẫu thuật đúng những chương có điểm yếu thật** — bỏ qua chương đang tốt, và luôn chạy **Pilot 1–2 chương** duyệt chất lượng trước khi mở rộng theo lô.
-2. **Sửa phẫu thuật bảo tồn & Khóa `0 Missing Facts`:** Chỉ chỉnh đúng 15–25% chỗ yếu (cấm viết lại toàn văn). Khi tách câu, đổi nhịp hay mài mở/kết cảnh, **tuyệt đối không rút lược làm rơi dữ kiện gốc** (tuổi tác, mốc thời gian khớp `Continuity Delta`, kiến trúc tầng/phòng, xuất xứ kỹ năng, tên riêng, tồn kho, manh mối, cử chỉ đặc trưng nhân vật); không cắt cảnh không khí đắt giá và không độn thoại xã giao/cà khịa.
-3. **Chống lỗi dấu câu, băm câu cụt & mất từ cảm giác khi dọn văn:** Khi giảm dấu gạch ngang `—`, **tuyệt đối cấm thay bằng nhồi dấu chấm phẩy `;`**, cấm nối câu vô tội vạ bằng dấu phẩy (*comma splice*), cấm gộp lời thoại của nhân vật A vào cùng khối tường chữ với hành động nhân vật B, cấm tạo lỗi ngoặc kép `” “` hay `, “chữ thường`, và cấm diệt câu ngắn `≤ 8` từ tạo nhịp. Ở chiều ngược lại, **cấm sửa quá tay băm câu 15–35 từ đang mượt thành chuỗi 3 câu cụt (`≤ 9` từ) liên tiếp** (*Anti-Staccato Chopping*) và **cấm xóa `như thể / cứ như / cảm giác như` trong lời thoại hoặc cảm nhận mơ hồ của nhân vật** (*Preserve Hedging*).
-4. **Đọc soát `git diff` từng dòng & kiểm định 3 tầng trước khi chốt:** Chạy đồng thời **(a)** đối chiếu dữ kiện Trước–Sau đạt **`0 Missing Facts`**, **(b)** soát `git diff` kiểm lỗi lặp từ, lệch đại từ, độ biến thiên câu ngắn–dài, `crutchCaps` và trần chữ khung Lời dẫn/Hậu kiểm, **(c)** đồng bộ tất cả chương đã sửa (`--no-outline --no-log --skip-build`), tái dựng Dashboard (nếu có) và chạy `audit-novel-chapter.py --all` đạt sạch lỗi.
+1. **Nạp lại luật riêng của bộ trước khi đụng file:** bắt buộc đọc `story-bible.md` (lịch, xưng hô, đơn vị đo, giọng văn), mục *Ghi đè luật chung* trong `thiet-lap-co-ban.md` và `novel-audit.config.json` — tuyệt đối không tự ý ghi đè quy ước riêng của bộ (vd: quy tắc tên tháng dân gian kèm chú thích hay bảng xưng hô khóa cứng).
+2. **Sửa phẫu thuật, giữ nguyên xương sống:** không cắt mất cảnh áp lực/không khí đắt giá, không độn chữ hoặc nhét thoại xã giao/cà khịa giữa trận khi sửa lỗi lặp từ hay nhịp điệu.
+3. **Đọc soát `git diff` từng dòng trước khi chốt:** kiểm lỗi lặp từ trong cùng vế câu, lệch đại từ nhân vật và sự toàn vẹn dấu câu; sau đó đồng bộ tất cả chương đã sửa (`--no-outline --no-log --skip-build`), chạy lại chương mới nhất để tái dựng Dashboard (nếu có) và kiểm định `--all` sạch lỗi.
 
 ---
 
@@ -213,7 +212,6 @@ novel-writing-kit/
 - [ ] **Chống vòng lặp cày–rèn–buff (*Anti-Treadmill*):** Chặng vừa qua có đổi phương thức giải quyết so với Chặng trước (không lặp công thức `gặp khó → rèn/buff → vượt ải`) và có thay đổi vĩnh viễn ít nhất 1 trục hiện trạng phi-chỉ-số (quan hệ / vị thế / tầng sự thật / cục diện phe) không?
 - [ ] **Ngưỡng chấp nhận thế giới quan (*Anti-Truman-Show*):** Có đoạn nào mang mùi "thế giới tự dọn sẵn kẻ địch đúng cấp / vật liệu / cơ duyên vừa lúc Main cần" không?
 - [ ] Nhân vật cảnh nền / biến số đúng ngân sách Hồi chưa?
-- [ ] *(Nếu là Tuyển tập Mở / Khép Cuốn):* Đếm lại quota thực tế trên bảng **Thẻ Khóa Sắc** (tỷ lệ phi-nhân-quả, ấm dị thật, điền dã/định dạng, nhịp giãn dư âm `50–60%`), kiểm `100%` Lời dẫn (`180–320`) & Hậu kiểm (`150–280`) đạt chuẩn, và rà tần suất motif bão hòa trong `crutchCaps`.
 
 ### F.2. Cuối Hồi (25–35 chương) — Nén cuốn chiếu
 
