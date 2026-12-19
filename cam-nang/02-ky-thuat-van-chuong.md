@@ -78,6 +78,7 @@ Bản đầy đủ có ví dụ: [Skill §IV](../skills/sang-tac-va-bien-tap-tie
 
 - Quy ước thoại đã chọn (Mục 1): dùng **cú pháp thoại thuần Việt** (dấu chấm/hỏi/than kết câu trong ngoặc kép + *Action Beat* tách câu kiểu `“...” Minh đặt ly xuống.`); **cấm** cú pháp thoại dịch sát tiếng Anh đặt dấu phẩy trong ngoặc rồi gắn động từ nói (`“...,” Minh nói khẽ`, `“...,” hắn đáp gọn`).
 - Câu ngắn tách dòng ở điểm rơi cao trào, câu cụt, câu bỏ lửng, phép điệp có chủ ý — nhưng **không xé vụn** văn kể thường thành chuỗi 1 câu/đoạn liên tiếp và không liệt kê đánh số kiểu báo cáo (`Một: / Hai: / Ba:`) trong thân văn kể.
+- **Chống phẳng nhịp & bão hòa motif cảm giác (*Anti-Rhythm-Flattening & Motif Saturation*):** Luôn giữ biên độ biến thiên độ dài câu rõ rệt giữa cảnh thở và cao trào (trả câu ngắn dứt khoát cho điểm rơi sinh tử; đặc biệt cảnh giác khi chạy công cụ biên tập ngoài dễ ghép phẳng mọi câu về cùng độ dài). Đồng thời khóa trần các từ/motif giác quan dễ bị lạm dụng theo thể loại (*lạnh, mùi, khựng, khẽ, gọn, cổ tay…*) vào `style.crutchCaps` của từng bộ (lưu ý nếu tool so chuỗi con thì đặt khoảng trắng dẫn đầu như `" gọn"` để không đụng *"ngọn"*, và tránh đụng tên nhân vật).
 
 ### 3.2. Bảy nhóm phải cắt
 
@@ -164,6 +165,7 @@ Kiến trúc tri thức (phân tầng, kênh xuất xứ, tháp bí mật) ở [
 2. **Khẩu ngữ bản địa thay câu dịch phim.** Mỗi thế giới cần một kho nhỏ: 2 câu chào tạm biệt theo tầng lớp, 2–3 câu chửi thề hoặc cảm thán, 2–3 thành ngữ sinh ra từ chính điều kiện sống của thế giới đó. Câu chửi phải "mọc" từ đời sống nhân vật (người làm lò chửi bằng tro và than, dân chài chửi bằng gió và nước).
 3. **Đời sống real có chủ đích & tâm lý "đứng núi này trông núi nọ" (dùng thưa).** Cảnh ăn uống, mua bán, tiền trọ, tăng ca, mặc cả hay chuyện vặt gia đình không phải để lấp chữ: mỗi lát cắt đời thường phải làm ít nhất một việc — dựng quan hệ, gieo manh mối, cho thấy áp lực kinh tế, hoặc làm nền tương phản cho biến cố sắp tới. Khi thế giới chia nhiều tầng lớp/vùng đất/phe phái, có thể lồng thật tiết chế lời cảm thán kiểu **"đứng núi này trông núi nọ"** của dân thường qua hội thoại thoáng qua ngoài phố/quán ăn — **khóa tần suất tối đa 1 lát cắt ngắn (~80–130 chữ) mỗi 3–5 chương**, chỉ ở nhịp nghỉ/chuyển cảnh đời thường, để `0` ở chương hành động/điều tra kín/cao trào và cấm lặp lại cùng một cặp so sánh hay biến thành giảng đạo.
 4. **Tia lửa ấm.** Truyện u ám vẫn cần những chi tiết nhỏ cho thấy con người còn giữ phẩm giá (một tục chia sẻ không hỏi tên, một chậu cây giữ được qua mùa rét, một câu châm ngôn lì lợm của tầng dưới). Đây là thuốc chống "mỏi u ám" — xem [01](./01-thiet-luat-cot-loi.md) Thiết Luật 8.
+5. **Khóa Khẩu Khí chống giọng đồng phục (*Anti-Uniform Voice*):** Với bộ đa POV hoặc tuyển tập nhiều nhân chứng khác tuổi/nghề/vùng/thời đại, bắt buộc gắn **1 dòng Neo Khẩu Khí** ngay từ dàn khung (nhịp câu, vốn từ nghề nghiệp, khẩu ngữ vùng/thời đại vừa độ). Tuyệt đối cấm để nhân chứng bình dân hay lời ghi âm miệng tuôn văn viết học thuật bóng bẩy đồng phục cùng giọng người kể khung.
 
 ---
 
@@ -176,6 +178,8 @@ Kiến trúc tri thức (phân tầng, kênh xuất xứ, tháp bí mật) ở [
 5. **Nhận thức không đáng tin (dùng tiết chế).** Một cảnh hội thoại tự nhiên, rồi một chi tiết lệch (bóng đổ ngược, nhắc chuyện chưa từng xảy ra) khiến người đọc lạnh gáy nhận ra nãy giờ có gì đó sai.
 6. **Tài nguyên đếm ngược.** Nỗi sợ thật đến từ việc đếm được: số đạn, số liều thuốc, số giờ đèn dầu, số người còn lại.
 7. **Vũ trụ thờ ơ mạnh hơn ác nhân căm ghét.** Thảm họa lớn nhất thường không nhắm vào ai — chỉ là thứ gì đó cựa mình.
+8. **Đưa bất thường lên sớm, xé nhỏ tiền truyện (*Early Hook, Fragmented Backstory*):** Cấm đổ 60–70% chương mở đầu thành khối hồi ức/tiền truyện liên tục rồi cuối chương mới thả yếu tố kinh dị. Đưa tín hiệu bất thường lên ngay **1/3 đầu chương**, rồi xé nhỏ tiền truyện đan xen qua va chạm hiện tại.
+9. **Đồng nhất đạo cụ – tiêu đề – lời dẫn (*Chekhov Folklore Rule*):** Mọi đạo cụ, vật chứng hay vế câu vè/đồng dao đã đưa lên tiêu đề chương, bút phê mở đầu hoặc lời trích bắt buộc khớp nguyên văn và có vai trò thật trong diễn biến hoặc cách thoát thân — cấm đặt lên tiêu đề rồi để làm phông nền trang trí.
 
 ---
 
