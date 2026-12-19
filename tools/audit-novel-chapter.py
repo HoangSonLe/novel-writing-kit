@@ -604,10 +604,36 @@ def audit_chapter(
             if m_ana:
                 errors.append(f"[G5 · Từ lạc tông · L{line_no}] Từ '{m_ana.group(0)}': {line.strip()[:100]}")
 
-    # --- GATE 6: Lore Loại 2 leaks & Global Banned/Renamed terms ---
+    # --- GATE 6: Lore Loại 2 leaks, 4th-Wall breaks & Global Banned/Renamed terms ---
     forbidden_lore = cfg.get("loreLeaksByVolume", {}).get(str(vol), [])
     global_banned = cfg.get("globalBannedTerms", [])
+    fourth_wall_rx = re.compile(
+        r"(?i)\b(?:"
+        r"Quyển\s+(?:Một|Hai|Ba|Bốn|Năm|Sáu|trước|sau|\d+)"
+        r"|Chương\s+(?:đường|trước|sau|này|kia|một|hai|ba|bốn|năm|\d+)"
+        r"|Continuity\s+Delta|Stat-Block"
+        r")\b"
+    )
+    custom_fw_rules = cfg.get("tts", {}).get("customFourthWallRegex", [])
+    compiled_custom_fw = []
+    for item in custom_fw_rules:
+        if isinstance(item, dict) and item.get("pattern"):
+            if ch_num >= int(item.get("fromChapter", 1)):
+                compiled_custom_fw.append((
+                    item.get("label", "lộ giọng tác giả"),
+                    re.compile(item["pattern"]),
+                ))
+        elif isinstance(item, str) and item:
+            compiled_custom_fw.append(("lộ giọng tác giả", re.compile(item)))
     for line_no, line in enumerate(body_lines, start=2):
+        if cfg.get("tts", {}).get("forbidFourthWall", True):
+            m_fw = fourth_wall_rx.search(line)
+            if m_fw:
+                errors.append(f"[G6 · Phá tường thứ 4 · L{line_no}] Gọi '{m_fw.group(0)}' ngay trong thân truyện: {line.strip()[:100]}")
+            for fw_label, fw_rx in compiled_custom_fw:
+                m_cfw = fw_rx.search(line)
+                if m_cfw:
+                    errors.append(f"[G6 · Phá tường thứ 4 ({fw_label}) · L{line_no}] '{m_cfw.group(0)}' trong: {line.strip()[:100]}")
         for term in forbidden_lore:
             if re.search(rf"(?i)\b{re.escape(term)}\b", line):
                 errors.append(f"[G6 · Lore Loại 2 (Q{vol}) · L{line_no}] Lọt thuật ngữ cấm '{term}': {line.strip()[:100]}")
