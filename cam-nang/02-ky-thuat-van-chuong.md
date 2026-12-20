@@ -32,7 +32,7 @@ Xưng hô là thứ làm lộ "văn dịch" nhanh nhất. Chốt ngay ở Giai �
 
 1. **Một hệ duy nhất cho cả bộ.** Không trộn hệ Tây cận đại với họ hàng làng quê Việt (`cháu – bác`, `chú` gọi người dưng) trong cùng một thế giới.
 2. **Cấm cặp lệch ngữ vực `tôi – ngươi`.** Một người hoặc xưng `ta – ngươi` (cổ, trên–dưới, phi nhân) hoặc `tôi – ông/anh/cậu` (hiện đại, ngang hàng lạnh). Không ghép nửa nọ nửa kia.
-3. **Xưng hô đi theo quan hệ, không đi theo cảm xúc nhất thời.** Kẻ thù kề dao không gọi nhau `anh – em` thân mật; lạnh lùng thì dùng `tôi – ông/anh` kèm gọi thẳng họ tên.
+3. **Xưng hô và ngữ khí mệnh lệnh phải khớp vai vế, tuổi tác lẫn cảm xúc thật của cảnh.** Kẻ thù kề dao không gọi nhau `anh – em` thân mật (lạnh lùng dùng `tôi – ông/anh` kèm gọi thẳng họ tên). Bề dưới hoặc người trẻ có thể phá lễ, hỗn hay gắt lên **khi đúng tính cách và cơn giận hoặc bức xúc vượt ngưỡng** (cố ý bùng nổ với kẻ ngu hoặc đáng khinh); ngược lại, khi nhân vật đang **hoảng loạn cầu cứu** hoặc vốn phải giữ phép với bề trên (như học trò với thầy cô, trẻ nhỏ với người lớn), cấm trượt vô thức sang mệnh lệnh cộc kiểu dịch máy (vd gọi “Cô ơi” rồi quát “im đi” — phải giữ khẩu khí cầu khẩn đúng tuổi và phép tắc).
 4. **Tách tầng bằng xưng hô.** Dành riêng `ta – ngươi` cho tầng phi nhân, thần tính hoặc quyền lực tuyệt đối để người đọc *nghe* thấy ranh giới giữa phàm và phi phàm.
 5. **Nhân vật có thể đổi xưng hô — nhưng phải là một biến cố.** Một nhân vật giữ vỏ bọc hiền từ rồi hạ sang `ta – ngươi` khi lộ mặt thật là một cú nhấn kịch tính; ghi lại trong bảng xưng hô.
 6. **Bảng xưng hô là bảng khóa.** Mỗi nhân vật chính một dòng: gọi ai, xưng gì, với kẻ thù thế nào, ngoại lệ nào (mẫu ở [mau/story-bible.md](./mau/story-bible.md)).
