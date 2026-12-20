@@ -65,7 +65,7 @@ py -3 tools/audit-novel-chapter.py --project <bo> --context-pack
 
 Gói **Surgical Context Pack** tự động trích đủ toàn bộ mảnh cần viết:
 - beat đúng Chương `N` từ `dan-khung-*.md` + điểm dừng cứng chống viết lấn Chương `N+1` + kỷ luật khóa cứng đầu Hồi;
-- đuôi Chương `N-1` + `Continuity Delta`, Sổ Tồn Kho, Sổ Giao Kèo & 3 mốc timeline gần nhất;
+- đuôi Chương `N-1` + `Continuity Delta`, Sổ Tồn Kho, Sổ Giao Kèo, **Bảng Trigger Phe Phái đang mở (`### 3B` · luôn nạp 100%, không bị bộ lọc nhân vật cắt)** & 3 mốc timeline gần nhất;
 - lọc phẫu thuật đúng **3–5 nhân vật xuất hiện trong beat** từ Bảng 1 Sổ Cái + Bản đồ không gian + Bảng 4 Sổ Phục Bút + Bảng 6 Watchlist;
 - trích đúng **Voice Sample + khóa xưng hô** của các nhân vật đó từ `story-bible.md` (có guard tự cảnh báo Lore Loại 2) + ràng buộc `novel-audit.config.json` + callback tự động từ `luu-tru/` (theo cả số chương lẫn tên NPC lưu trữ).
 
@@ -101,6 +101,7 @@ Cuối file chương, sau một dòng `---`, thêm khối hậu trường (tool 
 - Thời gian / Địa điểm kết chương: 20h30 ngày 14/03/812 · gác mái nhà trọ phố Cối Xay.
 - Trạng thái nhân vật & Vật phẩm / Cái giá vừa trả: Main rạn xương sườn trái; còn 7 xu, 3 viên đạn bạc.
 - Thông tin / Phục bút vừa gieo hoặc vừa lộ: bức thư có dấu sáp xanh (chỉ Main biết).
+- Kiểm toán Trigger *(bắt buộc khi Sổ Cái có mã `OPEN`)*: `TR-01`: CHƯA CHẠM TRIGGER (Main chưa rẽ hướng đông) · `TR-02`: KÍCH HOẠT (khóa cửa nam, ép Main bỏ đường rút).
 - Điểm dừng: Main đứng trước cửa, nghe tiếng gõ thứ hai.
 ```
 
@@ -108,6 +109,7 @@ Cuối file chương, sau một dòng `---`, thêm khối hậu trường (tool 
 | :--- | :-: | :--- |
 | Chứa chữ **"Thời gian"** | Có | Mốc ngày cuối cùng dạng `DD/MM` hoặc `DD/MM/năm` → kiểm ngày không đi lùi, cảnh báo nhảy > 30 ngày |
 | Chứa chữ **"Trạng thái"** | Có | Cùng các dòng có "vật phẩm"/"tài nguyên": số dư các khóa `trackedResources` → đối chiếu chương N−1 |
+| Chứa chữ **"Kiểm toán Trigger"** + đủ mã `OPEN` | Khi có Trigger `OPEN` | Kiểm mọi bẫy/chốt chặn đang mở ở `### 3B` Sổ Cái đều có chốt trạng thái (`KÍCH HOẠT` / `CHƯA CHẠM TRIGGER` / `HỦY`), chống bỏ quên phe thứ 3 |
 | Ít nhất một trong: **Điểm dừng / Thông tin / Phục bút / Nhân vật / Diễn biến** | Có | Kiểm sự hiện diện |
 
 Ngày trong khối Delta luôn viết số (cho máy), dù trong thân chương tránh đọc số ngày lịch ([02](./02-ky-thuat-van-chuong.md) Mục 3.3). Ebook và dashboard tự cắt khối này trước khi xuất.

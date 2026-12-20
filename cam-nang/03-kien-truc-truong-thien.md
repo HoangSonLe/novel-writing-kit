@@ -223,6 +223,7 @@ Cấm sắp thua mới rút ra món đồ chưa từng nhắc tới. Mọi đạ
 
 - **Cấm lặp mô-típ** (vd: "mua đồ → dựng bẫy phòng kín → dụ địch vào") hai trận liên tiếp.
 - **Phản mưu độc lập:** mọi nhân vật phụ chủ chốt đều tự giăng mồi ngược, cài dự phòng, soi sơ hở vỏ bọc của Main.
+- **Khóa Bẫy Đa Phe (*No Paper-Tiger Setup & Event-Driven Trigger*):** Cấm để chương *Interlude* cho phe đối lập giăng bẫy úp sọt hoành tráng nếu dàn khung chưa định kích hoạt cái bẫy đó ở chặng kế (nếu cần để dành cao trào cho cuối Hồi, *Interlude* chỉ được dừng ở mức khoanh vùng / thả mồi chờ ngày G). Mọi bẫy/chốt chặn đang bật của phe ngoài POV phải đăng ký vào **Bảng Trigger (`### 3B`)** trong Sổ Cái (`Phe & Bố trí | Điều kiện nổ | Tác động bắt buộc | Trạng thái OPEN`), còn beat combat/đột nhập trong dàn khung ghi thêm 1 dòng *`Phe ngoài khung:`*. Khi điều kiện nổ đã chạm trên thực tế, cái bẫy **bắt buộc kích hoạt và tạo ma sát/cái giá thật** — cấm để phe địch "tàng hình" suốt trận rồi vài chương sau mới giải thích ngược (*off-screen retcon*), và cấm cho Main né trọn không tốn phí nhờ lối thoát phụ chưa từng gieo.
 - **Khóa mật độ chương chống "nước văn" (*Anti-Stretch Beat Density*):** Trận vòng ngoài, đụng độ phụ hoặc đột phá nhỏ gói gọn trong **1 chương**; chỉ trận trùm đóng Hồi hoặc hỗn chiến đa phe mới kéo **2–4 chương**. Cấm giãn một tình huống nhỏ ra 2–3 chương khiến người viết buộc phải bôi chi tiết kỹ thuật/giải phẫu thừa để đủ định mức chữ.
 
 ### 6.3. Thang hoành tráng theo tầng sức mạnh

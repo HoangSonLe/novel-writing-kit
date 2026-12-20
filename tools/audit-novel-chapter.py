@@ -440,6 +440,7 @@ def audit_chapter(
     check_length: bool = True,
     prev_delta: str | None = None,
     prev_date: tuple[int, int, int, int] | None = None,
+    active_triggers: list[dict[str, str]] | None = None,
 ) -> dict[str, Any]:
     """Chạy trọn 13 cổng kiểm định 0-token lên 1 chương."""
     raw = path.read_text(encoding="utf-8")
@@ -888,6 +889,28 @@ def audit_chapter(
             any_of = cd_cfg.get("anyOfSections", [])
             if any_of and not any(k.lower() in delta.lower() for k in any_of):
                 warnings.append(f"[G13 · Continuity Delta] Thiếu mục kết nối ({' / '.join(any_of[:3])}...)")
+            if active_triggers:
+                codes = [t["code"] for t in active_triggers]
+                if "kiểm toán trigger" not in delta.lower():
+                    errors.append(
+                        f"[G13 · Trigger Đa Phe] Sổ Cái có {len(codes)} Trigger đang OPEN ({', '.join(codes)}) "
+                        "nhưng Continuity Delta thiếu dòng 'Kiểm toán Trigger:' chốt trạng thái từng mã!"
+                    )
+                else:
+                    missing_codes = [
+                        c for c in codes
+                        if not re.search(rf"(?i)(?<![A-Za-z0-9_]){re.escape(c)}(?![A-Za-z0-9_])", delta)
+                    ]
+                    if missing_codes:
+                        errors.append(
+                            f"[G13 · Trigger Đa Phe] Continuity Delta chưa chốt trạng thái cho mã Trigger đang OPEN: "
+                            f"{', '.join(missing_codes)}"
+                        )
+                    if not re.search(r"(?i)kích\s+hoạt|chưa\s+chạm\s+trigger|chưa\s+nổ|hủy|giữ\s+tay", delta):
+                        warnings.append(
+                            "[G13 · Trigger Đa Phe] Dòng 'Kiểm toán Trigger' chưa nêu rõ trạng thái "
+                            "(KÍCH HOẠT / CHƯA CHẠM TRIGGER / HỦY)"
+                        )
 
     stats = compute_chapter_stats(body, cfg)
     min_dlg_pct = float(style_cfg.get("minDialogueRatioPct", 0))
@@ -1087,6 +1110,57 @@ def _extract_md_section(lines: list[str], heading_re: str, stop_re: str = r"^#{2
                 break
             out.append(ln)
     return "\n".join(out).strip()
+
+
+def _extract_active_triggers(l_lines: list[str]) -> tuple[str, list[dict[str, str]]]:
+    """Trích Bảng Trigger Phe Phái (### 3B) từ Sổ Cái và danh sách các mã đang OPEN."""
+    sec = _extract_md_section(l_lines, r"^###\s+3B\.\s+Bảng\s+Trigger")
+    if not sec:
+        return "", []
+    active: list[dict[str, str]] = []
+    for ln in sec.splitlines():
+        if not ln.startswith("|"):
+            continue
+        cells = [c.strip() for c in ln.strip("|").split("|")]
+        if len(cells) < 5:
+            continue
+        if all(re.match(r"^:?-{1,}:?$", c) for c in cells):
+            continue
+        code_raw = re.sub(r"[*`]", "", cells[0]).strip()
+        if not code_raw or code_raw.lower() in ("mã", "ma", "id", "#"):
+            continue
+        status_raw = re.sub(r"[*`]", "", cells[4]).strip().upper()
+        if "OPEN" in status_raw:
+            active.append({
+                "code": code_raw,
+                "faction": re.sub(r"[*`]", "", cells[1]).strip(),
+                "trigger": re.sub(r"[*`]", "", cells[2]).strip(),
+                "consequence": re.sub(r"[*`]", "", cells[3]).strip(),
+                "status": "OPEN",
+            })
+    return sec, active
+
+
+def _get_synced_max_chapter(project_dir: Path, cfg: dict[str, Any]) -> int:
+    """Đọc số chương lớn nhất đã đồng bộ trong tien-do.json (tránh báo giả G13 Trigger lên chương lịch sử)."""
+    prog_path = project_dir / cfg["paths"].get("progressJson", "tien-do.json")
+    if not prog_path.exists():
+        return 0
+    try:
+        data = json.loads(prog_path.read_text(encoding="utf-8"))
+        chs = data.get("chapters", [])
+        nums: list[int] = []
+        for c in chs:
+            if not isinstance(c, dict):
+                continue
+            raw_num = c.get("number") if c.get("number") is not None else c.get("ch")
+            if raw_num is not None and str(raw_num).isdigit():
+                nums.append(int(raw_num))
+            elif c.get("file"):
+                nums.append(detect_chapter_num(Path(str(c["file"])).name, cfg))
+        return max(nums) if nums else 0
+    except (json.JSONDecodeError, AttributeError, ValueError):
+        return 0
 
 
 def _extract_char_tokens(name_cell: str) -> list[str]:
@@ -1317,9 +1391,10 @@ def build_context_pack_data(
     match_haystack = f"{beat_block}\n{target_pov}" if beat_block.strip() else f"{target_pov}\n{prev_delta_text}"
     matched_char_names: list[str] = []
 
-    # 3. Ảnh chụp Sổ Cái Nóng (Tồn kho · Giao kèo · 3 mốc Timeline · Nhân vật liên quan · Bản đồ · Watchlist)
+    # 3. Ảnh chụp Sổ Cái Nóng (Tồn kho · Giao kèo · Bảng Trigger · 3 mốc Timeline · Nhân vật liên quan · Bản đồ · Watchlist)
     ledger_name = cfg["paths"].get("ledgerFile", "so-cai-nhat-quan.md")
     ledger_path = project_dir / ledger_name
+    active_triggers: list[dict[str, str]] = []
     if ledger_path.exists():
         ltext = ledger_path.read_text(encoding="utf-8")
         l_lines = ltext.splitlines()
@@ -1335,6 +1410,17 @@ def build_context_pack_data(
             if sec:
                 lines.append(sec)
                 lines.append("")
+
+        trig_sec, active_triggers = _extract_active_triggers(l_lines)
+        if active_triggers and trig_sec:
+            lines.append(trig_sec)
+            code_list = ", ".join(f"`{t['code']}`" for t in active_triggers)
+            lines.append(
+                f"> 🚨 **BẮT BUỘC KIỂM TOÁN PHE NGOÀI KHUNG (Event-Driven Trigger Gate):** Hiện có **{len(active_triggers)}** Trigger đang `OPEN` ({code_list}). "
+                "Nếu diễn biến chương chạm *Điều kiện nổ*, phe đó **BẮT BUỘC kích hoạt** tạo ma sát/cái giá thật (cấm tàng hình, cấm lối thoát phụ chưa từng gieo). "
+                "Cuối chương bắt buộc ghi dòng `- Kiểm toán Trigger:` trong `Continuity Delta` chốt từng mã (`KÍCH HOẠT` / `CHƯA CHẠM TRIGGER` / `HỦY`)."
+            )
+            lines.append("")
 
         # Timeline Hồi đang mở: 3 mốc gần nhất
         tl_heads = [ln for ln in l_lines if re.match(r"^####\s+[A-Z]\.\s+Dòng Thời Gian", ln, flags=re.I)]
@@ -1536,6 +1622,12 @@ def build_context_pack_data(
     brief_md = "\n".join(lines).rstrip() + "\n"
     # Tiếng Việt UTF-8 thực tế ~3.8 bytes/token trên tokenizer hiện đại
     est_tokens = round(len(brief_md.encode("utf-8")) / 3.8)
+    is_multi_faction_combat = bool(
+        re.search(
+            r"(?i)\[COMBAT\s+ĐA\s+PHE\]|hỗn\s+chiến\s+(?:đa\s+phe|\d+\s+phe)|ba\s+phe|bốn\s+phe|đa\s+phe",
+            beat_block,
+        )
+    )
     return {
         "novelTitle": cfg["novelTitle"],
         "targetVolume": target_vol,
@@ -1547,6 +1639,8 @@ def build_context_pack_data(
         "outlineFile": outline_path.name if outline_path else None,
         "changHeading": chang_heading,
         "matchedCharacters": matched_char_names,
+        "activeTriggers": active_triggers,
+        "isMultiFactionCombat": is_multi_faction_combat,
         "currentGiaiDoan": cur_giai_doan,
         "currentMocNienBieu": cur_moc,
         "estimatedTokens": est_tokens,
@@ -1602,6 +1696,7 @@ def main() -> int:
     parser.add_argument("--force", action="store_true", help="Ghi đè novel-audit.config.json nếu đã tồn tại")
     parser.add_argument("--volume", type=int, default=None, help="Ép số Quyển (1..N) cho bộ lọc Lore Loại 2")
     parser.add_argument("--allow-high-tier", action="store_true", help="Cho phép đại từ 'ngươi' ở cảnh Bán Thần / Cận Thần")
+    parser.add_argument("--check-triggers", action="store_true", help="Bắt buộc kiểm G13 Trigger Đa Phe kể cả trên chương đã đồng bộ")
     parser.add_argument("--next-chapter", type=int, default=None, help="Chỉ định số chương sắp viết cho --context-pack (mặc định: chương mới nhất + 1)")
     parser.add_argument("--tail-words", type=int, default=320, help="Số chữ đuôi chương N-1 trích vào --context-pack (mặc định: 320)")
     parser.add_argument("--stats", action="store_true", help="In thêm bảng thống kê nhịp văn, thoại & nạng từ")
@@ -1658,6 +1753,9 @@ def main() -> int:
                     "### 3. Sổ Giao Kèo, Lời Hứa & Đồng Hồ Đang Mở (*Active Deals & Clocks*)\n\n"
                     "| # | Giao kèo / Đồng hồ | Các bên & Chiều nghĩa vụ (Ai đưa / Ai lo gì) | Mốc gieo | Hạn chót / Trạng thái |\n"
                     "| :-: | :--- | :--- | :---: | :--- |\n\n"
+                    "### 3B. Bảng Trigger Phe Phái Đang Mở (*Active Faction Traps & Off-Screen Triggers*)\n\n"
+                    "| Mã | Phe & Bố trí | Điều kiện nổ (*Trigger*) | Tác động bắt buộc (*Consequence*) | Trạng thái |\n"
+                    "| :-: | :--- | :--- | :--- | :-: |\n\n"
                     "#### B. Dòng Thời Gian Chi Tiết Hồi 1 Đang Mở\n\n"
                     "| Chương | Tên chương | Mốc ngày & giờ kết | Địa điểm kết | Biến cố cốt lõi |\n"
                     "| :---: | :--- | :--- | :--- | :--- |\n"
@@ -1768,6 +1866,11 @@ def main() -> int:
     pos_map = {p.resolve(): i for i, p in enumerate(all_ch)}
     exempt_files = set(cfg["length"].get("exemptFiles", []))
     max_day = int(cfg["worldRules"].get("maxDayPerMonth", 31))
+    synced_max_ch = _get_synced_max_chapter(proj_dir, cfg)
+    ledger_p_for_trig = proj_dir / cfg["paths"].get("ledgerFile", "so-cai-nhat-quan.md")
+    open_triggers: list[dict[str, str]] = []
+    if ledger_p_for_trig.exists():
+        _, open_triggers = _extract_active_triggers(ledger_p_for_trig.read_text(encoding="utf-8").splitlines())
 
     results: list[dict[str, Any]] = []
     total_errors = 0
@@ -1790,6 +1893,12 @@ def main() -> int:
                 p_date = extract_delta_date(p_delta, max_day=max_day)
 
         check_len = not (args.all and ch_path.name in exempt_files)
+        ch_num_cur = detect_chapter_num(ch_path.name, cfg)
+        trig_for_ch = (
+            open_triggers
+            if (open_triggers and (args.check_triggers or (not args.all and ch_num_cur > synced_max_ch)))
+            else None
+        )
         res = audit_chapter(
             ch_path,
             cfg,
@@ -1798,6 +1907,7 @@ def main() -> int:
             check_length=check_len,
             prev_delta=p_delta,
             prev_date=p_date,
+            active_triggers=trig_for_ch,
         )
         results.append(res)
         total_errors += len(res["errors"])

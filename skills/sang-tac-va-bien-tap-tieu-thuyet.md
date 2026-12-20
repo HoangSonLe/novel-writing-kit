@@ -152,7 +152,7 @@ Trước khi viết, xác định rõ bộ truyện thuộc hệ nào (từ `Sto
   - Rà kỹ **số học, vật liệu, đồ vật & ngoại hình**: khớp 100% số đạn, tiền mặt, số người, giờ giới nghiêm/lịch 30 ngày ở hậu trường (nhưng KHÔNG điểm danh đồ không dùng trong thân chương), chế đồ trực quan (*Visual-Only Crafting*), nhất quán 1 tên gọi cho cùng 1 đồ vật trong cảnh, khớp tay/mắt/vết sẹo trái–phải theo `Model Sheet`.
   - Rà kỹ **từ ngữ, nhịp cảnh & ngữ vực bối cảnh**: không lặp chữ vấp TTS (kiểu *cặp mắt một mắt*, *qua qua*), không lặp tả cảnh/thước đo bước chân (`<= 6`), không hồi tưởng "ông thầy vạn năng" (*Anti-Omniscient-Mentor*), không lọt từ hiện đại/hành chính Việt lạc tông (như *bệnh viện*, *trên huyện*), mỗi khái niệm mới đều có ngữ cảnh rõ ràng.
 - [ ] Có nhân vật nào biết thông tin vượt quá POV hiện tại, hoặc phản diện/nhân vật phụ bị "hạ trí", thiếu tính kế sâu, hoặc lặp mô-típ Main dựng sẵn phòng kín dụ địch vào không?
-- [ ] **Kiểm chứng Chống Hàng Trí (*Zero Idiot-Ball*):** Trong mọi màn lừa gạt, đàm phán hay giao tranh của chương này, đối thủ có bị cố tình làm ngu (dễ tin tin giả, bỏ qua dấu vết bất thường, đứng nói nhiều lúc đang thắng, thả Main đi vô lý, hay quên đòn cũ của Main) chỉ để Main thắng đẹp không? Nếu có → sửa lại cho đối thủ phản ứng sắc bén nhất có thể theo đúng dữ kiện họ có!
+- [ ] **Kiểm chứng Chống Hàng Trí (*Zero Idiot-Ball*) & Trigger Đa Phe:** Trong mọi màn lừa gạt, đàm phán hay giao tranh của chương này, đối thủ có bị cố tình làm ngu (dễ tin tin giả, bỏ qua dấu vết bất thường, đứng nói nhiều lúc đang thắng, thả Main đi vô lý, hay quên đòn cũ của Main) chỉ để Main thắng đẹp không? Mọi bẫy/chốt chặn đang `OPEN` ở **Bảng Trigger (`### 3B`)** có chạm điều kiện nổ mà bị bỏ quên/tàng hình, hoặc Main có thoát êm nhờ cửa phụ chưa từng gieo không? Nếu có → sửa lại cho đối thủ phản ứng sắc bén nhất và trả giá thật theo đúng dữ kiện họ có!
 - [ ] Cặp đại từ **xưng hô** giữa các nhân vật có bám chặt **1 phong cách thống nhất** trong `Story Bible` không? (**Tuyệt đối không trộn lẫn hệ Việt làng xóm – Cổ trang Trung – Phương Tây cận đại; cấm tuyệt đối cặp lỗi `tôi – ngươi` và không để `anh/chị/em` thân mật lọt vào cảnh đối đầu kẻ thù, tra khảo hay kề dao súng**; mọi sự chuyển đổi xưng hô phải có dụng ý phân tầng rõ ràng).
 - [ ] Nếu chương xuất hiện **nhân vật có tên lần đầu**, đã có 1–2 câu phác họa rõ **giao diện / ngoại hình** (vóc dáng, tuổi, nét mặt/sẹo, trang phục & 1 chi tiết mùi/tật hành vi) khớp `Model Sheet` chưa? Và nếu xuất hiện **chức danh, cấp bậc, tổ chức hoặc đơn vị tiền tệ công khai mới**, đã có 1–3 câu neo thứ bậc/giá trị tự nhiên cho độc giả chưa?
 - [ ] Thân chương truyện đã **sạch hoàn toàn dấu `*` (cấm cả `*in nghiêng*`, `**in đậm**`, `* * *` để TTS đọc `.md` không bị đọc thành "sao") và `` `code` `` thừa** chưa?
@@ -178,6 +178,7 @@ Trước khi viết, xác định rõ bộ truyện thuộc hệ nào (từ `Sto
   - *Thời gian / Địa điểm kết chương:* ...
   - *Trạng thái nhân vật & Vật phẩm/Cái giá vừa trả:* ...
   - *Thông tin / Phục bút vừa gieo hoặc vừa lộ (ai biết / ai chưa biết):* ...
+  - *Kiểm toán Trigger (bắt buộc khi Sổ Cái có mã `OPEN` ở `### 3B`):* `<TR-xx>: KÍCH HOẠT / CHƯA CHẠM TRIGGER / HỦY` ...
 
 ### Bước 5 — Nuôi Cẩm Nang Chung từ góp ý của tác giả *(Bắt Buộc Tự Động — Không Chờ Nhắc)*
 Mỗi khi tác giả góp ý, sửa, chê, khen hoặc đưa kỹ thuật mới trong phiên làm việc, sau khi xử lý xong việc chính:

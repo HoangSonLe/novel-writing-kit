@@ -2,7 +2,7 @@
 
 > Nguồn sự thật duy nhất (*Single Source of Truth*) cho ngoại hình, vết sẹo, đạo cụ, số học tài nguyên, dòng thời gian, phương hướng không gian và phục bút. **Giữ file dưới 260 dòng** (`ledger.maxLines`); cuối mỗi Hồi dời chi tiết sang `luu-tru/`.
 >
-> *(Mẫu: **không đổi tên** các tiêu đề `### 2. Sổ Tồn Kho…`, `### 3. Sổ Giao Kèo…`, `#### B. Dòng Thời Gian…` — lệnh `--context-pack` tìm đúng các tiêu đề này. Được thêm chú thích phía sau tiêu đề.)*
+> *(Mẫu: **không đổi tên** các tiêu đề `### 2. Sổ Tồn Kho…`, `### 3. Sổ Giao Kèo…`, `### 3B. Bảng Trigger…`, `#### B. Dòng Thời Gian…` — lệnh `--context-pack` tìm đúng các tiêu đề này. Được thêm chú thích phía sau tiêu đề.)*
 
 ---
 
@@ -54,6 +54,14 @@
 | # | Giao kèo / Đồng hồ | Các bên & chiều nghĩa vụ (ai đưa / ai lo gì) | Mốc gieo | Hạn chót / Trạng thái |
 | :-: | :--- | :--- | :---: | :--- |
 | 1 | | | Ch. | |
+
+### 3B. Bảng Trigger Phe Phái Đang Mở (*Active Faction Traps & Off-Screen Triggers*)
+
+> Chỉ giữ tối đa `3–5` dòng bẫy/chốt chặn/phục kích **đang mở (`OPEN`)** của các phe ngoài POV; xóa hoặc đổi sang `CLOSED` ngay khi đã nổ/hủy để giữ trần dòng Sổ Cái. `--context-pack` **luôn nạp 100%** bảng này (không lọc theo tên nhân vật), và cổng `G13` bắt buộc cuối chương có dòng `Kiểm toán Trigger:` chốt rõ từng mã `OPEN`.
+
+| Mã | Phe & Bố trí | Điều kiện nổ (*Trigger*) | Tác động bắt buộc (*Consequence*) | Trạng thái |
+| :-: | :--- | :--- | :--- | :-: |
+| TR-01 | *(trống — chỉ điền khi có bẫy đang bật)* | | | CLOSED |
 
 ### 4. Dòng Thời Gian Tuyệt Đối
 

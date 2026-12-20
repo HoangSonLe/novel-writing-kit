@@ -521,7 +521,8 @@ Bỏ qua lỗi từ hiện đại/dấu câu/độ dài (đã có Critic Văn Ph
 1. **Rò rỉ POV & Tri thức (P0 — Zero Knowledge Leak):** Có nhân vật nào biết/nói/nghĩ về vật phẩm, vết tích, tên gọi, vị trí hay bí mật mà chính họ CHƯA từng thấy hoặc được báo trong canon không? (Soi cực kỹ cả cảnh cắt song song!)
 2. **Hình học không gian, Thời gian & Vật lý thực tế (P0 — Zero Freeze-Time):** Lối vào/ra, khoảng cách, hướng đông/tây/nam/bắc, vị trí dây thừng/cửa/đồ vật, thương tích, mốc giờ/ngày có mâu thuẫn với chương trước hoặc tự mâu thuẫn không? Có hiện tượng địch "đứng hình chờ nhân vật hành động" không?
 3. **Số học tồn kho, Đạn dược, Tiền tệ, Thuốc, Vật tư (P0 — No-Asspull):** Đối chiếu chặt Mục 2 & Mục 3 — có món đồ nào xuất hiện từ hư không hoặc cộng/trừ sai số dư không? *(Lưu ý kỷ luật *Off-Screen Maintenance* & *Đồ dùng mới nhắc*: chấp nhận hoàn toàn việc tái khắc, tái chế phôi, nạp đồ hay lọc thuốc định kỳ được nén gọn 1–3 câu VÀ việc KHÔNG nhắc lặp đồ vật, số dư hay vết thương cũ không dùng tới trong thân chương miễn số học cộng–trừ trong `## Continuity Delta` khớp 100% — CẤM ép Writer điểm danh tồn kho ra văn xuôi!)*
-4. **Zero Idiot-Ball, Ngưỡng Tin Thế Giới Quan (*Anti-Truman-Show*) & Khớp `## Continuity Delta` (P1):**
+4. **Zero Idiot-Ball, Trigger Phe Phái Đa Phe (*No Paper-Tiger Setup*), Ngưỡng Tin Thế Giới Quan (*Anti-Truman-Show*) & Khớp `## Continuity Delta` (P0/P1):**
+   - **Kiểm định Trigger Đa Phe (P0 nếu có `### 3B. Bảng Trigger Phe Phái Đang Mở`):** Đối chiếu từng mã `OPEN` trong Mục 3 với diễn biến thực tế. Có bẫy/chốt chặn nào **đã chạm điều kiện nổ** mà phe đó bị "tàng hình" hoặc bị khai gian là `CHƯA CHẠM TRIGGER` không? Main có né bẫy/thoát vây nhờ một lối thoát phụ chưa từng gieo (*convenient escape hatch*), may mắn ngẫu nhiên phi lý, hoặc thoát sạch không phải trả cái giá/ma sát nào dù đã chạm bẫy không?
    - Có nhân vật nào bị hạ trí bất hợp lý không?
    - **Ngưỡng tin thế giới quan & chống buff tiện tay:** Có chi tiết nào mang mùi *"thế giới tự dọn sẵn cơ duyên / vật liệu / đối thủ đúng cấp / đột phá tiện tay"* ngay lúc Main gặp khó (khiến thế giới có mùi game cày cấp thay vì vận hành độc lập), hoặc tự biến cảnh thường thành nhịp lặp `gặp khó → rèn/buff → vượt ải` một cách gượng ép không? *(Lưu ý: vẫn tôn trọng beat dàn khung đã khóa ở Mục 1; chỉ bắt lỗi khi thân chương xử lý sự trùng hợp/cơ duyên/đột phá thiếu cái giá, thiếu nhân quả từ các phe khác hoặc lộ mùi sắp đặt của tác giả!)*
    - Khối `## Continuity Delta` cuối chương có khớp 100% từng hành động, thương tích, số dư, mốc giờ trong thân chương không?
@@ -700,6 +701,7 @@ async def sync_chapter_phase3(
    - Tiêu đề & trạng thái nhân vật liên quan ở Bảng 1;
    - Bảng Sổ Tồn Kho (số đạn, vũ khí, vật tư, tiền, thuốc, chiến lợi phẩm mới — khớp 100% Continuity Delta);
    - Bảng Sổ Giao Kèo & Đồng Hồ Đang Mở;
+   - **Bảng Trigger Phe Phái Đang Mở (`### 3B`)** nếu tồn tại trong Sổ Cái: thêm mã mới (`TR-xx`, trạng thái `OPEN`) khi chương vừa dựng bẫy/chốt chặn mới của phe ngoài POV; đổi sang `CLOSED` hoặc xóa gọn mã đã nổ xong/hủy (giữ bảng `<= 5` dòng);
    - Nối thêm đúng 1 gạch đầu dòng `- **Ch. {ch_num} (...):** ...` vào cuối mục Dòng Thời Gian Hồi hiện tại;
    - Cập nhật mục 1 & 2 của Bảng 6 Watchlist (và Bảng 4 Phục Bút nếu có phục bút đổi trạng thái).
    - Giữ tổng số dòng Sổ Cái `< 260` dòng.

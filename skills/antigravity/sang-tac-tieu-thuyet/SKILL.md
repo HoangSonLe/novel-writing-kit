@@ -32,11 +32,11 @@ Skill điều phối quy trình viết truyện `O(1)` cho **Antigravity (`run_w
     - `max_fix_rounds` *(int, mặc định `2`)*: số vòng hậu kiểm sửa thêm tối đa sau lượt sửa gộp.
     - `pipeline` *(bool, mặc định `true`)*: bật gối đầu Pha 3 (Ch. N) song song Pha 1 (Ch. N+1) khi `count > 1`.
 - **Luồng Vùng Xanh v2.0 (Zero-Quality-Loss Pipeline) bên trong `write_chapter_workflow.py`:**
-  1. **Pha 0 (Python 0-token):** Chạy `tools/audit-novel-chapter.py --context-pack` lấy gói ngữ cảnh phẫu thuật (~9,5K–10K token) + nạp `skills/ban-loi-nong-o1.md` (~2,4K token).
+  1. **Pha 0 (Python 0-token):** Chạy `tools/audit-novel-chapter.py --context-pack` lấy gói ngữ cảnh phẫu thuật (~9,5K–10K token, **luôn nạp 100% `### 3B. Bảng Trigger Phe Phái Đang Mở`** không lọc nhân vật) + nạp `skills/ban-loi-nong-o1.md` (~2,4K token).
   2. **Pha 1 (Writer · `inherit`):** Viết thẳng file `chuong/qX-cNN.md` chuẩn độ dài config + khối `## Continuity Delta`, giữ sạch 100% TTS/Lore/POV/Zero Idiot-Ball và tự rà 11 điểm Pha B.
   3. **Pha 2 + 2B Hợp Nhất (1 lần Audit JSON + 2 Critic song song + 1 lượt sửa gộp):**
      - Chạy 14 cổng `tools/audit-novel-chapter.py --chapter <file> --json` + Local Lint.
-     - Chạy **song song** 2 Critic độc lập: `Critic-Logic` giữ nguyên **`inherit`** (soi POV/Tri thức P0, Hình học/Thời gian P0, Số học tồn kho P0, Zero Idiot-Ball & khớp Delta) `||` `Critic-Craft` trên **`flash`** (soi từ hiện đại lạc thời đại, thoại/xưng hô/ngoại hình, độ dài, *One-Time Exposition*, điểm dừng cứng).
+     - Chạy **song song** 2 Critic độc lập: `Critic-Logic` giữ nguyên **`inherit`** (soi POV/Tri thức P0, Hình học/Thời gian P0, Số học tồn kho P0, **Trigger Đa Phe / Chống Bẫy Hổ Giấy P0**, Zero Idiot-Ball & khớp Delta) `||` `Critic-Craft` trên **`flash`** (soi từ hiện đại lạc thời đại, thoại/xưng hô/ngoại hình, độ dài, *One-Time Exposition*, điểm dừng cứng).
      - Gom toàn bộ lỗi vào **đúng 1 lượt sửa duy nhất** của chính Writer, rồi hậu kiểm 0-token 14 cổng (tối đa `max_fix_rounds`). Nếu vẫn còn lỗi cứng → dừng, **không** chạy đồng bộ.
   4. **Pha 3 (Clerk · `flash` + Sync 0-token) & Gối Đầu khi `count > 1`:**
      - Khi `count > 1` và `pipeline=true`: ngay sau khi Ch. N chốt bản cuối, chạy **song song** Pha 3 của Ch. N (Clerk cập nhật `so-cai-nhat-quan.md` + `tools/sync-novel-chapter.py --skip-build`) `||` Pha 1 của Ch. N+1 (Writer nhận đủ 320 chữ đuôi thật + `Continuity Delta` thật của Ch. N). Trước khi Ch. N+1 vào Pha 2+2B, tự ghép lại Mục 3 (Sổ Cái hậu-Ch. N) & Mục 7 mới nhất.

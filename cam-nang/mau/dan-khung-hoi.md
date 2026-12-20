@@ -22,8 +22,9 @@
 
 ## Chặng 1 (Ch. <a>–<b> · `<DD/MM> → <DD/MM/năm>`) — <Tên Chặng>
 
-1. **Chương <a> — <Tên Chương>** *(POV: <Main>)*
+1. **Chương <a> — <Tên Chương>** *(POV: <Main> · thêm `[COMBAT ĐA PHE]` nếu giao tranh/đột nhập ≥ 2 phe đối lập)*
     - *Beats:* <beat 1> → <beat 2> → <điểm dừng / câu móc>
+    - *Phe ngoài khung (bắt buộc với cảnh đột nhập/combat có Trigger đang mở):* `<Mã TR-xx>: kích hoạt hay chưa chạm Trigger; nếu nổ thì tạo cái giá gì ngay trong cảnh.`
 2. **Chương <a+1> — <Tên Chương>** *(POV: <Main>)*
     - *Beats:* 
 3. **Chương <a+2> — <Tên Chương>** *(POV: <nhân vật khác> · Interlude)*
