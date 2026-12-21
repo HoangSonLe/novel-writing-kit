@@ -32,6 +32,8 @@ Bộ (Verse) → Quyển (Arc lớn, 100–250 ch.) → Hồi (Sub-arc, 25–35 
 
 **Ngân sách độ tuổi và thời gian:** ghi từ đầu tổng số năm câu chuyện trải qua và tuổi các nhân vật trụ cột ở mỗi Quyển. Truyện trải hàng chục năm thì thời gian phải *thấy được* qua mùa, sự già đi, đổi thế hệ.
 
+**Biên độ số chương có trần (*Bounded Flexibility* · `±15–20%` hai chiều):** Số chương từng Quyển/Hồi là **dải mục tiêu**, không phải con số chết làm nghẹt cốt truyện, nhưng cũng cấm thả nổi vô hạn (vì thực tế "linh hoạt không trần" gần như chỉ phình một chiều). Chỉ nới thêm chương khi phát sinh xung đột/bước ngoặt thật không thể nén (khóa chặt *Anti-Stretch Beat Density*, Mục 6.2), và **chủ động đóng Hồi sớm** nếu đã khép trọn mục tiêu thay vì bôi chữ cho đủ số tròn.
+
 ---
 
 ## 2. Nhịp độ toàn truyện
@@ -53,6 +55,8 @@ Bộ (Verse) → Quyển (Arc lớn, 100–250 ch.) → Hồi (Sub-arc, 25–35 
 - **Nhanh** — cao trào, truy đuổi, phản săn: câu ngắn, dứt khoát, ít tính từ.
 
 Cấm lướt sự kiện kiểu tóm tắt kịch bản ở bất kỳ nhịp nào.
+
+**Nhịp Đàn Xếp (*Accordion Pacing* — cho truyện trải dài nhiều năm):** Khi niên biểu giữa các Quyển tăng tốc gấp nhiều lần (từ vài ngày/chương ở đầu truyện lên hàng tuần–tháng/chương ở giai đoạn cao vị), tuyệt đối **không** ép mỗi chương tóm tắt vài tuần làm khô cảnh đinh, cũng **không** bò từng ngày gây phình chương. Giữ nguyên phép giãn **`2–4` chương cho 1 đêm cao trào / đại chiến**, rồi cắt **bước nhảy thời gian sạch theo tháng → quý → năm** ngay giữa các Chặng/Hồi yên tĩnh (đầu chương kế neo rõ mùa, dấu vết lão hóa và dư chấn thế lực).
 
 ### 2.3. Nhịp trong một Hồi (khuôn tham khảo 4 Chặng)
 
