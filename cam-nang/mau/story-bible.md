@@ -130,7 +130,7 @@
 
 | Nhân vật | Tuổi / Vị thế / Năng lực | Mục tiêu ngầm & tật | Tầm hiểu biết | Đại từ dẫn chuyện & Quy tắc xưng hô |
 | :--- | :--- | :--- | :-: | :--- |
-| | | | | *(Khóa tách bạch **Dẫn chuyện** theo tuổi/tông và **Lời thoại**, tránh rò `em/anh/cháu/con` ra ngoài ngoặc kép)* |
+| | | | | *(Khóa tách bạch **Dẫn chuyện** theo tuổi/tông và **Lời thoại**, tránh rò `em/cháu/con` đứng trơ ra ngoài ngoặc kép hay trộn `anh/hắn` chung đoạn)* |
 
 ---
 
