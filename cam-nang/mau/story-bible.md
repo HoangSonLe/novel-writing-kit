@@ -128,9 +128,9 @@
 
 ## 5. Bảng khóa nhân vật & xưng hô (Quyển hiện tại)
 
-| Nhân vật | Tuổi / Vị thế / Năng lực | Mục tiêu ngầm & tật | Tầm hiểu biết | Quy tắc xưng hô |
+| Nhân vật | Tuổi / Vị thế / Năng lực | Mục tiêu ngầm & tật | Tầm hiểu biết | Đại từ dẫn chuyện & Quy tắc xưng hô |
 | :--- | :--- | :--- | :-: | :--- |
-| | | | | |
+| | | | | *(Khóa tách bạch **Dẫn chuyện** theo tuổi/tông và **Lời thoại**, tránh rò `em/anh/cháu/con` ra ngoài ngoặc kép)* |
 
 ---
 
