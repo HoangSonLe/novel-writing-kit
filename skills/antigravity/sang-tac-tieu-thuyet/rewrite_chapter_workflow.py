@@ -115,6 +115,41 @@ def _first_n_paragraphs(raw: str, n: int = 5) -> str:
     return "\n\n".join(paras[:n])
 
 
+def _last_n_paragraphs(raw: str, n: int = 5) -> str:
+    body, _ = _split_body_delta(raw)
+    body = re.sub(r"(?m)^#.*$", "", body).strip()
+    paras = [p.strip() for p in re.split(r"\r?\n\s*\r?\n", body) if p.strip()]
+    return "\n\n".join(paras[-n:])
+
+
+def _extract_pronoun_locks(proj_dir: Path, raw_chapter: str) -> str:
+    """Trích bảng khóa đại từ kể & xưng hô từ story-bible.md cho đúng các nhân vật có mặt trong chương."""
+    sb = proj_dir / "story-bible.md"
+    if not sb.exists():
+        return ""
+    lines = sb.read_text(encoding="utf-8").splitlines()
+    in_sec = False
+    matched: list[str] = []
+    for ln in lines:
+        if re.match(r"^##\s+5\.\s+Bảng\s+Khóa\s+Nhân\s+Vật", ln, flags=re.I):
+            in_sec = True
+            continue
+        if in_sec and re.match(r"^##\s+6\.|^---\s*$", ln):
+            break
+        if not in_sec or not ln.startswith("|"):
+            continue
+        cells = [c.strip() for c in ln.strip("|").split("|")]
+        if len(cells) < 2 or all(re.match(r"^:?-{1,}:?$", c) for c in cells) or "nhân vật" in cells[0].lower():
+            continue
+        name_clean = re.sub(r"[*`]", "", cells[0]).split("(")[0].strip()
+        toks = [t for t in re.split(r"[\s/·()]+", name_clean) if len(t) >= 3]
+        if any(re.search(rf"(?i)\b{re.escape(t)}\b", raw_chapter) for t in toks):
+            matched.append(ln)
+    if not matched:
+        return ""
+    return "| Nhân vật | Vai trò / Đặc điểm | Khóa xưng hô & đại từ |\n| :--- | :--- | :--- |\n" + "\n".join(matched)
+
+
 def _stylometric_snapshot(raw: str) -> dict[str, float | int]:
     body, _ = _split_body_delta(raw)
     body = re.sub(r"(?m)^#.*$", "", body).strip()
@@ -172,8 +207,11 @@ for ch_num in CHAPTER_LIST:
     old_title_line = next((ln.strip() for ln in old_body.splitlines() if ln.strip().startswith("# ")), f"# Chương {ch_num}")
     old_stats = _stylometric_snapshot(raw_old)
 
+    prev_path = ch_by_num.get(ch_num - 1)
+    prev_ending = _last_n_paragraphs(prev_path.read_text(encoding="utf-8"), n=5) if prev_path else ""
     next_path = ch_by_num.get(ch_num + 1)
     next_opening = _first_n_paragraphs(next_path.read_text(encoding="utf-8"), n=5) if next_path else ""
+    pronoun_locks = _extract_pronoun_locks(PROJ_DIR, raw_old)
 
     dest_path = (test_dir / f"test-{src_path.stem}-v3.md") if DRY_RUN else src_path
     lore_vol = cfg.get("loreLeaksByVolume", {}).get(str(vol), [])
@@ -199,10 +237,13 @@ for ch_num in CHAPTER_LIST:
 
 Đọc duy nhất `{src_path}` và trả về một **Blind Fact & Beat Sheet** đầy đủ 100% để nhà văn MÙ BẢN CŨ viết mới chương này mà không mất bất kỳ sự kiện, con số, cảnh hay hay mối nối nào.
 CẤM chép nguyên văn câu mô tả bản gốc (chỉ giữ nguyên các câu kinh/thư/thoại cốt lõi cực đắt nếu cần).
-Chia 5 mục: (1) Tiêu đề `{old_title_line}`, POV, mốc thời gian; (2) Diễn biến từng cảnh theo thứ tự kèm mọi con số/vật phẩm/thương tích/cảnh tâm lý đắt; (3) Danh sách thực thể Loại 1 xuất hiện; (4) Neo khớp nối chuyển tiếp sang Chương {ch_num + 1} (tư thế, vật cầm trên tay, điều chưa được suy đoán trước); (5) Danh sách thông số cứng cấm bịa thêm.
+Chia 6 mục: (1) Tiêu đề `{old_title_line}`, POV, mốc thời gian; (2) Diễn biến từng cảnh theo thứ tự kèm mọi con số/vật phẩm/thương tích/cảnh tâm lý đắt VÀ **khóa rõ thứ tự ai nói/báo tin trước – ai chưa biết gì** trong từng cuộc thoại; (3) Danh sách thực thể Loại 1 xuất hiện; (4A) Neo đầu vào từ cuối Chương {ch_num - 1} (việc gì ĐÃ XẢY RA/KẾT THÚC để cấm diễn lặp lại); (4B) Neo đầu ra khớp nối Chương {ch_num + 1} (tư thế, vật cầm, điều chưa được suy đoán trước); (5) Danh sách thông số cứng cấm bịa thêm & khóa đại từ kể theo tuổi.
 
 ĐẶC ĐIỂM BẤT BIẾN:
 {json.dumps(traits_summary, ensure_ascii=False, indent=2)}
+
+ĐOẠN KẾT CHƯƠNG {ch_num - 1} (NEO ĐẦU VÀO — BẮT TIẾP NGAY SAU ĐÂY, CẤM DIỄN LẠI):
+{prev_ending or '(đây là Chương 1)'}
 
 MỞ ĐẦU CHƯƠNG {ch_num + 1}:
 {next_opening or '(chương cuối hiện có)'}
@@ -215,6 +256,10 @@ MỞ ĐẦU CHƯƠNG {ch_num + 1}:
 
 - **MÙ BẢN CŨ 100%:** TUYỆT ĐỐI KHÔNG đọc `{src_path}`, Sổ Cái hay cẩm nang. Chỉ viết từ Bản Lõi Nóng & Fact Sheet bên dưới vào `{dest_path}` (`write_file`, `Overwrite=True`; KHÔNG cần viết `## Continuity Delta`).
 - **Độ dài mục tiêu (giữ trọn đất diễn, không cắt cụt):** `{target_range}` · **Tiêu đề:** `{old_title_line}`
+- **Khóa đại từ kể & xưng hô (giữ đúng tuổi, trẻ nhỏ dùng `con bé/cô bé`, CẤM gọi `Cô`):**
+{pronoun_locks or '(giữ đúng đại từ theo tuổi trong Fact Sheet)'}
+- **Neo đầu vào từ cuối Chương {ch_num - 1} (bắt tiếp ngay sau khoảnh khắc này, CẤM diễn lặp lại):**
+{prev_ending or '(đây là Chương 1)'}
 - **Cấm rò rỉ Lore Loại 2 Quyển {vol}:** {", ".join(f"`{t}`" for t in lore_terms[:35]) if lore_terms else "(không)"}.
 {extra_blk}
 ---
@@ -226,13 +271,17 @@ MỞ ĐẦU CHƯƠNG {ch_num + 1}:
 
     phase(f"Ch.{ch_num} · Pha C — Canon Diff Gate ({WRITER_MODEL})")
     diff_prompt = f"""Bạn là Biên Tập Viên Canon Diff Gate. CHỈ đọc và dùng `edit_file` sửa trực tiếp trên `{dest_path}` (KHÔNG đọc `{src_path}`):
-1. Đối chiếu mọi con số, vũ khí, tồn kho, đặc điểm bất biến và **tư thế/hành động kết chương** với `Continuity Delta` gốc & mở đầu Chương {ch_num + 1} — vá sạch 100% mọi tiểu tiết tự bịa lệch canon.
-2. Gỡ sạch `—`, `*`, *"không chỉ… mà còn…"* hoặc từ lặp sát câu mà KHÔNG làm cụt nhịp văn.
+1. Đối chiếu 3 đoạn đầu với **5 đoạn cuối Chương {ch_num - 1}** (cắt mọi đoạn diễn lặp lại cảnh đã xong hoặc bịa âm thanh đã kết thúc); đối chiếu mọi con số, vũ khí, tồn kho, cửa/chốt, đặc điểm bất biến và **tư thế/hành động kết chương** với `Continuity Delta` gốc & **5 đoạn đầu Chương {ch_num + 1}**.
+2. Soát kỹ 4 lỗi văn phong & logic tiếng Việt: (a) **câu trần thuật thiếu chủ ngữ** (vd *"Chỉ là canh xem…"* → thêm chủ ngữ rõ); (b) **hành động vô lý vật lý** kiểu AI vẽ vời; (c) **lệch đại từ kể theo tuổi** (trẻ nhỏ không gọi `Cô`) và **lật vai thoại phá POV** (nhân vật đoán trúng trước khi nghe báo tin); (d) gỡ `—`, `*`, `...` → `…`, *"không chỉ… mà còn…"* mà KHÔNG làm cụt nhịp văn.
 
 ĐẶC ĐIỂM BẤT BIẾN: {json.dumps(traits_summary, ensure_ascii=False)}
+KHÓA ĐẠI TỪ & XƯNG HÔ:
+{pronoun_locks or '(giữ đúng tuổi trong Fact Sheet)'}
+5 ĐOẠN CUỐI CHƯƠNG {ch_num - 1}:
+{prev_ending or '(đây là Chương 1)'}
 CONTINUITY DELTA GỐC:
 {old_delta or '(không có)'}
-MỞ ĐẦU CHƯƠNG {ch_num + 1}:
+5 ĐOẠN ĐẦU CHƯƠNG {ch_num + 1}:
 {next_opening or '(chương cuối)'}
 """
     diff_note = str(await agent(diff_prompt, schema={"type": "string"}, role=f"Canon Diff Ch.{ch_num}", model=WRITER_MODEL))
