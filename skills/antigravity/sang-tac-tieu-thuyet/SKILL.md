@@ -77,9 +77,9 @@ Skill điều phối quy trình viết truyện `O(1)` cho **Antigravity (`run_w
 
 ---
 
-## Chế Độ 2 — Sửa / Vá Chương Cũ (*Blind Fresh Rewrite V3.1 — 100% `inherit`*) Hoặc Nhận Góp Ý Tác Giả
+## Chế Độ 2 — Sửa / Vá Chương Cũ (*Blind Fresh Rewrite V3.2 — `parallel(3)`, 0 `flash`*) Hoặc Nhận Góp Ý Tác Giả
 
-- **Vá chương cũ lộ nặng mùi AI (khuyến nghị):** Gọi `run_workflow` với `rewrite_chapter_workflow.py` (`chapter_num` hoặc `chapters: [2, 3, 4, 5]`, mặc định `dry_run: true` lưu vào `chuong/_thu-nghiem/` để recheck trước). Quy trình 4 pha **100% `inherit` (bỏ hẳn `flash`)**: Pha A trích *Blind Fact Sheet* 2 luồng (*Khung tự do diễn xuất* + *Kho Chi Tiết Lớn Bắt Buộc Giữ & Khóa Cấm Sai* kèm 5 đoạn `Ch. N-1`/`N+1`) → Pha B viết mới mù bản cũ linh động theo 4 nguyên tắc V3 → Pha C *Full-Original Surgical Diff* đối chiếu toàn văn bản gốc để cấy trả chi tiết lớn bị rơi & vá sạch lỗi canon/vật lý mà không phá văn phong → Pha D ghép Delta & 14 cổng audit.
+- **Vá chương cũ lộ nặng mùi AI (khuyến nghị):** Gọi `run_workflow` với `rewrite_chapter_workflow.py` (`chapter_num` hoặc `chapters: [2, 3, 4, 5]`, `max_parallel: 3`, mặc định `dry_run: true` lưu vào `chuong/_thu-nghiem/` để recheck trước). Quy trình V3.2 (**0 `flash`**, chạy song song theo lô): Pha A trích *Blind Fact Sheet* cô đọng (`<= 1.500` chữ) gồm 2 luồng (*Sườn cảnh tự do* + *Kho Chi Tiết Lớn & Khóa Cấm Sai* gồm tên riêng nối sang đầu `Ch. N+1`) → Pha B viết mới mù bản cũ linh động theo 4 nguyên tắc V3 kèm luật *No Backstory Invention* → Pha B.5 (0 token) ghép Delta & chạy trước 14 cổng audit → Pha C *Full-Original Surgical Diff* đối chiếu toàn văn bản gốc + gộp sửa lỗi 14 cổng trong cùng 1 lượt (chặn lỗi POV nhân vật phụ, tô vẽ chương trước, từ hiện đại sót) → Pha D tái kiểm 14 cổng.
 - **Sửa nhẹ thủ công hoặc góp ý luật:** Đọc `CLAUDE.md` trước khi làm; sau khi sửa chạy `tools/audit-novel-chapter.py --project <bo> --chapter <file>` và `tools/sync-novel-chapter.py --project <bo> --chapter <file> --audit-gate`.
 
 ---

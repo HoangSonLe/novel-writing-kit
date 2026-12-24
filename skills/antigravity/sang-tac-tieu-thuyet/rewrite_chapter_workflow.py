@@ -1,18 +1,24 @@
-"""V3.1 Full-Inherit Blind Fresh Rewrite Pipeline — Viết lại chương cũ "mù bản cũ" (100% `inherit`, 0 `flash` · Standalone Novel Writing Kit).
+"""V3.2 Fast Full-Original Blind Fresh Rewrite Pipeline (Standalone Novel Writing Kit · 0 `flash`).
 
-Giải quyết tận gốc cả 2 bệnh ("chuốt lại dính khung câu AI" lẫn "tóm tắt mù bằng flash làm rớt chi tiết lớn / bịa sai"):
-  - Pha A [Extractor · inherit]   : Đọc chương N gốc + 5 đoạn cuối Ch. N-1 + 5 đoạn đầu Ch. N+1 + khóa config
-                                    → rút ra 2 luồng tách biệt: (1) Khung cảnh tự do diễn xuất để Pha B viết thoại
-                                    & hành động tự nhiên sống động; (2) Kho Chi Tiết Lớn Bắt Buộc Giữ (hồi tưởng lớn,
-                                    khẩu khí đặc trưng, vật phẩm/tên lịch) + Khóa Cấm Sai (ranh giới tri thức POV,
-                                    vũ khí/vật liệu, đại từ theo tuổi, điểm nối Ch. N-1/N+1).
-  - Pha B [Novelist · inherit]    : MÙ BẢN CŨ 100% (không đọc file chương N gốc!), tự do sáng tạo văn phong
-                                    & đối thoại tự nhiên theo 4 nguyên tắc V3, dệt đủ mọi chi tiết lớn & khóa canon.
-  - Pha C [Full Diff · inherit]   : Đối chiếu bản mới trực tiếp với **toàn văn chương N gốc** + 5 đoạn cuối Ch. N-1
-                                    + 5 đoạn đầu Ch. N+1 + `Continuity Delta`: TUYỆT ĐỐI KHÔNG phá văn phong sống động
-                                    của Pha B, chỉ vá phẫu thuật để cấy trả chi tiết lớn bị rơi & chặn 100% lỗi canon/vật lý.
-  - Pha D [Python 0tk + inherit]  : Ghép lại `Continuity Delta` gốc, chạy 14 cổng `audit-novel-chapter.py`,
-                                    vá sạch lỗi đỏ/G4/G8 nếu cần, và tùy chọn sync khi `dry_run=False`.
+Kiến trúc tối ưu tốc độ & token (giữ 0 `flash`, hỗ trợ phân tầng model & chạy song song theo lô):
+  - Pha A [Extractor · extractor_model] : Đọc chương N gốc + 5 đoạn cuối Ch. N-1 + 5 đoạn đầu Ch. N+1 + khóa config
+                                          → rút gọn thành Blind Fact Sheet **cô đọng <= 1.500 chữ (~6–9 KB)**
+                                          gồm 2 luồng tách biệt: (1) Sườn cảnh tự do diễn xuất để Pha B viết thoại
+                                          & hành động sống động tự nhiên; (2) Kho Chi Tiết Lớn Bắt Buộc Giữ +
+                                          Khóa Cấm Sai (ranh giới tri thức POV cả nhân vật phụ, tên riêng nối sang đầu Ch. N+1,
+                                          vũ khí/vật liệu, đại từ theo tuổi, từ hiện đại cần tẩy sạch).
+  - Pha B [Novelist · writer_model]     : **TUYỆT ĐỐI MÙ BẢN CŨ** (không đọc chương N gốc!), giữ mặc định `inherit`
+                                          để văn phong & đối thoại sống động tối đa, dệt đủ mọi chi tiết lớn,
+                                          cấm tự tô vẽ bối cảnh cho sự kiện đã diễn ra ở chương trước (*No Backstory Invention*).
+  - Pha B.5 [Python · 0 token]          : Ghép ngay `## Continuity Delta` gốc + chạy trước 14 cổng `audit-novel-chapter.py`
+                                          để gộp mọi lỗi đỏ / G4 / G8 vào thẳng Pha C (triệt tiêu Agent Fixer thừa).
+  - Pha C [Full Diff · auditor_model]   : Đối chiếu bản mới trực tiếp với **toàn văn chương N gốc** + 5 đoạn Ch. N-1/N+1
+                                          + lỗi 14 cổng từ Pha B.5: TUYỆT ĐỐI KHÔNG phá văn phong sống động của Pha B,
+                                          chỉ vá phẫu thuật để cấy trả chi tiết lớn bị rơi, chặn 100% lỗi canon/POV/vật lý
+                                          và dọn sạch lỗi 14 cổng trong cùng 1 lượt.
+  - Pha D [Python 0tk + dự phòng]       : Tái kiểm 14 cổng (0 token); chỉ gọi Fixer dự phòng nếu còn lỗi đỏ/G4/G8.
+  - Song song hóa `parallel(max_parallel)` theo lô (mặc định 3 chương/đợt), rồi chạy `sync-novel-chapter.py`
+    tuần tự ở cuối nếu `dry_run=False`.
 
 Args:
   - project         : tên thư mục bộ truyện trong `novels/` hoặc đường dẫn (bỏ trống = tự chọn nếu chỉ có 1 bộ)
@@ -20,9 +26,12 @@ Args:
   - chapters        : list[int] tùy chọn (vd: [2, 3, 4, 5])
   - dry_run         : bool (mặc định True — xuất vào `chuong/_thu-nghiem/test-qX-cNN-v3.md`)
   - extra_notes     : ghi chú bổ sung (tùy chọn)
-  - extractor_model : "inherit" (mặc định — 0 flash)
-  - writer_model    : "inherit" (mặc định)
-  - fixer_model     : "inherit" (mặc định — 0 flash)
+  - writer_model    : "inherit" (mặc định — giữ model mạnh nhất cho viết văn)
+  - extractor_model : "inherit" (mặc định — trên Gemini Antigravity có thể truyền "Gemini Neon (High)" để tăng tốc)
+  - auditor_model   : "inherit" (mặc định — giữ model mạnh nhất cho Pha C đối chiếu toàn văn & vá gộp 14 cổng)
+  - fixer_model     : mặc định = auditor_model
+  - max_parallel    : int (mặc định 3 — số chương chạy song song mỗi đợt để tránh quota 429)
+  - max_fix_rounds  : int (mặc định 1 — vòng dự phòng sau Pha C)
 """
 from __future__ import annotations
 
@@ -34,6 +43,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 _args = args if "args" in globals() and isinstance(args, dict) else {}
@@ -77,14 +87,16 @@ else:
 
 DRY_RUN = bool(_args.get("dry_run", True))
 EXTRA_NOTES = str(_args.get("extra_notes") or "").strip()
-EXTRACTOR_MODEL = str(_args.get("extractor_model") or "inherit")
 WRITER_MODEL = str(_args.get("writer_model") or "inherit")
-FIXER_MODEL = str(_args.get("fixer_model") or "inherit")
-MAX_FIX_ROUNDS = int(_args.get("max_fix_rounds", 2))
+EXTRACTOR_MODEL = str(_args.get("extractor_model") or "inherit")
+AUDITOR_MODEL = str(_args.get("auditor_model") or "inherit")
+FIXER_MODEL = str(_args.get("fixer_model") or AUDITOR_MODEL)
+MAX_PARALLEL = max(1, int(_args.get("max_parallel", 3)))
+MAX_FIX_ROUNDS = max(0, int(_args.get("max_fix_rounds", 1)))
 
 
 def _load_audit_mod():
-    spec = importlib.util.spec_from_file_location("audit_mod_v3_pub", str(AUDIT_PY))
+    spec = importlib.util.spec_from_file_location("audit_mod_v32_pub", str(AUDIT_PY))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -127,7 +139,6 @@ def _last_n_paragraphs(raw: str, n: int = 5) -> str:
 
 
 def _extract_pronoun_locks(proj_dir: Path, raw_chapter: str) -> str:
-    """Trích bảng khóa đại từ kể & xưng hô từ story-bible.md cho đúng các nhân vật có mặt trong chương."""
     sb = proj_dir / "story-bible.md"
     if not sb.exists():
         return ""
@@ -182,6 +193,7 @@ core_rules_body = ""
 if CORE_RULES_PATH.exists():
     _raw_cr = CORE_RULES_PATH.read_text(encoding="utf-8")
     core_rules_body = re.split(r"(?m)^##\s+4\.\s+", _raw_cr)[0].strip()
+
 ch_dir = PROJ_DIR / cfg["paths"].get("chaptersDir", "chuong")
 glob_pat = cfg["paths"].get("chapterGlob", "q*-c*.md")
 all_disk = sorted(ch_dir.glob(glob_pat), key=lambda p: audit_mod.chapter_sort_key(p, cfg))
@@ -199,9 +211,8 @@ def _audit_with_real_name(candidate_path: Path, real_filename: str, vol: int) ->
         return audit_mod.audit_chapter(tmp_f, cfg, volume=vol, allow_high_tier=False, check_length=True)
 
 
-results_all: list[dict] = []
-
-for ch_num in CHAPTER_LIST:
+async def _process_one_chapter(ch_num: int) -> dict:
+    t0 = time.monotonic()
     if ch_num not in ch_by_num:
         raise RuntimeError(f"Không tìm thấy chương {ch_num} trong {ch_dir}")
     src_path = ch_by_num[ch_num]
@@ -237,41 +248,38 @@ for ch_num in CHAPTER_LIST:
         hi = min(soft_max_w, max(lo + 500, old_stats["words"]))
         target_range = f"{lo}–{hi} chữ"
 
-    phase(f"Ch.{ch_num} · Pha A — Trích Blind Fact Sheet ({EXTRACTOR_MODEL})")
     extractor_prompt = f"""Bạn là Thư Ký Trích Xuất Dữ Kiện Canon cho bộ 《{cfg['novelTitle']}》.
 
-Đọc duy nhất `{src_path}` và trả về một **Blind Fact & Beat Sheet** tách rõ 2 luồng:
-- **Luồng 1 — Khung cảnh & Sự kiện tự do diễn xuất:** Để nhà văn MÙ BẢN CŨ toàn quyền viết lại đối thoại & hành động tự nhiên sống động (KHÔNG ép chép lại thoại/câu cứng của bản gốc).
-- **Luồng 2 — KHO CHI TIẾT LỚN BẮT BUỘC GIỮ (`MUST-KEEP BIG DETAILS`) + KHÓA CẤM SAI (`CANON & POV LOCKS`).**
+Đọc duy nhất `{src_path}` và trả về một **Blind Fact Sheet SIÊU CÔ ĐỌNG (`800–1.500` chữ, TỐI ĐA `<= 8 KB`)** bằng gạch đầu dòng sắc gọn (KHÔNG viết bài phân tích dài dòng, KHÔNG lặp ý, KHÔNG chép lại 5 đoạn Ch. {ch_num - 1}/{ch_num + 1}).
 
-CẤM chép nguyên văn đoạn mô tả bản gốc (chỉ giữ nguyên hồn/nguyên văn bài kinh, mật thư, hồi tưởng lớn, câu thoại/câu chửi đặc trưng tính cách nhân vật, tên tháng dân gian kèm ngoặc số tháng).
-Chia 6 mục:
-- **Mục 1:** Tiêu đề `{old_title_line}`, POV, mốc thời gian.
-- **Mục 2:** Diễn biến từng cảnh theo thứ tự (tự do diễn xuất văn phong/thoại) kèm con số/vật phẩm/thương tích và **khóa thứ tự ai báo tin trước – ai chưa biết gì**.
-- **Mục 3 (`MUST-KEEP BIG DETAILS`):** Mọi hồi tưởng lớn, mặt nạ/khẩu khí đặc trưng nhân vật, ẩn dụ tâm lý đắt giá, tên tháng dân gian kèm ngoặc số tháng, chủng loại vũ khí/vật liệu/đồ dùng chính xác, phép cộng số người trong đội, và danh sách thực thể Loại 1 xuất hiện.
-- **Mục 4A:** Neo đầu vào từ cuối Chương {ch_num - 1} (việc gì ĐÃ XẢY RA/KẾT THÚC để cấm diễn lặp lại).
-- **Mục 4B:** Neo đầu ra khớp nối 5 đoạn đầu Chương {ch_num + 1} (tư thế, vật cầm/mặc, đồ gửi giữ hộ, hạn giao kèo, vị trí lính gác, điều chưa được suy đoán trước).
-- **Mục 5 (`CANON & POV LOCKS`):** Ghi đậm **AI KHÔNG BIẾT TÊN THẬT / THÂN PHẬN CỦA AI**, thông số cứng cấm bịa thêm (vũ khí, đạn, cửa/chốt, vết sẹo trái–phải) & khóa đại từ kể đúng tuổi (trẻ nhỏ dùng `con bé/cô bé`, cấm `Cô`).
+CẤM chép câu mô tả bản gốc (chỉ trích nguyên văn nếu là bài kinh, mật thư, hoặc 1–2 câu thoại/câu chửi đặc trưng làm nên linh hồn nhân vật).
 
-ĐẶC ĐIỂM BẤT BIẾN:
-{json.dumps(traits_summary, ensure_ascii=False, indent=2)}
+Chia gọn đúng **5 mục**:
+1. **Tiêu đề, POV, Mốc thời gian:** `{old_title_line}`, POV chính, cảnh cắt (nếu có).
+2. **Sườn diễn biến từng cảnh (để Pha B tự do diễn xuất thoại & hành động tự nhiên):** Mỗi cảnh 3–6 gạch đầu dòng ngắn gọn gồm hành động, phát hiện, con số và **khóa thứ tự ai báo tin trước – ai chưa biết gì**.
+3. **KHO CHI TIẾT LỚN BẮT BUỘC GIỮ (`MUST-KEEP BIG DETAILS`):** Hồi tưởng lớn, mặt nạ/khẩu khí đặc trưng nhân vật, ẩn dụ tâm lý đắt giá, tên tháng dân gian kèm ngoặc số tháng, chủng loại vũ khí/vật liệu/đồ dùng chính xác, đúng phép cộng số người trong đội, danh sách thực thể Loại 1 xuất hiện.
+4. **Cầu nối Đầu Vào (Ch. {ch_num - 1}) & Đầu Ra (Ch. {ch_num + 1}) — tối đa 8 dòng:** Việc ĐÃ XONG ở cuối Ch. {ch_num - 1} (cấm lặp), tư thế/đồ cầm/vị trí/giao kèo/điều CHƯA được suy đoán ở cuối Ch. {ch_num}, VÀ **mọi TÊN RIÊNG nhân vật xuất hiện trong 5 đoạn đầu Ch. {ch_num + 1}** vốn đã có mặt trong Ch. {ch_num} (bắt buộc phải nhắc đúng tên trong Ch. {ch_num}!).
+5. **KHÓA CẤM BỊA & RANH GIỚI TRI THỨC POV:** Ghi đậm **AI KHÔNG BIẾT TÊN THẬT / THÂN PHẬN / BÍ MẬT CỦA AI** (đặc biệt: nhân vật đang ẩn náu/bị giam KHÔNG được nghe tin đồn ngoài phố hay biết bí mật chỉ Main thấy!), cửa/chốt, tổng số đạn/tiền (phân biệt rõ tổng số vs dự phòng), vết sẹo trái–phải, đại từ theo tuổi (trẻ 12–14t gọi `con bé/cô bé`, cấm `Cô`), và từ hiện đại lạc thời còn sót cần tẩy sạch.
 
-ĐOẠN KẾT CHƯƠNG {ch_num - 1} (NEO ĐẦU VÀO — BẮT TIẾP NGAY SAU ĐÂY, CẤM DIỄN LẠI):
+ĐẶC ĐIỂM BẤT BIẾN: {json.dumps(traits_summary, ensure_ascii=False)}
+5 ĐOẠN CUỐI CHƯƠNG {ch_num - 1}:
 {prev_ending or '(đây là Chương 1)'}
-
-MỞ ĐẦU CHƯƠNG {ch_num + 1}:
+5 ĐOẠN ĐẦU CHƯƠNG {ch_num + 1}:
 {next_opening or '(chương cuối hiện có)'}
 """
     fact_sheet = str(await agent(extractor_prompt, schema={"type": "string"}, role=f"Extractor Ch.{ch_num}", model=EXTRACTOR_MODEL))
+    fs_bytes = len(fact_sheet.encode("utf-8"))
+    log(f"Ch.{ch_num} · Pha A xong ({fs_bytes:,} bytes · model={EXTRACTOR_MODEL})")
 
-    phase(f"Ch.{ch_num} · Pha B — Viết mới mù bản cũ ({WRITER_MODEL})")
     extra_blk = f"\n## GHI CHÚ BỔ SUNG\n{EXTRA_NOTES}\n" if EXTRA_NOTES else ""
     novelist_prompt = f"""Bạn là Tiểu Thuyết Gia Việt Nam đang **VIẾT MỚI HOÀN TOÀN TỪ ĐẦU** `{old_title_line}` của bộ 《{cfg['novelTitle']}》.
 
 - **MÙ BẢN CŨ 100%:** TUYỆT ĐỐI KHÔNG đọc `{src_path}`, Sổ Cái hay cẩm nang. Chỉ viết từ Bản Lõi Nóng & Fact Sheet bên dưới vào `{dest_path}` (`write_file`, `Overwrite=True`; KHÔNG cần viết `## Continuity Delta`).
-- **TỰ DO DIỄN XUẤT THOẠI & HÀNH ĐỘNG TỰ NHIÊN:** Mạnh dạn viết lại đối thoại qua lại sống động, linh động như người thật; đồng thời **dệt đủ 100% Mục 3 (`MUST-KEEP BIG DETAILS`)** và **tôn trọng tuyệt đối Mục 4A, 4B, 5 (`CANON LOCKS`)** — không chế thêm cảnh phụ dài dòng hay bịa sai canon.
+- **TỰ DO DIỄN XUẤT THOẠI & HÀNH ĐỘNG TỰ NHIÊN:** Mạnh dạn viết đối thoại qua lại sống động, linh động như người thật; dệt đủ 100% Mục 3 (`MUST-KEEP BIG DETAILS`) và tôn trọng tuyệt đối Mục 4–5 (`CANON LOCKS`).
+- **CẤM TÔ VẼ CẢNH ĐÃ QUA Ở CHƯƠNG TRƯỚC (*No Backstory Invention*):** Khi nhắc lại sự kiện đã diễn ra ở chương cũ (`Ch. N-2, N-3…`) mà Fact Sheet không ghi chi tiết địa điểm hay lời thoại cụ thể, CHỈ nhắc gọn đúng phạm vi Fact Sheet — TUYỆT ĐỐI KHÔNG tự bịa thêm bối cảnh/động tác/thoại kẻo mâu thuẫn chương trước!
+- **GIỮ SẠCH NẠNG TỪ & TỪ LẠC THỜI:** Kìm `khẽ / gọn <= 6` lần/chương; tẩy sạch từ khoa học hiện đại lạc thời.
 - **Độ dài mục tiêu (giữ trọn đất diễn, không cắt cụt):** `{target_range}` · **Tiêu đề:** `{old_title_line}`
-- **Khóa đại từ kể & xưng hô (giữ đúng tuổi, trẻ nhỏ dùng `con bé/cô bé`, CẤM gọi `Cô`):**
+- **Khóa đại từ kể & xưng hô (trẻ 12–14t gọi `con bé/cô bé`, CẤM gọi `Cô`):**
 {pronoun_locks or '(giữ đúng đại từ theo tuổi trong Fact Sheet)'}
 - **Neo đầu vào từ cuối Chương {ch_num - 1} (bắt tiếp ngay sau khoảnh khắc này, CẤM diễn lặp lại):**
 {prev_ending or '(đây là Chương 1)'}
@@ -284,14 +292,33 @@ MỞ ĐẦU CHƯƠNG {ch_num + 1}:
 """
     await agent(novelist_prompt, schema={"type": "string"}, role=f"Blind Novelist Ch.{ch_num}", model=WRITER_MODEL)
 
-    phase(f"Ch.{ch_num} · Pha C — Đối chiếu toàn văn gốc & Vá phẫu thuật ({WRITER_MODEL})")
+    cur_txt = dest_path.read_text(encoding="utf-8")
+    cur_body, cur_delta = _split_body_delta(cur_txt)
+    if old_delta and not cur_delta:
+        dest_path.write_text(cur_body.rstrip() + "\n\n" + old_delta.strip() + "\n", encoding="utf-8")
+
+    pre_audit = _audit_with_real_name(dest_path, src_path.name, vol)
+    pre_errs = pre_audit.get("errors", [])
+    pre_act_warns = [w for w in pre_audit.get("warnings", []) if ("[g4" in w.lower() or "[g8" in w.lower())]
+    audit_pre_block = ""
+    if pre_errs or pre_act_warns:
+        audit_pre_block = (
+            "\n4. **SỬA SẠCH LỖI 14 CỔNG TỰ ĐỘNG (gộp trong lượt này):**\n"
+            f"   - Lỗi đỏ: {json.dumps(pre_errs, ensure_ascii=False)}\n"
+            f"   - Cảnh báo G4/G8: {json.dumps(pre_act_warns, ensure_ascii=False)}\n"
+        )
+
     diff_prompt = f"""Bạn là Biên Tập Viên Đối Chiếu Toàn Văn (Full-Original Surgical Diff Auditor).
 Đọc **CẢ 2 FILE**: bản mới `{dest_path}` VÀ bản gốc `{src_path}`.
 
-LUẬT SẮT: **TUYỆT ĐỐI KHÔNG PHÁ VĂN PHONG, NHỊP ĐOẠN VÀ THOẠI SỐNG ĐỘNG CỦA `{dest_path}`!** Chỉ dùng `edit_file` vá phẫu thuật trực tiếp trên `{dest_path}` cho đúng 3 nhóm lỗi:
+LUẬT SẮT: **TUYỆT ĐỐI KHÔNG PHÁ VĂN PHONG, NHỊP ĐOẠN VÀ THOẠI SỐNG ĐỘNG CỦA `{dest_path}`!** Giữ nguyên `## Continuity Delta` cuối file. Chỉ dùng `edit_file` vá phẫu thuật trên `{dest_path}`:
 1. **Cấy trả CHI TIẾT LỚN / ĐẮT GIÁ bị rơi so với `{src_path}`:** hồi tưởng lớn, câu thoại/khẩu khí đặc trưng nhân vật, ẩn dụ tâm lý đắt giá, tên tháng dân gian kèm ngoặc số tháng, vật phẩm quan trọng — cấy bằng chính giọng văn linh động của `{dest_path}`.
-2. **Chặn 100% lỗi sai Canon, Vật lý, Vật liệu, Số học & Nối Chương:** cấm để nhân vật gọi tên thật/biết thông tin mà trong `{src_path}` họ chưa biết; soát đúng chủng loại vũ khí/vật liệu/không gian, phép cộng số người/số đạn/tuổi ước lượng, lỗi vật lý & trình tự hành động; cắt đoạn diễn lặp cuối `Ch. {ch_num - 1}` và khớp 100% 5 đoạn đầu `Ch. {ch_num + 1}` (đồ gửi giữ hộ, hạn giao kèo, vật cầm, vị trí nhân vật/lính gác, tư thế kết).
-3. **Soát lỗi ngữ pháp & TTS:** câu trần thuật thiếu chủ ngữ, lệch đại từ kể theo tuổi (trẻ nhỏ cấm `Cô`), lật vai thoại phá POV, `—`/`*`/`>`/`...` → `…`, từ lặp sát câu (`chốc chốc`, `đăm đăm`...).
+2. **Chặn 100% lỗi Canon, POV Nhân Vật Phụ, Hồi Tưởng Chương Trước, Vật Lý & Nối Chương:**
+   - Ranh giới tri thức POV (cả Main lẫn nhân vật phụ đang ẩn náu/bị giam — cấm nghe tin đồn ngoài phố hay biết bí mật chỉ Main thấy!).
+   - *No Backstory Invention:* Cắt mọi bối cảnh/địa điểm/thoại tự bịa cho sự kiện đã xảy ra ở chương cũ không có trong `{src_path}`.
+   - Mọi TÊN RIÊNG nhân vật xuất hiện trong 5 đoạn đầu `Ch. {ch_num + 1}` mà có mặt trong `{src_path}` BẮT BUỘC phải có trong `{dest_path}`.
+   - Soát đúng tổng số đạn/tiền, chủng loại vũ khí/vật liệu/chốt cửa, mốc thời gian tương đối, lỗi vật lý; cắt đoạn diễn lặp cuối `Ch. {ch_num - 1}` và khớp 100% 5 đoạn đầu `Ch. {ch_num + 1}`.
+3. **Ngữ pháp, Từ Lạc Thời & TTS:** câu trần thuật thiếu chủ ngữ, lệch đại từ kể theo tuổi (trẻ nhỏ cấm `Cô`), lật vai thoại phá POV, tẩy sạch từ khoa học hiện đại kể cả khi `{src_path}` còn sót, gọt bớt `khẽ/gọn` nếu `> 6` lần, `—`/`*`/`>`/`...` → `…`, từ lặp sát câu.{audit_pre_block}
 
 ĐẶC ĐIỂM BẤT BIẾN: {json.dumps(traits_summary, ensure_ascii=False)}
 KHÓA ĐẠI TỪ & XƯNG HÔ:
@@ -303,13 +330,12 @@ CONTINUITY DELTA GỐC:
 5 ĐOẠN ĐẦU CHƯƠNG {ch_num + 1}:
 {next_opening or '(chương cuối)'}
 """
-    diff_note = str(await agent(diff_prompt, schema={"type": "string"}, role=f"Full Diff Auditor Ch.{ch_num}", model=WRITER_MODEL))
+    diff_note = str(await agent(diff_prompt, schema={"type": "string"}, role=f"Full Diff Ch.{ch_num}", model=AUDITOR_MODEL))
 
-    phase(f"Ch.{ch_num} · Pha D — Ghép Delta & 14 cổng")
-    cur_txt = dest_path.read_text(encoding="utf-8")
-    cur_body, cur_delta = _split_body_delta(cur_txt)
-    if old_delta and not cur_delta:
-        dest_path.write_text(cur_body.rstrip() + "\n\n" + old_delta.strip() + "\n", encoding="utf-8")
+    cur_txt2 = dest_path.read_text(encoding="utf-8")
+    cur_body2, cur_delta2 = _split_body_delta(cur_txt2)
+    if old_delta and not cur_delta2:
+        dest_path.write_text(cur_body2.rstrip() + "\n\n" + old_delta.strip() + "\n", encoding="utf-8")
 
     fix_rounds = 0
     audit_res = {}
@@ -320,7 +346,7 @@ CONTINUITY DELTA GỐC:
         if (not errs and not act_warns) or r_idx == MAX_FIX_ROUNDS:
             break
         fix_rounds += 1
-        r_model = WRITER_MODEL if (r_idx > 0 or act_warns) else FIXER_MODEL
+        r_model = WRITER_MODEL if r_idx > 0 else FIXER_MODEL
         await agent(
             f"Sửa phẫu thuật sạch lỗi sau trên `{dest_path}` bằng `edit_file` (không phá văn phong linh động):\nErrors: {json.dumps(errs, ensure_ascii=False)}\nG4/G8: {json.dumps(act_warns, ensure_ascii=False)}",
             schema={"type": "string"},
@@ -329,19 +355,47 @@ CONTINUITY DELTA GỐC:
         )
 
     new_stats = _stylometric_snapshot(dest_path.read_text(encoding="utf-8"))
-    sync_out = None
-    if not DRY_RUN and len(audit_res.get("errors", [])) == 0:
-        s_rc, s_out, s_err = _run_py(SYNC_PY, ["--project", str(PROJ_DIR), "--chapter", src_path.name, "--audit-gate", "--no-outline", "--json"])
-        sync_out = json.loads(s_out) if s_out else {"exitCode": s_rc, "error": s_err}
-
-    results_all.append({
+    return {
         "chapter": ch_num,
         "outputFile": str(dest_path.relative_to(PROJ_DIR)),
+        "srcName": src_path.name,
+        "elapsedSeconds": round(time.monotonic() - t0, 1),
+        "factSheetBytes": fs_bytes,
         "oldStats": old_stats,
         "newStats": new_stats,
         "canonDiffNote": diff_note[:240],
-        "audit": {"wordsWithH1": audit_res.get("wordsWithH1", 0), "errors": audit_res.get("errors", []), "warnings": audit_res.get("warnings", [])},
-        "sync": sync_out,
-    })
+        "audit": {"wordsWithH1": audit_res.get("wordsWithH1", 0), "errors": audit_res.get("errors", []), "warnings": audit_res.get("warnings", []), "fixRounds": fix_rounds},
+        "sync": None,
+    }
 
-print(json.dumps({"status": "completed", "dryRun": DRY_RUN, "results": results_all}, ensure_ascii=False, indent=2))
+
+t_batch_start = time.monotonic()
+results_all: list[dict] = []
+for i in range(0, len(CHAPTER_LIST), MAX_PARALLEL):
+    batch = CHAPTER_LIST[i : i + MAX_PARALLEL]
+    phase(f"Đợt song song {batch} (max_parallel={MAX_PARALLEL})")
+    if len(batch) == 1:
+        results_all.append(await _process_one_chapter(batch[0]))
+    else:
+        results_all.extend(await parallel(batch, _process_one_chapter))
+
+if not DRY_RUN:
+    phase("Đồng bộ tuần tự sync-novel-chapter.py (0 token)")
+    valid_items = [r for r in results_all if len(r["audit"]["errors"]) == 0]
+    for idx, item in enumerate(valid_items):
+        cli = ["--project", str(PROJ_DIR), "--chapter", item["srcName"], "--audit-gate", "--no-outline", "--json"]
+        if idx < len(valid_items) - 1:
+            cli.append("--skip-build")
+        s_rc, s_out, s_err = _run_py(SYNC_PY, cli)
+        item["sync"] = json.loads(s_out) if s_out else {"exitCode": s_rc, "error": s_err}
+
+for r in results_all:
+    r.pop("srcName", None)
+
+print(json.dumps({
+    "status": "completed",
+    "dryRun": DRY_RUN,
+    "totalElapsedSeconds": round(time.monotonic() - t_batch_start, 1),
+    "tokensUsed": tokens_used() if "tokens_used" in globals() else {},
+    "results": results_all,
+}, ensure_ascii=False, indent=2))
