@@ -1,4 +1,4 @@
-# Skill — Bản Lõi Nóng Viết Chương Tiểu Thuyết (V3 · ~1.500–2.000 Token)
+# Skill — Bản Lõi Nóng Viết Chương Tiểu Thuyết (V3 · ~2.000 Token)
 
 > **Vai trò:** Thẻ chỉ đạo dương tính siêu gọn bơm trực tiếp cho Writer Agent cùng `--context-pack`. Mọi lý thuyết đầy đủ, bộ chuyển 6 thể loại và danh sách đen chi tiết vẫn lưu nguyên tại [Sáng tác và biên tập tiểu thuyết](./sang-tac-va-bien-tap-tieu-thuyet.md) và `cam-nang/01–04`. **Nguyên tắc vàng: giữ đầu Writer nhẹ để suy nghĩ như nhà văn, không nhồi luật cấm làm cứng giọng.**
 

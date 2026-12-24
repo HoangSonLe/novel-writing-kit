@@ -37,6 +37,7 @@ WS_ROOT = Path(WORKSPACES[0]) if ("WORKSPACES" in globals() and WORKSPACES) else
 TOOLS_DIR = WS_ROOT / "tools"
 AUDIT_PY = TOOLS_DIR / "audit-novel-chapter.py"
 SYNC_PY = TOOLS_DIR / "sync-novel-chapter.py"
+CORE_RULES_PATH = WS_ROOT / "skills" / "ban-loi-nong-o1.md"
 NOVELS_ROOT = WS_ROOT / "novels"
 
 
@@ -138,6 +139,10 @@ def _stylometric_snapshot(raw: str) -> dict[str, float | int]:
 audit_mod = _load_audit_mod()
 loaded_cfg = audit_mod.load_config(PROJ_DIR)
 cfg = loaded_cfg[0] if isinstance(loaded_cfg, tuple) else loaded_cfg
+core_rules_body = ""
+if CORE_RULES_PATH.exists():
+    _raw_cr = CORE_RULES_PATH.read_text(encoding="utf-8")
+    core_rules_body = re.split(r"(?m)^##\s+4\.\s+", _raw_cr)[0].strip()
 ch_dir = PROJ_DIR / cfg["paths"].get("chaptersDir", "chuong")
 glob_pat = cfg["paths"].get("chapterGlob", "q*-c*.md")
 all_disk = sorted(ch_dir.glob(glob_pat), key=lambda p: audit_mod.chapter_sort_key(p, cfg))
@@ -208,10 +213,12 @@ MỞ ĐẦU CHƯƠNG {ch_num + 1}:
     extra_blk = f"\n## GHI CHÚ BỔ SUNG\n{EXTRA_NOTES}\n" if EXTRA_NOTES else ""
     novelist_prompt = f"""Bạn là Tiểu Thuyết Gia Việt Nam đang **VIẾT MỚI HOÀN TOÀN TỪ ĐẦU** `{old_title_line}` của bộ 《{cfg['novelTitle']}》.
 
-- **MÙ BẢN CŨ 100%:** TUYỆT ĐỐI KHÔNG đọc `{src_path}`, Sổ Cái hay cẩm nang. Chỉ viết từ Fact Sheet bên dưới vào `{dest_path}` (`write_file`, `Overwrite=True`; KHÔNG cần viết `## Continuity Delta`).
-- **4 Nguyên tắc V3:** (1) Cấm mở đầu "Flycam AI"; (2) Quy tắc Danh Từ Trần (70% Bare Nouns); (3) Sống trong khẩu khí tiếng Việt của POV, biên độ câu rộng 25–38 chữ xen 3–7 chữ, giảm 70% `trái/phải` & la bàn thừa, không né gượng từ tự nhiên (`lạnh`, `khô`, `khẽ`); (4) Giữ trọn đất diễn trong khoảng `{target_range}`.
-- **Khóa sạch TTS & Canon:** Tiêu đề `{old_title_line}`; thoại `“...”` thuần Việt; 0 `*`, 0 `—`, 0 `/`, 0 `>`, 0 *"không chỉ… mà còn…"*; cấm Lore Loại 2 Quyển {vol}: {", ".join(f"`{t}`" for t in lore_terms[:35]) if lore_terms else "(không)"}.
+- **MÙ BẢN CŨ 100%:** TUYỆT ĐỐI KHÔNG đọc `{src_path}`, Sổ Cái hay cẩm nang. Chỉ viết từ Bản Lõi Nóng & Fact Sheet bên dưới vào `{dest_path}` (`write_file`, `Overwrite=True`; KHÔNG cần viết `## Continuity Delta`).
+- **Độ dài mục tiêu (giữ trọn đất diễn, không cắt cụt):** `{target_range}` · **Tiêu đề:** `{old_title_line}`
+- **Cấm rò rỉ Lore Loại 2 Quyển {vol}:** {", ".join(f"`{t}`" for t in lore_terms[:35]) if lore_terms else "(không)"}.
 {extra_blk}
+---
+{core_rules_body}
 ---
 {fact_sheet}
 """
