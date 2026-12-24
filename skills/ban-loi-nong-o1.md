@@ -13,14 +13,18 @@
 5. **Cấm giải thích hộ độc giả & Diệt bệnh giải phẫu GPS:**
    - Khi nhân vật thấy manh mối, dị tượng hay âm mưu, tả cảm giác vật lý và chừa **Khoảng trống kinh dị (*Negative Space*)** — cấm viết đoạn thuyết minh 100–200 chữ phân tích lại kế hoạch cho độc giả hiểu, cấm cấu trúc từ điển (*"X là…, vốn là…, loại… dùng để…"*).
    - Cắt 70% tả `trái/phải`, giải phẫu ngón tay/cẳng tay và la bàn 4–8 hướng thừa trong cận chiến — tả trọng lượng, tiếng va đập, đà trượt, cơn đau; chỉ giữ `trái/phải` khi quyết định sinh tử hoặc đặc điểm bất biến canon.
-6. **Thoại đời thực đúng tầng lớp & nhịp cảnh:** Mỗi nhân vật nói theo tuổi, nghề và lợi ích riêng; cấm thoại diễn văn luật sư, cấm triết lý châm ngôn "ngầu lòi" lặp khuôn, cấm vừa né đòn sinh tử vừa cà khịa dài (*Zero Marvel Banter*). Hạn chế từ nạng lặp khuôn (`nhịp / nửa nhịp`, `đáp khô / đáp phẳng`, `khựng`, `mắt khóa chặt`).
+6. **Thoại đời thực đúng tầng lớp & nhịp cảnh:** Mỗi nhân vật nói theo tuổi, nghề và lợi ích riêng; cấm thoại diễn văn luật sư, cấm triết lý châm ngôn "ngầu lòi" lặp khuôn, cấm vừa né đòn sinh tử vừa cà khịa dài (*Zero Marvel Banter*), cấm đọc to bậc sức mạnh/tên đồ địch hộ độc giả và cấm hô to tự lộ vị trí trong khói tối. Hạn chế từ nạng lặp khuôn (`nhịp / nửa nhịp`, `đáp khô / đáp phẳng`, `khựng`, `mắt khóa chặt`).
 
 ---
 
 ## 2. Khóa Canon, POV & Kịch Tính Thực Chiến
 
-- **Cách ly POV 100%:** Nhân vật chỉ biết điều mình trực tiếp thấy/suy luận được (tuyệt đối không đọc suy nghĩ người ngoài POV, không tả nét mặt/ánh mắt mà chính POV không nhìn thấy). Cảnh cắt song song (`300–600` chữ) tách bằng dòng trống + câu neo thời gian/không gian (cấm `* * *` hay `---`).
+- **Cách ly POV 100% & Đoán lệch có kiểm soát:** Nhân vật chỉ biết điều mình trực tiếp thấy/suy luận được (tuyệt đối không đọc suy nghĩ người ngoài POV, không tả nét mặt/ánh mắt mà chính POV không nhìn thấy). Cảnh cắt song song (`300–600` chữ) tách bằng dòng trống + câu neo thời gian/không gian (cấm `* * *` hay `---`); khi quay về Main, ưu tiên **đoán lệch có kiểm soát** thay vì đoán trúng phóc 100% động cơ ngầm quá sớm.
 - **Cấm hạ trí (*Zero Idiot-Ball*) & Trigger Đa Phe:** Đối thủ hành động tối ưu theo lợi ích; mọi mã Trigger `OPEN` ở `### 3B` hễ chạm điều kiện nổ **bắt buộc kích hoạt tạo ma sát/cái giá thật** (cấm tàng hình, cấm lối thoát phụ chưa gieo). Đồ quý phải giành trong xung đột (*Loot-In-Crossfire*); đấu chênh bậc phải có áp lực bậc trên (*Tier-Gap Dread*).
+- **Neo thứ bậc & Phân tầng biết chữ:** Lần đầu gặp chức danh/tổ chức mới, neo tự nhiên `1–3` câu cho rõ đứng trên ai, dưới ai, nắm quyền gì; dân tầng dưới mù chữ nhận công văn qua ấn triện và nghe người biết chữ đọc to.
+- **Chống lặp mô tả (*Scene Anchor · Skill 3 Tầng · Zoom-Out*):** Chỉ neo ánh sáng/sương/mùi **1 lần** khi mở cảnh (cấm lặp giữa cảnh); kỹ năng cốt lõi lần `1–2` tả đủ hình/âm & cái giá → lần `3–4` rút còn `1` nhịp `8–15` chữ bỏ cơ chế → lên bậc cao gọi trần `3–6` chữ; càng lên bậc trung–cao càng **lướt gọn tiền lẻ/vật tư nhỏ** dồn đất cho cốt truyện và phe phái.
+- **Chế tác trực quan (*Rule of 3*):** Lần đầu pha thuốc/chế đồ cốt lõi đi đủ `3` nhịp dễ thấy *(làm gì → tương tác/chọi nhau ra sao → sai thì hỏng ở đâu — cấm nhảy cóc "tự tan" lẫn báo cáo ốc vít)*; từ lần `2` trở đi nén `1–2` câu kết quả.
+- **Chống lộ dàn ý & Chống "Ông Thầy Vạn Năng":** Gặp người lạ tả khoảng tuổi tự nhiên (*trạc ngoài năm mươi*), cấm đọc tuổi lẻ hồ sơ hay khung số chính xác lấy từ dàn ý cho thứ chưa đo/thử thực địa; khóa sư phụ trong `1–2` chuyên môn hẹp, chứng minh bản lĩnh Main ngay ở thì hiện tại thay vì lặp hồi tưởng thầy dạy mẹo vặt.
 - **Đồ nào dùng mới nhắc & Thẻ ngoại hình tự nhiên:** Số dư tồn kho, vết thương cũ không dùng trong cảnh chỉ chốt ở `Continuity Delta` — cấm điểm danh đồ đạc đầu chương. Khi nhân vật mới lên hình, rải ngoại hình vào hành động thay vì đọc 1 câu hồ sơ nhân sự (*Anti-Stat-Block*).
 - **Điểm dừng cứng & Ngưỡng hỏi:** Dừng chính xác beat cuối bằng hành động/thoại/áp lực mới (cấm câu kết triết lý AI); không lấn chương sau, không bôi chữ (*Zero Padding*). Chỉ đặt `status="blocked"` hỏi tác giả khi gặp mâu thuẫn lớn làm gãy khung sườn World Bible.
 
