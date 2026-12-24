@@ -77,10 +77,10 @@ Skill điều phối quy trình viết truyện `O(1)` cho **Antigravity (`run_w
 
 ---
 
-## Chế Độ 2 — Sửa / Chuốt / Review Chương Cũ Hoặc Nhận Góp Ý Tác Giả
+## Chế Độ 2 — Sửa / Vá Chương Cũ (*Blind Fresh Rewrite V3*) Hoặc Nhận Góp Ý Tác Giả
 
-- **Rời làn nhanh:** Đọc `CLAUDE.md` trước khi làm (kích hoạt quy tắc *Nuôi Cẩm Nang Chung từ góp ý* nếu tác giả góp ý luật/văn phong).
-- Sau khi sửa chương cũ, chạy `tools/audit-novel-chapter.py --project <bo> --chapter <file>` và `tools/sync-novel-chapter.py --project <bo> --chapter <file> --audit-gate`.
+- **Vá chương cũ lộ nặng mùi AI (khuyến nghị):** Gọi `run_workflow` với `rewrite_chapter_workflow.py` (`chapter_num` hoặc `chapters: [2, 3, 4, 5]`, mặc định `dry_run: true` lưu vào `chuong/_thu-nghiem/` để recheck trước). Quy trình 4 pha: Trích Fact Sheet + 5 đoạn đầu `Ch. N+1` (`flash`) → Viết mới mù bản cũ theo 4 nguyên tắc V3 (`inherit`) → *Canon Diff Gate* (`inherit`) → Ghép Delta & 14 cổng audit.
+- **Sửa nhẹ thủ công hoặc góp ý luật:** Đọc `CLAUDE.md` trước khi làm; sau khi sửa chạy `tools/audit-novel-chapter.py --project <bo> --chapter <file>` và `tools/sync-novel-chapter.py --project <bo> --chapter <file> --audit-gate`.
 
 ---
 

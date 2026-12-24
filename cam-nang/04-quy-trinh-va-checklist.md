@@ -69,7 +69,7 @@ Gói **Surgical Context Pack** tự động trích đủ toàn bộ mảnh cần
 - lọc phẫu thuật đúng **3–5 nhân vật xuất hiện trong beat** từ Bảng 1 Sổ Cái + Bản đồ không gian + Bảng 4 Sổ Phục Bút + Bảng 6 Watchlist;
 - trích đúng **Voice Sample + khóa xưng hô** của các nhân vật đó từ `story-bible.md` (có guard tự cảnh báo Lore Loại 2) + ràng buộc `novel-audit.config.json` + callback tự động từ `luu-tru/` (theo cả số chương lẫn tên NPC lưu trữ).
 
-Kết hợp với bản luật viết gọn [Bản lõi nóng O(1)](../skills/ban-loi-nong-o1.md) (~2,4K token, đã gồm Bước 3.5, nén cuối Hồi và Bước 5) → tổng ngữ cảnh giữ ổn định **~12K token** dù truyện dài hàng nghìn chương *(giảm ~90% so với đọc full file)*. Trên Antigravity, toàn bộ Bước 1–4 + Mục C được tự động hóa bằng 1 lệnh `run_workflow` đa model (`inherit` viết chương & phản biện Logic + `flash` phản biện Craft & ghi Sổ Cái + Python 0-token đồng bộ).
+Kết hợp với bản luật viết gọn [Bản lõi nóng O(1)](../skills/ban-loi-nong-o1.md) (~1,5–2K token dương tính V3) và `--context-pack` chế độ Slim mặc định (tự nén lịch sử tích lũy dài trong Sổ Cái) → tổng ngữ cảnh giữ sạch **~8–12K token** dù truyện dài hàng nghìn chương *(giải phóng băng thông suy nghĩ cho nhà văn thay vì ngộp 30K+ token sổ sách)*. Trên Antigravity, toàn bộ Bước 1–4 + Mục C được tự động hóa bằng `run_workflow` đa model (`inherit` viết kèm *Sổ Tay Cảnh* & phản biện Logic/Humanizer + `flash` phản biện Craft & ghi Sổ Cái + Python 0-token đồng bộ).
 
 ### Bước 2 — Phân cảnh & viết nháp
 
@@ -134,13 +134,15 @@ chuong/qX-cNN.md  (đã có Continuity Delta)
 
 Kiểm đồng bộ riêng lẻ (nếu cần): `py -3 tools/audit-novel-chapter.py --project <bo> --sync-check`.
 
-### C.2. Kỷ luật biên tập hàng loạt chương cũ (*Edit-Safety*)
+### C.2. Kỷ luật biên tập & viết lại chương cũ (*Edit-Safety & Blind Fresh Rewrite V3*)
 
-Khi rà soát hoặc chỉnh sửa hàng loạt chương đã viết (không đi qua `--context-pack`):
+Khi sửa chương cũ đã viết, phân biệt rõ 2 chế độ:
 
-1. **Nạp lại luật riêng của bộ trước khi đụng file:** bắt buộc đọc `story-bible.md` (lịch, xưng hô, đơn vị đo, giọng văn), mục *Ghi đè luật chung* trong `thiet-lap-co-ban.md` và `novel-audit.config.json` — tuyệt đối không tự ý ghi đè quy ước riêng của bộ (vd: quy tắc tên tháng dân gian kèm chú thích hay bảng xưng hô khóa cứng).
-2. **Sửa phẫu thuật, giữ nguyên xương sống:** không cắt mất cảnh áp lực/không khí đắt giá, không độn chữ hoặc nhét thoại xã giao/cà khịa giữa trận khi sửa lỗi lặp từ hay nhịp điệu.
-3. **Đọc soát `git diff` từng dòng trước khi chốt:** kiểm lỗi lặp từ trong cùng vế câu, lệch đại từ nhân vật và sự toàn vẹn dấu câu; kiểm thêm **độ biến thiên câu ngắn/dài** (chống bị công cụ biên tập ngoài làm phẳng nhịp), mật độ motif bão hòa (`crutchCaps`) và trần chữ khung Lời dẫn/Hậu kiểm (nếu là bộ Tuyển tập); sau đó đồng bộ tất cả chương đã sửa (`--no-outline --no-log --skip-build`), chạy lại chương mới nhất để tái dựng Dashboard (nếu có) và kiểm định `--all` sạch lỗi.
+- **Chế độ 1 — Sửa phẫu thuật nhẹ** (chương vốn đã sạch giọng, chỉ sửa chính tả/canon nhỏ): nạp lại `story-bible.md` + `novel-audit.config.json`, chỉ sửa đúng điểm lỗi, giữ nguyên xương sống và rà `git diff`.
+- **Chế độ 2 — Viết mới "mù bản cũ" (*Blind Fresh Rewrite V3*)** khi chương cũ lộ nặng mùi AI (bố cục flycam, nhồi tính từ đồ vật, định nghĩa kiểu từ điển, lặp `—` / `trái–phải` / giọng báo cáo) — vì đọc bản AI cũ rồi chuốt lại thường chỉ ra "AI nhẹ" do dính nguyên khung câu cũ:
+  1. **Pha A (Trích bảng dữ kiện — `flash`):** Đọc chương `N` gốc + **5 đoạn đầu chương `N+1`** để rút gọn thành **Blind Fact & Beat Sheet** chứa 100% neo canon (con số tồn kho, thương tích, cảnh hay/thoại đắt cần giữ nguyên linh hồn, khái niệm Loại 1 bắt buộc xuất hiện, tư thế/địa điểm kết chương khớp mở đầu `Ch. N+1`).
+  2. **Pha B (Viết mới hoàn toàn — `inherit`, MÙ BẢN CŨ):** Nhà văn **TUYỆT ĐỐI KHÔNG đọc file `Ch. N` gốc**, chỉ viết mới từ Fact Sheet + [Bản lõi nóng O(1)](../skills/ban-loi-nong-o1.md) (áp dụng Danh từ trần, không mở flycam, giữ trọn đất diễn không cắt cụt cảnh hay).
+  3. **Pha C (*Canon Diff Gate* + 14 cổng):** Đối chiếu bản mới với `Continuity Delta` gốc + 5 đoạn đầu `Ch. N+1` để chặn mọi tiểu tiết AI tự bịa lệch canon, giữ nguyên khối `Continuity Delta`, chạy `audit-novel-chapter.py --chapter ...` sạch 0 lỗi cứng rồi mới áp bản chính thức (mặc định `dry_run=true` vào `chuong/_thu-nghiem/` để tác giả recheck từng cụm 3–5 chương) và đồng bộ qua `sync-novel-chapter.py --no-outline --audit-gate`.
 
 ---
 

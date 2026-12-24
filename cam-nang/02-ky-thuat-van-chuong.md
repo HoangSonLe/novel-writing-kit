@@ -104,6 +104,15 @@ Các ngưỡng dưới đây nằm trong khóa `style` của config (preset `dar
 | **Lời thoại** | Thời gian tương đối và tên biến cố: "đêm nay", "hai hôm nữa", "trận dưới cống", "đêm bão sập cổng". Chỉ miễn trừ khi đọc công văn, biên bản hoặc gọi tên đại lễ. | `maxDialogueCalendarDates = 0` |
 | **Văn kể & mở cảnh** | Ánh sáng, thời tiết, tiếng chuông, nhịp sinh hoạt, mức cạn lương thực | `maxTimestampOpeners ≤ 1`, `maxExactMinuteClocks ≤ 1`, `maxBodyCalendarDates ≤ 1` |
 
+### 3.4. Chống "Mùi AI Cấu Trúc" — 4 Nguyên Tắc Dương Tính (V3)
+
+Chỉ cấm từ khóa bề mặt (`một cách`, `—`, `không chỉ… mà còn…`) không đủ xóa mùi AI; ngược lại, nhồi quá nhiều luật cấm vào prompt (*Rule Bloat*) còn làm AI co về giọng báo cáo khô cứng. Bốn nguyên tắc dương tính sau đánh trực tiếp vào cấu trúc câu và tư duy viết:
+
+1. **Quy tắc Danh Từ Trần (*70% Bare Nouns*):** Không trang điểm mọi đồ vật bằng chuỗi 4 lớp *chất liệu + màu sắc + trạng thái + vế lý lịch* (vd *"chiếc hộp thiếc sơn đen lót vải nỉ xám"*, *"cuốn sổ bìa da nâu sẫm sờn gáy"*). Gọi thẳng `cái hộp thiếc`, `quyển sổ`, `cái bàn`, `khẩu súng` ở phần lớn câu; chỉ phóng cận cảnh **1 chi tiết thật sự mang cảm xúc hoặc ký ức** trong mỗi đoạn.
+2. **Cấm mở đầu kiểu "Flycam AI" (*Anti-Drone-Opener*):** Không mở cảnh bằng đường lia máy quay từ *trời mưa/mây → mái nhà → bậu cửa sổ → lia vào trong phòng thấy nhân vật ngồi dưới đèn*. Mở thẳng từ đôi tay, mùi vị, ma sát, thoại hoặc dòng suy nghĩ bên trong POV.
+3. **Diệt bệnh giải phẫu GPS & Cấm né từ thông dụng gượng gạo:** Trong hành động/sinh hoạt, bỏ 70% định hướng `trái/phải`, mô tả vụn từng đốt ngón tay và la bàn 4–8 hướng thừa (chỉ giữ khi liên quan sống còn hoặc đặc điểm bất biến canon). Ngược lại, **không né gượng các từ tiếng Việt tự nhiên** (`nước lạnh`, `bánh khô`, `dặn khẽ`) bằng từ đồng nghĩa sượng chỉ để ép bảng đếm về `0`.
+4. **Sống bên trong khẩu khí tiếng Việt của POV & Tôn trọng trí thông minh độc giả:** Viết bằng nhịp thở tiếng Việt thật (giữ biên độ dài–ngắn rộng, không băm toàn chương thành câu ngắn 12 chữ cụt hơi; tránh lặp kiểu mở đầu câu bằng vế trạng ngữ *"Chưa kịp…", "Đúng nhịp đó…"*). Cấm viết nguyên đoạn thuyết minh phân tích âm mưu hay câu định nghĩa kiểu từ điển (*"X là…, loại… dùng để…"*); cấm thoại kiểu diễn văn luật sư hay châm ngôn ngầu lòi đồng phục giữa các tầng lớp.
+
 ---
 
 ## 4. Kỹ thuật văn — bản đồ tra nhanh

@@ -673,7 +673,7 @@ def audit_chapter(
                     f"[G8 · Lặp chữ? · L{line_no}] '{m.group(0)}' trong: {line[max(0, m.start()-20):m.end()+20].strip()}"
                 )
 
-    # --- GATE 9: Immutable Character Traits & TTS Homophone Guards ---
+    # --- GATE 9: Immutable Character Traits, Knowledge Isolation & TTS Homophone Guards ---
     for line_no, line in enumerate(body_lines, start=2):
         for tr in cfg.get("immutableTraits", []):
             if re.search(tr["characterRegex"], line):
@@ -681,6 +681,20 @@ def audit_chapter(
                 if m_bad:
                     errors.append(
                         f"[G9 · Bất biến ngoại hình · L{line_no}] {tr['character']} khớp '{m_bad.group(0)}' — {tr['reason']}"
+                    )
+        for kg in cfg.get("knowledgeGuards", []):
+            cmin = int(kg.get("chapterMin", 1))
+            cmax = int(kg.get("chapterMax", 999999))
+            if not (cmin <= ch_num <= cmax):
+                continue
+            excl = kg.get("excludeLineRegex", "")
+            if excl and re.search(excl, line):
+                continue
+            if re.search(kg["contextRegex"], line):
+                m_forb = re.search(kg["forbiddenRegex"], line)
+                if m_forb:
+                    errors.append(
+                        f"[G9 · Cách ly tri thức ({kg['label']}) · L{line_no}] Lọt '{m_forb.group(0)}' — {kg.get('reason', '')}"
                     )
 
     for hp in cfg.get("homophonePairs", []):
@@ -1094,6 +1108,59 @@ def run_outline_audit(project_dir: Path, cfg: dict[str, Any]) -> tuple[list[str]
                 if m_dt:
                     errors.append(f"[G14 · Dàn khung {fp.name}:L{line_no}] Ngày bất hợp lệ lịch {max_day} ngày '{m_dt.group(0)}'")
 
+    # Cross-volume throwaway NPC name collision check (0-token)
+    if oa_cfg.get("checkCrossVolumeNameCollisions", True):
+        ch_dir = project_dir / cfg["paths"].get("chaptersDir", "chuong")
+        ch_glob = cfg["paths"].get("chapterGlob", "q*-c*.md")
+        if ch_dir.is_dir():
+            vn_ascii_stop = {
+                "Trong", "Ngay", "Theo", "Quay", "Quanh", "Thanh", "Thay", "Than", "Thang",
+                "Then", "Trang", "Tranh", "Trao", "Treo", "Song", "Sang", "Gian", "Giao",
+                "Hoang", "Khung", "Khuya", "Khoan", "Khoang", "Khoen", "Kinh", "Long",
+                "Mang", "Manh", "Mong", "Ngang", "Nghe", "Phong", "Quai", "Quan", "Quen",
+                "Ranh", "Xanh", "Xoay", "Xong", "Canh", "Chia", "Choang", "Chui", "Keng",
+                "Anti", "Zero", "Hard", "Soft", "Lock", "Gate", "Mode", "Time", "Craft",
+                "Note", "Step", "Free", "Open", "Closed", "Scale", "Level", "Pull", "Cast",
+                "Boss", "Main", "Side", "Dark", "Gray", "Grey", "Cold", "Warm", "True",
+                "False", "Line", "Code", "File", "Sync", "Check", "Rule", "Rules", "Audit",
+                "Delta", "Focus", "Phase", "Stage", "Beats", "Arcs", "Lore", "World",
+                "Bible", "Story", "Canon", "Style", "Dials", "Voice", "Clock", "Cross",
+                "Minor", "Major", "Title", "Scene", "Point", "Angle", "Frame", "Twist",
+                "Quest", "Token", "Budget", "Ratio", "Limit", "Guard", "Trigger", "Chekhov",
+                "Cthulhu", "Peaky", "Blinders", "Arcane", "Marvel", "Truman", "Show",
+                "Friction", "Chaos", "Grounding", "Visual", "Only", "Inline", "Zoom",
+                "Milestone", "Interlude", "Cameo", "Combat", "Active", "Counter",
+                "Scheming", "Administrative", "Maintenance", "Screen", "Treadmill",
+                "Prophetic", "Legacy", "Schrodinger", "Artifact", "Exposition", "Padding",
+            }
+            known_returning = set(oa_cfg.get("knownReturningNames", []))
+            vol_name_counts: dict[int, Counter[str]] = {}
+            for cp in sorted(ch_dir.glob(ch_glob)):
+                v = detect_volume(cp.name, cfg)
+                cbody = cp.read_text(encoding="utf-8").split("## Continuity Delta")[0]
+                cnt = vol_name_counts.setdefault(v, Counter())
+                for tok in re.findall(r"\b([A-Z][a-z]{3,14})\b", cbody):
+                    if tok not in vn_ascii_stop:
+                        cnt[tok] += 1
+            for fp in outline_files:
+                m_ov = re.search(r"q(\d+)-", fp.name.lower())
+                if not m_ov:
+                    continue
+                ov = int(m_ov.group(1))
+                if ov <= 1:
+                    continue
+                otext = fp.read_text(encoding="utf-8")
+                outline_names = {
+                    tok for tok in re.findall(r"\b([A-Z][a-z]{3,14})\b", otext)
+                    if tok not in vn_ascii_stop and tok not in known_returning
+                }
+                for nm in sorted(outline_names):
+                    for pv, pcnt in vol_name_counts.items():
+                        if pv < ov and 1 <= pcnt.get(nm, 0) <= 2:
+                            warnings.append(
+                                f"[G14 · Trùng tên NPC xuyên Quyển? ({fp.name})] Tên '{nm}' trong dàn khung Q{ov} từng xuất hiện thoáng qua ({pcnt[nm]} lần) ở Q{pv} — kiểm tra tránh trùng tên NPC quần chúng!"
+                            )
+
     return errors, warnings, len(outline_files)
 
 
@@ -1309,14 +1376,130 @@ def _extract_archive_callbacks(
     return snippets
 
 
+def _trim_keep_tail(text: str, max_chars: int, keep_head: int = 90) -> str:
+    """Nén chuỗi dài kiểu lịch sử tích lũy: giữ đầu (tên/đặc điểm cố định) + đuôi (trạng thái mới nhất)."""
+    s = text.strip()
+    if len(s) <= max_chars:
+        return s
+    head_len = min(keep_head, max(40, max_chars // 3))
+    tail_len = max(60, max_chars - head_len - 5)
+    return f"{s[:head_len].rstrip()} [...] {s[-tail_len:].lstrip()}"
+
+
+def _compact_md_table(
+    sec: str,
+    max_cell_chars: int = 220,
+    last_col_max: int = 320,
+    drop_closed_rows: bool = False,
+) -> str:
+    """Nén các ô bảng Markdown quá dài trong Sổ Cái mà vẫn giữ 100% tên, đặc điểm gốc và trạng thái cuối."""
+    out_lines: list[str] = []
+    for ln in sec.splitlines():
+        if not ln.startswith("|"):
+            out_lines.append(ln)
+            continue
+        cells = [c.strip() for c in ln.strip("|").split("|")]
+        if all(re.match(r"^:?-{1,}:?$", c) for c in cells):
+            out_lines.append(ln)
+            continue
+        if any(h in cells[0].lower() for h in ("#", "tên", "nhân vật", "hạng mục", "giao kèo", "mã", "chương", "khái niệm")):
+            out_lines.append(ln)
+            continue
+        if drop_closed_rows and re.search(r"\bCLOSED\b|ĐÃ\s*ĐÓNG", ln, flags=re.I):
+            continue
+        new_cells: list[str] = []
+        last_idx = len(cells) - 1
+        for idx, c in enumerate(cells):
+            if idx == last_idx:
+                new_cells.append(_trim_keep_tail(c, last_col_max, keep_head=80))
+            elif idx <= 1:
+                new_cells.append(_trim_keep_tail(c, min(180, max_cell_chars), keep_head=120))
+            else:
+                new_cells.append(_trim_keep_tail(c, max_cell_chars, keep_head=90))
+        out_lines.append("| " + " | ".join(new_cells) + " |")
+    return "\n".join(out_lines)
+
+
+def _compact_bullets_block(sec: str, max_line_chars: int = 300, max_total_chars: int = 2800) -> str:
+    """Nén khối danh sách dài (Kỷ luật đầu Hồi, Watchlist) theo ngân sách ký tự."""
+    out_lines: list[str] = []
+    used = 0
+    for ln in sec.splitlines():
+        s = ln.rstrip()
+        if not s:
+            out_lines.append("")
+            continue
+        if s.startswith("#"):
+            out_lines.append(s)
+            used += len(s)
+            continue
+        compacted = _trim_keep_tail(s, max_line_chars, keep_head=min(180, max_line_chars - 80)) if len(s) > max_line_chars else s
+        if used + len(compacted) > max_total_chars and out_lines:
+            out_lines.append("*(…đã nén bớt chi tiết lịch sử để giữ ngữ cảnh mỏng O(1); xem bản đầy đủ bằng `--full-pack`.)*")
+            break
+        out_lines.append(compacted)
+        used += len(compacted)
+    return "\n".join(out_lines)
+
+
+def _compact_prev_delta(delta: str, max_total_chars: int = 2400) -> str:
+    """Nén Continuity Delta chương trước: luôn giữ đủ Thời gian, Kiểm toán Trigger và Điểm dừng."""
+    if len(delta) <= max_total_chars:
+        return delta
+    out_lines: list[str] = []
+    used = 0
+    for ln in delta.splitlines():
+        s = ln.rstrip()
+        if not s:
+            continue
+        is_key = bool(re.search(r"(?i)thời gian|kiểm toán trigger|điểm dừng", s))
+        cap = 550 if is_key else 260
+        compacted = _trim_keep_tail(s, cap, keep_head=140) if len(s) > cap else s
+        if not is_key and used + len(compacted) > max_total_chars:
+            continue
+        out_lines.append(compacted)
+        used += len(compacted)
+    return "\n".join(out_lines)
+
+
+def _compact_lore_tracker(sec: str) -> str:
+    """Nén Bảng 5 Reader-Facing Lore Tracker thành 1 danh sách gọn các khái niệm đã giới thiệu (✅)."""
+    introduced: list[str] = []
+    pending: list[str] = []
+    for ln in sec.splitlines():
+        if not ln.startswith("|"):
+            continue
+        cells = [c.strip() for c in ln.strip("|").split("|")]
+        if len(cells) < 2 or all(re.match(r"^:?-{1,}:?$", c) for c in cells):
+            continue
+        if any(h in cells[0].lower() for h in ("#", "khái niệm", "thuật ngữ", "hạng mục")):
+            continue
+        name = re.sub(r"[*`]", "", cells[1] if len(cells) >= 3 and re.match(r"^\*?\*?\d+\*?\*?$", cells[0]) else cells[0]).strip()
+        if not name:
+            continue
+        if "✅" in ln:
+            introduced.append(name)
+        else:
+            pending.append(name)
+    if not introduced and not pending:
+        return _compact_md_table(sec, max_cell_chars=140, last_col_max=160)
+    res = ["### VI. Bảng 5 — Khái Niệm Đã Giới Thiệu (One-Time Exposition)"]
+    if introduced:
+        res.append("- **Đã giới thiệu (`✅` — chỉ gọi tên, CẤM định nghĩa lại):** " + "; ".join(introduced) + ".")
+    if pending:
+        res.append("- **Chưa mở trên trang:** " + "; ".join(pending[:15]) + ".")
+    return "\n".join(res)
+
+
 def build_context_pack_data(
     project_dir: Path,
     cfg: dict[str, Any],
     all_disk_chapters: list[Path],
     target_num: int | None = None,
     tail_words: int = 320,
+    slim: bool = True,
 ) -> dict[str, Any]:
-    """Xây gói Ngữ Cảnh Phẫu Thuật O(1) đầy đủ (0 LLM token) sẵn sàng cho Writer Agent."""
+    """Xây gói Ngữ Cảnh Phẫu Thuật O(1) (mặc định chế độ Slim V3; bật `slim=False` cho full dump)."""
     lines: list[str] = []
     lines.append(f"# O(1) SURGICAL CONTEXT PACK — {cfg['novelTitle']} (0-Token Pre-Write Brief)")
     lines.append("")
@@ -1355,8 +1538,10 @@ def build_context_pack_data(
             lines.append("")
             lines.append("### Kỷ luật khóa cứng của Hồi đang mở")
             # Bỏ dòng H1 đầu tiên để tránh trùng tiêu đề
-            arc_body = [ln for ln in arc_header_rules.splitlines() if not ln.startswith("# ")]
-            lines.extend(arc_body)
+            arc_body_text = "\n".join(ln for ln in arc_header_rules.splitlines() if not ln.startswith("# "))
+            if slim:
+                arc_body_text = _compact_bullets_block(arc_body_text, max_line_chars=260, max_total_chars=1800)
+            lines.append(arc_body_text)
     else:
         lines.append(f"*(Không tìm thấy beat Chương {next_num} trong `dan-khung-*.md` — dùng dàn ý người dùng cung cấp.)*")
     lines.append("")
@@ -1383,7 +1568,7 @@ def build_context_pack_data(
         lines.append(tail_snippet)
         lines.append("")
         lines.append("### Continuity Delta cuối chương")
-        lines.append(prev_delta_text or "(chưa có)")
+        lines.append((_compact_prev_delta(prev_delta_text) if slim else prev_delta_text) or "(chưa có)")
         lines.append("")
 
     # Văn bản đối chiếu để lọc phẫu thuật nhân vật: ưu tiên beat + POV chương sắp viết
@@ -1402,17 +1587,21 @@ def build_context_pack_data(
         lines.append(f"## 3. Ảnh chụp Sổ Cái Nóng (`{ledger_name}` · {len(l_lines)}/{max_l} dòng)")
         lines.append("")
 
-        for h_re in [
-            r"^###\s+2\.\s+Sổ Tồn Kho",
-            r"^###\s+3\.\s+Sổ Giao Kèo",
+        for h_re, drop_c in [
+            (r"^###\s+2\.\s+Sổ Tồn Kho", False),
+            (r"^###\s+3\.\s+Sổ Giao Kèo", True),
         ]:
             sec = _extract_md_section(l_lines, h_re)
             if sec:
+                if slim:
+                    sec = _compact_md_table(sec, max_cell_chars=170, last_col_max=250, drop_closed_rows=drop_c)
                 lines.append(sec)
                 lines.append("")
 
         trig_sec, active_triggers = _extract_active_triggers(l_lines)
         if active_triggers and trig_sec:
+            if slim:
+                trig_sec = _compact_md_table(trig_sec, max_cell_chars=260, last_col_max=260, drop_closed_rows=True)
             lines.append(trig_sec)
             code_list = ", ".join(f"`{t['code']}`" for t in active_triggers)
             lines.append(
@@ -1437,6 +1626,8 @@ def build_context_pack_data(
                 block = bullet_rows[-3:]
             if block:
                 lines.append(f"### 3 mốc Timeline gần nhất ({tl_lines[0].lstrip('#').strip()[:80]})")
+                if slim:
+                    block = [_trim_keep_tail(b, 360, keep_head=120) if not b.startswith("| :") else b for b in block]
                 lines.extend(block)
                 lines.append("")
 
@@ -1483,7 +1674,10 @@ def build_context_pack_data(
             _flush_sub()
             if selected_tables:
                 lines.append(f"### Nhân vật xuất hiện trong Chương {next_num} (Lọc phẫu thuật từ Bảng 1)")
-                lines.extend(selected_tables)
+                tbl_text = "\n".join(selected_tables)
+                if slim:
+                    tbl_text = _compact_md_table(tbl_text, max_cell_chars=180, last_col_max=280)
+                lines.append(tbl_text)
 
         # Bản đồ không gian (nếu gọn < 35 dòng)
         map_sec = _extract_md_section(l_lines, r"^##\s+IV\.\s+Bảng\s+3", stop_re=r"^---\s*$|^##\s+V\.")
@@ -1494,20 +1688,29 @@ def build_context_pack_data(
         # Sổ Phục Bút & Khẩu Súng Chekhov (Bảng 4 — giữ tầm nhìn đường dài chống rớt phục bút)
         fs_sec = _extract_md_section(l_lines, r"^##\s+V\.\s+Bảng\s+4", stop_re=r"^---\s*$|^##\s+VI\.")
         if fs_sec and len(fs_sec.splitlines()) <= 30:
-            lines.append(re.sub(r"^##\s+", "### ", fs_sec, count=1))
+            fs_sec = re.sub(r"^##\s+", "### ", fs_sec, count=1)
+            if slim:
+                fs_sec = _compact_md_table(fs_sec, max_cell_chars=130, last_col_max=200, drop_closed_rows=True)
+            lines.append(fs_sec)
             lines.append("")
 
         # Bảng 5 Reader-Facing Lore Tracker (chống định nghĩa lại khái niệm Loại 1 đã giới thiệu)
         lore_tracker_sec = _extract_md_section(l_lines, r"^##\s+VI\.\s+Bảng\s+5", stop_re=r"^---\s*$|^##\s+VII\.")
         if lore_tracker_sec and len(lore_tracker_sec.splitlines()) <= 25:
-            lines.append(re.sub(r"^##\s+", "### ", lore_tracker_sec, count=1))
-            lines.append("> ⚠️ **One-Time Exposition:** Mọi khái niệm đã đánh dấu `✅` ở bảng trên đã được giải thích ở các chương trước — **chỉ gọi tên và dùng, CẤM đứng lại định nghĩa lại**.")
+            if slim:
+                lines.append(_compact_lore_tracker(lore_tracker_sec))
+            else:
+                lines.append(re.sub(r"^##\s+", "### ", lore_tracker_sec, count=1))
+                lines.append("> ⚠️ **One-Time Exposition:** Mọi khái niệm đã đánh dấu `✅` ở bảng trên đã được giải thích ở các chương trước — **chỉ gọi tên và dùng, CẤM đứng lại định nghĩa lại**.")
             lines.append("")
 
         # Bảng 6 Continuity Watchlist
         wl_sec = _extract_md_section(l_lines, r"^##\s+.*(?:Bảng\s+6|Watchlist)", stop_re=r"^---\s*$|^##\s+")
         if wl_sec:
-            lines.append(re.sub(r"^##\s+", "### ", wl_sec, count=1))
+            wl_sec = re.sub(r"^##\s+", "### ", wl_sec, count=1)
+            if slim:
+                wl_sec = _compact_bullets_block(wl_sec, max_line_chars=260, max_total_chars=2600)
+            lines.append(wl_sec)
             lines.append("")
 
     # Danh sách thuật ngữ khóa theo Quyển (dùng chung cho guard Voice Sample + Mục 5)
@@ -1610,9 +1813,9 @@ def build_context_pack_data(
         lines.append("## 7. Dòng Trạng Thái Dashboard Hiện Tại (viết lại qua `sync-novel-chapter.py --meta-json` sau khi viết)")
         lines.append("")
         if cur_giai_doan:
-            lines.append(f"- **giaiDoan:** {cur_giai_doan}")
+            lines.append(f"- **giaiDoan:** {_trim_keep_tail(cur_giai_doan, 420, keep_head=220) if slim else cur_giai_doan}")
         if cur_moc:
-            lines.append(f"- **mocNienBieu:** {cur_moc}")
+            lines.append(f"- **mocNienBieu:** {_trim_keep_tail(cur_moc, 300, keep_head=140) if slim else cur_moc}")
         lines.append(
             "- Chương mới: viết lại `giaiDoan` (khoảng Ch., Chặng/Hồi, câu tóm tắt) giữ đúng văn phong trên; "
             "bộ đếm `Tổng N chương · X chữ` script tự đếm lại."
@@ -1655,10 +1858,11 @@ def build_context_pack(
     all_disk_chapters: list[Path],
     target_num: int | None = None,
     tail_words: int = 320,
+    slim: bool = True,
 ) -> str:
     """Xuất gói Ngữ Cảnh Nóng O(1) (0 LLM token) sẵn sàng nạp trước khi viết chương mới."""
     return build_context_pack_data(
-        project_dir, cfg, all_disk_chapters, target_num=target_num, tail_words=tail_words
+        project_dir, cfg, all_disk_chapters, target_num=target_num, tail_words=tail_words, slim=slim
     )["briefMarkdown"]
 
 
@@ -1699,6 +1903,7 @@ def main() -> int:
     parser.add_argument("--check-triggers", action="store_true", help="Bắt buộc kiểm G13 Trigger Đa Phe kể cả trên chương đã đồng bộ")
     parser.add_argument("--next-chapter", type=int, default=None, help="Chỉ định số chương sắp viết cho --context-pack (mặc định: chương mới nhất + 1)")
     parser.add_argument("--tail-words", type=int, default=320, help="Số chữ đuôi chương N-1 trích vào --context-pack (mặc định: 320)")
+    parser.add_argument("--full-pack", action="store_true", help="Xuất --context-pack bản đầy đủ chưa nén (mặc định bật chế độ Slim V3)")
     parser.add_argument("--stats", action="store_true", help="In thêm bảng thống kê nhịp văn, thoại & nạng từ")
     parser.add_argument("--json", dest="as_json", action="store_true", help="Xuất kết quả dạng JSON chuẩn")
     args = parser.parse_args()
@@ -1793,7 +1998,7 @@ def main() -> int:
     # Mode: --context-pack
     if args.context_pack:
         pack_data = build_context_pack_data(
-            proj_dir, cfg, all_ch, target_num=args.next_chapter, tail_words=args.tail_words
+            proj_dir, cfg, all_ch, target_num=args.next_chapter, tail_words=args.tail_words, slim=not args.full_pack
         )
         if args.as_json:
             print(json.dumps(pack_data, ensure_ascii=False, indent=2))
