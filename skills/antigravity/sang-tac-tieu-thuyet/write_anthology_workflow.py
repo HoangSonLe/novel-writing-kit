@@ -1151,7 +1151,7 @@ CHỈ trả về `passed: true` khi thực sự sạch lỗi đáng kể ở 4 t
 
     critic_jobs = [
         ("logic", f"Anthology Critic-Logic · Ch.{ch_num}", "inherit", logic_prompt),
-        ("craft", f"Anthology Critic-Craft · Ch.{ch_num}", "flash", craft_prompt),
+        ("craft", f"Anthology Critic-Craft · Ch.{ch_num}", "inherit", craft_prompt),
     ]
     logic_res, craft_res = await parallel(
         critic_jobs,
@@ -1163,7 +1163,7 @@ CHỈ trả về `passed: true` khi thực sự sạch lỗi đáng kể ở 4 t
     log(
         f"Phản biện Anthology song song Ch.{ch_num}: "
         f"Logic(inherit) passed={logic_res.get('passed')} ({len(logic_issues)} lỗi) · "
-        f"Craft(flash) passed={craft_res.get('passed')} ({len(craft_issues)} lỗi)"
+        f"Craft(inherit) passed={craft_res.get('passed')} ({len(craft_issues)} lỗi)"
     )
 
     audit_block = format_audit_for_fix(audit_info, fix_warnings)
@@ -1252,7 +1252,7 @@ async def reconcile_serial_merge_gates(
     max_reconcile_rounds: int = 2,
 ) -> dict:
     """Strict full 14-gate sequential check right before Clerk+Sync in Serial-Merge.
-    Auto-reconciles any cross-dossier G10/G11 Continuity Delta discrepancy using a lightweight flash agent.
+    Auto-reconciles any cross-dossier G10/G11 Continuity Delta discrepancy using `inherit`.
     """
     ch_num = item["ch_num"]
     ch_fname = item["ch_fname"]
@@ -1289,7 +1289,7 @@ Hãy đọc đúng đoạn cuối (`## Continuity Delta`) hoặc dòng liên qua
             prompt=reconcile_prompt,
             schema=RECONCILE_SCHEMA,
             role=f"Serial-Merge Reconciler · Ch.{ch_num}",
-            model="flash",
+            model="inherit",
         )
         log(f"Reconciler Ch.{ch_num} vòng {attempt + 1}: {rec.get('note', '')}")
 
@@ -1309,7 +1309,7 @@ async def sync_anthology_phase3(
     summary: str,
     skip_build: bool,
 ) -> dict:
-    """Phase 3: Anthology Clerk (flash) updates Sổ Cái Lưu Trữ + 0-token sync-novel-chapter.py."""
+    """Phase 3: Anthology Clerk (inherit) updates Sổ Cái Lưu Trữ + 0-token sync-novel-chapter.py."""
     chapter_text = ch_abs_path.read_text(encoding="utf-8")
     delta_block = extract_delta_block(chapter_text)
     pack_sec3 = extract_h2_section(pack_fresh, 3)
@@ -1354,7 +1354,7 @@ async def sync_anthology_phase3(
         prompt=clerk_prompt,
         schema=CLERK_SCHEMA,
         role=f"Anthology Clerk · Ch.{ch_num}",
-        model="flash",
+        model="inherit",
     )
 
     meta_payload: dict = {

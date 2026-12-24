@@ -9,11 +9,11 @@ Kiến trúc Vùng Xanh — Tăng tốc ~35–45%, GIỮ NGUYÊN 100% chất lư
       • Chạy song song (`parallel`):
           - `Critic-Logic` (model="inherit" — GIỮ NGUYÊN model mạnh): soi POV/Tri thức (P0),
             Hình học/Thời gian/Zero Freeze-Time (P0), Số học tồn kho (P0), Zero Idiot-Ball & Delta.
-          - `Critic-Craft` (model="flash"): soi từ hiện đại lạc thời đại, thoại/xưng hô/ngoại hình,
+          - `Critic-Craft` (model="inherit" — 0 flash): soi từ hiện đại lạc thời đại, thoại/xưng hô/ngoại hình,
             độ dài, One-Time Exposition, Anti-Stat-Block & điểm dừng cứng.
       • Gom toàn bộ lỗi (14 cổng + Local Lint + Critic-Logic + Critic-Craft) vào ĐÚNG 1 lượt sửa
         duy nhất của chính Writer, sau đó hậu kiểm 0-token 14 cổng (tối đa `max_fix_rounds`).
-  - Pha 3 (Clerk · model="flash" + Sync 0-token) & Pipelining Gối Đầu khi `count > 1`:
+  - Pha 3 (Clerk · model="inherit" + Sync 0-token) & Pipelining Gối Đầu khi `count > 1`:
       • Ngay khi Ch. N chốt bản cuối trên đĩa, chạy song song (`parallel`):
           - Nhánh A: Pha 3 của Ch. N (Clerk cập nhật Sổ Cái + `sync-novel-chapter.py --skip-build`)
           - Nhánh B: Pha 1 của Ch. N+1 (Writer nhận 320 chữ đuôi thật + Continuity Delta thật của Ch. N)
@@ -496,7 +496,7 @@ async def review_and_repair_chapter(
     fix_warnings: bool,
     max_fix_rounds: int,
 ) -> dict:
-    """Phase 2 + 2B Unified: 0-token 14-gate audit + Parallel Dual Critics (Logic inherit || Craft flash) -> 1 unified repair."""
+    """Phase 2 + 2B Unified: 0-token 14-gate audit + Parallel Dual Critics (100% inherit) -> 1 unified repair."""
     phase(f"Pha 2+2B · Kiểm định 14 cổng & Phản biện song song Chương {ch_num}")
 
     novel_title = str(paths["cfg"].get("novelTitle") or paths["proj_dir"].name)
@@ -512,7 +512,7 @@ async def review_and_repair_chapter(
         f"local={len(audit_info['local_issues'])}"
     )
 
-    # Step 2: Parallel Dual Critics — Logic keeps full `inherit` (0% IQ drop), Craft runs in parallel on `flash`
+    # Step 2: Parallel Dual Critics — both Logic and Craft run on `inherit` (0 flash)
     chapter_text = ch_abs_path.read_text(encoding="utf-8")
 
     logic_prompt = f"""Bạn là Biên Tập Viên Phản Biện Logic & Canon (Adversarial Continuity Critic) cực kỳ khắt khe cho bộ 《{novel_title}》. Nhiệm vụ của bạn là BẮT LỖI thật sâu, KHÔNG khen xã giao, KHÔNG bỏ qua lỗ hổng nhỏ.
@@ -581,7 +581,7 @@ CHỈ trả về `passed: true` khi thực sự sạch lỗi đáng kể ở 5 t
 
     critic_jobs = [
         ("logic", f"Critic-Logic · Chương {ch_num}", "inherit", logic_prompt),
-        ("craft", f"Critic-Craft · Chương {ch_num}", "flash", craft_prompt),
+        ("craft", f"Critic-Craft · Chương {ch_num}", "inherit", craft_prompt),
     ]
     logic_res, craft_res = await parallel(
         critic_jobs,
@@ -593,7 +593,7 @@ CHỈ trả về `passed: true` khi thực sự sạch lỗi đáng kể ở 5 t
     log(
         f"Phản biện song song Ch.{ch_num}: "
         f"Logic(inherit) passed={logic_res.get('passed')} ({len(logic_issues)} lỗi) · "
-        f"Craft(flash) passed={craft_res.get('passed')} ({len(craft_issues)} lỗi)"
+        f"Craft(inherit) passed={craft_res.get('passed')} ({len(craft_issues)} lỗi)"
     )
 
     # Step 3: Merge ALL findings (14-gate + Local + Logic + Craft) into ONE unified repair call
@@ -680,7 +680,7 @@ async def sync_chapter_phase3(
     summary: str,
     skip_build: bool,
 ) -> dict:
-    """Phase 3: Clerk (flash) updates Sổ Cái + 0-token sync-novel-chapter.py."""
+    """Phase 3: Clerk (inherit) updates Sổ Cái + 0-token sync-novel-chapter.py."""
     chapter_text = ch_abs_path.read_text(encoding="utf-8")
     delta_block = extract_delta_block(chapter_text)
     pack_sec3 = extract_h2_section(pack_fresh, 3)
@@ -721,7 +721,7 @@ async def sync_chapter_phase3(
         prompt=clerk_prompt,
         schema=CLERK_SCHEMA,
         role=f"Clerk · Chương {ch_num}",
-        model="flash",
+        model="inherit",
     )
 
     meta_payload = {

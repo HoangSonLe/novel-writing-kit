@@ -36,9 +36,9 @@ Skill điều phối quy trình viết truyện `O(1)` cho **Antigravity (`run_w
   2. **Pha 1 (Writer · `inherit`):** Viết thẳng file `chuong/qX-cNN.md` chuẩn độ dài config + khối `## Continuity Delta`, giữ sạch 100% TTS/Lore/POV/Zero Idiot-Ball và tự rà 11 điểm Pha B.
   3. **Pha 2 + 2B Hợp Nhất (1 lần Audit JSON + 2 Critic song song + 1 lượt sửa gộp):**
      - Chạy 14 cổng `tools/audit-novel-chapter.py --chapter <file> --json` + Local Lint.
-     - Chạy **song song** 2 Critic độc lập: `Critic-Logic` giữ nguyên **`inherit`** (soi POV/Tri thức P0, Hình học/Thời gian P0, Số học tồn kho P0, **Trigger Đa Phe / Chống Bẫy Hổ Giấy P0**, Zero Idiot-Ball & khớp Delta) `||` `Critic-Craft` trên **`flash`** (soi từ hiện đại lạc thời đại, thoại/xưng hô/ngoại hình, độ dài, *One-Time Exposition*, điểm dừng cứng).
+     - Chạy **song song** 2 Critic độc lập đều trên **`inherit`** (bỏ hẳn `flash`): `Critic-Logic` (soi POV/Tri thức P0, Hình học/Thời gian P0, Số học tồn kho P0, **Trigger Đa Phe / Chống Bẫy Hổ Giấy P0**, Zero Idiot-Ball & khớp Delta) `||` `Critic-Craft` (soi từ hiện đại lạc thời đại, thoại/xưng hô/ngoại hình, độ dài, *One-Time Exposition*, điểm dừng cứng).
      - Gom toàn bộ lỗi vào **đúng 1 lượt sửa duy nhất** của chính Writer, rồi hậu kiểm 0-token 14 cổng (tối đa `max_fix_rounds`). Nếu vẫn còn lỗi cứng → dừng, **không** chạy đồng bộ.
-  4. **Pha 3 (Clerk · `flash` + Sync 0-token) & Gối Đầu khi `count > 1`:**
+  4. **Pha 3 (Clerk · `inherit` + Sync 0-token) & Gối Đầu khi `count > 1`:**
      - Khi `count > 1` và `pipeline=true`: ngay sau khi Ch. N chốt bản cuối, chạy **song song** Pha 3 của Ch. N (Clerk cập nhật `so-cai-nhat-quan.md` + `tools/sync-novel-chapter.py --skip-build`) `||` Pha 1 của Ch. N+1 (Writer nhận đủ 320 chữ đuôi thật + `Continuity Delta` thật của Ch. N). Trước khi Ch. N+1 vào Pha 2+2B, tự ghép lại Mục 3 (Sổ Cái hậu-Ch. N) & Mục 7 mới nhất.
      - Chương cuối batch chạy full `tools/sync-novel-chapter.py --audit-gate` (`--sync-check` + dashboard tùy chọn nếu cấu hình). Chạm mốc `milestoneChapters` → tự chạy thêm `--audit-outline`.
 
@@ -58,11 +58,11 @@ Skill điều phối quy trình viết truyện `O(1)` cho **Antigravity (`run_w
 - **Kiến trúc `write_anthology_workflow.py` v2.0 (Fan-Out / Serial-Merge):**
   1. **Pha 0 đồng bộ trước khi rẽ nhánh:** Tự dò đường dẫn đa-layout 0-hardcode, nạp sạch `--context-pack` cho từng chương, tự nhận diện khung 3 phần (cắt sạch dòng `ĐIỂM DỪNG CỨNG` của chương kế), tự trích xuất năm bối cảnh Tầng A động (không hardcode năm) và gom thành các **Hồ Sơ độc lập**.
   2. **Pha 1 + 2B Fan-Out song song (`parallel()` theo từng Hồ Sơ độc lập):**
-     - Khi batch có `>= 2` Hồ Sơ độc lập và `fanout=true`, toàn bộ Pha 1 (`Writer · inherit`) → Pha 2+2B (`14 cổng JSON` + Local Anthology Lint + `Critic-Logic inherit || Critic-Craft flash` + 1 lượt sửa gộp + hậu kiểm) chạy **song song giữa các Hồ Sơ độc lập** (theo đợt `max_parallel_dossiers`).
+     - Khi batch có `>= 2` Hồ Sơ độc lập và `fanout=true`, toàn bộ Pha 1 (`Writer · inherit`) → Pha 2+2B (`14 cổng JSON` + Local Anthology Lint + `Critic-Logic inherit || Critic-Craft inherit` + 1 lượt sửa gộp + hậu kiểm) chạy **song song giữa các Hồ Sơ độc lập** (theo đợt `max_parallel_dossiers`).
      - **Trong cùng 1 Hồ Sơ nhiều chương** (`open → middle → close`), các chương vẫn chạy **tuần tự nội bộ**, tự ghép Mục 2 trực tiếp từ file chương liền trước của chính Hồ Sơ đó để chống race condition.
      - Khi batch chỉ có 1 chương hoặc 1 Hồ Sơ nhiều chương → tự giữ động cơ gối đầu Zero-Quality-Loss (`Pha 3 Ch. N || Pha 1 Ch. N+1`).
   3. **Pha 3 Serial-Merge tuần tự 1 lượt & Build Dashboard 1 lần duy nhất:**
-     - Sau khi mọi Hồ Sơ chốt file chương trên đĩa, sắp tăng dần theo số chương → chạy kiểm định liên chương 14 cổng (tự đối soát nhẹ `Continuity Delta` bằng Reconciler `flash` nếu lệch đếm G10/G11) → chạy tuần tự `Anthology Clerk (flash)` + `sync-novel-chapter.py --audit-gate --skip-build` cho từng chương để Sổ Cái & `tien-do.json` nối tiếp chuẩn xác 100%.
+     - Sau khi mọi Hồ Sơ chốt file chương trên đĩa, sắp tăng dần theo số chương → chạy kiểm định liên chương 14 cổng (tự đối soát nhẹ `Continuity Delta` bằng Reconciler `inherit` nếu lệch đếm G10/G11) → chạy tuần tự `Anthology Clerk (inherit)` + `sync-novel-chapter.py --audit-gate --skip-build` cho từng chương để Sổ Cái & `tien-do.json` nối tiếp chuẩn xác 100%.
      - Chương cuối cùng của batch chạy full `sync-novel-chapter.py --audit-gate` → **build Dashboard + `--sync-check` đúng 1 lần duy nhất** (có `finally` dự phòng).
   4. **Kỷ luật chuyên biệt Anthology:** Đọc đúng `pronouns.forbidRuralKinship`, khóa chống lệch mốc 2 tầng G10 (chỉ giữ 1 ngày `DD/MM/YYYY` Tầng B trong `Continuity Delta`), giữ tinh thần *Mystery Folklore* không giảng luật siêu nhiên và *Plot Twist Cameo* gọn lạnh không chất đống lời nguyền lên Main.
 
@@ -77,9 +77,9 @@ Skill điều phối quy trình viết truyện `O(1)` cho **Antigravity (`run_w
 
 ---
 
-## Chế Độ 2 — Sửa / Vá Chương Cũ (*Blind Fresh Rewrite V3*) Hoặc Nhận Góp Ý Tác Giả
+## Chế Độ 2 — Sửa / Vá Chương Cũ (*Blind Fresh Rewrite V3.1 — 100% `inherit`*) Hoặc Nhận Góp Ý Tác Giả
 
-- **Vá chương cũ lộ nặng mùi AI (khuyến nghị):** Gọi `run_workflow` với `rewrite_chapter_workflow.py` (`chapter_num` hoặc `chapters: [2, 3, 4, 5]`, mặc định `dry_run: true` lưu vào `chuong/_thu-nghiem/` để recheck trước). Quy trình 4 pha: Trích Fact Sheet + 5 đoạn đầu `Ch. N+1` (`flash`) → Viết mới mù bản cũ theo 4 nguyên tắc V3 (`inherit`) → *Canon Diff Gate* (`inherit`) → Ghép Delta & 14 cổng audit.
+- **Vá chương cũ lộ nặng mùi AI (khuyến nghị):** Gọi `run_workflow` với `rewrite_chapter_workflow.py` (`chapter_num` hoặc `chapters: [2, 3, 4, 5]`, mặc định `dry_run: true` lưu vào `chuong/_thu-nghiem/` để recheck trước). Quy trình 4 pha **100% `inherit` (bỏ hẳn `flash`)**: Pha A trích *Blind Fact Sheet* 2 luồng (*Khung tự do diễn xuất* + *Kho Chi Tiết Lớn Bắt Buộc Giữ & Khóa Cấm Sai* kèm 5 đoạn `Ch. N-1`/`N+1`) → Pha B viết mới mù bản cũ linh động theo 4 nguyên tắc V3 → Pha C *Full-Original Surgical Diff* đối chiếu toàn văn bản gốc để cấy trả chi tiết lớn bị rơi & vá sạch lỗi canon/vật lý mà không phá văn phong → Pha D ghép Delta & 14 cổng audit.
 - **Sửa nhẹ thủ công hoặc góp ý luật:** Đọc `CLAUDE.md` trước khi làm; sau khi sửa chạy `tools/audit-novel-chapter.py --project <bo> --chapter <file>` và `tools/sync-novel-chapter.py --project <bo> --chapter <file> --audit-gate`.
 
 ---
