@@ -296,6 +296,7 @@ Mỗi khung vai trò phải có: **tầng hiểu biết + ngoại lệ vai trò 
 ### 7.5. Đặt tên
 
 - **Chống đồng âm khi nghe TTS:** hai nhân vật cùng xuất hiện không có tên nghe giống nhau (khóa bằng `homophonePairs` trong config).
+- **Chống trùng gốc biệt danh & tín vật trong cùng 1 Hồi (*Anti-Silhouette-Collision*):** Cấm đặt nhiều biệt danh hoặc đạo cụ trùng gốc hình ảnh xuất hiện dày cùng lúc trong 1 Hồi (vd 3–4 kiểu mặt nạ/thẻ/xu na ná nhau khiến chính tác giả lẫn độc giả lẫn lộn); nhân vật cùng phe phải phân tách bằng 1 nét gọi khác hẳn nhau, đồng thời ưu tiên tái sử dụng đạo cụ cũ thay vì đẻ thêm tín vật mới mỗi vài chương.
 - Ưu tiên **tên một từ** dễ nhớ cho nhân vật phụ; mỗi nhân vật có một "móc nhớ" (tật, mùi, câu cửa miệng) — *Memorable Cast*.
 - Thống nhất một quy chuẩn đặt tên (vd: tên người kiểu Tây + thuật ngữ Hán–Việt 2–4 âm tiết) và ghi vào `story-bible.md`.
 
