@@ -15,6 +15,12 @@ Args:
   - project             : tên thư mục bộ truyện trong `novels/` hoặc đường dẫn (bỏ trống = tự chọn nếu chỉ có 1 bộ)
   - chapter_num         : int đơn lẻ (vd: 2)
   - chapters            : list[int] tùy chọn (vd: [2, 3, 4, 5])
+  - preset              : lệnh tắt đa model tùy chọn:
+                          * "combo1" ("combo 1"/"1"): Pha A Gemini High · Pha B inherit · Pha C/D Claude Opus
+                            (tự switch: Claude Antigravity → Claude Code CLI (opus) → Codex CLI → inherit)
+                          * "combo2" ("combo 2"/"2"): Pha A Gemini High · Pha B Claude Opus
+                            (tự switch: Claude Antigravity → Claude Code CLI (opus) → inherit) · Pha C/D inherit
+  - opus_antigravity_model : tên hiển thị Opus native trên Antigravity (mặc định "Claude Opus 5.5 (High)")
   - dry_run             : bool (mặc định True — xuất vào `chuong/_thu-nghiem/test-qX-cNN-v3.md`)
   - use_dry_run_prev    : bool (mặc định = dry_run — ưu tiên nối từ `test-qX-c(N-1)-v3.md` nếu đã có)
   - extra_notes         : ghi chú bổ sung (tùy chọn)
@@ -89,11 +95,54 @@ else:
 DRY_RUN = bool(_args.get("dry_run", True))
 USE_DRY_RUN_PREV = bool(_args.get("use_dry_run_prev", DRY_RUN))
 EXTRA_NOTES = str(_args.get("extra_notes") or "").strip()
-WRITER_MODEL = str(_args.get("writer_model") or "inherit")
-EXTRACTOR_MODEL = str(_args.get("extractor_model") or "inherit")
-AUDITOR_MODEL = str(_args.get("auditor_model") or "inherit")
-FIXER_MODEL = str(_args.get("fixer_model") or AUDITOR_MODEL)
-CLAUDE_MODEL = str(_args.get("claude_model") or "").strip()
+OPUS_AG_MODEL = str(_args.get("opus_antigravity_model") or "Claude Opus 5.5 (High)").strip()
+
+_PRESET_ALIASES = {
+    "1": "combo1",
+    "combo1": "combo1",
+    "combo-1": "combo1",
+    "combo_1": "combo1",
+    "2": "combo2",
+    "combo2": "combo2",
+    "combo-2": "combo2",
+    "combo_2": "combo2",
+}
+_raw_preset = re.sub(r"\s+", "", str(_args.get("preset") or "").strip().lower())
+PRESET = _PRESET_ALIASES.get(_raw_preset, "")
+if _raw_preset and not PRESET:
+    raise ValueError(f"Preset không hợp lệ: '{_args.get('preset')}'. Hỗ trợ: combo1 (combo 1), combo2 (combo 2).")
+
+_PRESET_DEFAULTS: dict[str, dict] = {
+    "combo1": {
+        "extractor_model": "Gemini Neon (High)",
+        "writer_model": "inherit",
+        "auditor_model": OPUS_AG_MODEL,
+        "fixer_model": OPUS_AG_MODEL,
+        "extractor_backend": ["antigravity", "antigravity-inherit"],
+        "writer_backend": ["antigravity-inherit"],
+        "auditor_backend": ["antigravity", "claude", "codex", "antigravity-inherit"],
+        "fixer_backend": ["antigravity", "claude", "codex", "antigravity-inherit"],
+        "claude_model": "opus",
+    },
+    "combo2": {
+        "extractor_model": "Gemini Neon (High)",
+        "writer_model": OPUS_AG_MODEL,
+        "auditor_model": "inherit",
+        "fixer_model": "inherit",
+        "extractor_backend": ["antigravity", "antigravity-inherit"],
+        "writer_backend": ["antigravity", "claude", "antigravity-inherit"],
+        "auditor_backend": ["antigravity-inherit"],
+        "fixer_backend": ["antigravity-inherit"],
+        "claude_model": "opus",
+    },
+}
+_pdef = _PRESET_DEFAULTS.get(PRESET, {})
+
+WRITER_MODEL = str(_args.get("writer_model") or _pdef.get("writer_model") or "inherit")
+EXTRACTOR_MODEL = str(_args.get("extractor_model") or _pdef.get("extractor_model") or "inherit")
+AUDITOR_MODEL = str(_args.get("auditor_model") or _pdef.get("auditor_model") or "inherit")
+FIXER_MODEL = str(_args.get("fixer_model") or _pdef.get("fixer_model") or AUDITOR_MODEL)
+CLAUDE_MODEL = str(_args.get("claude_model") if _args.get("claude_model") is not None else _pdef.get("claude_model", "")).strip()
 CODEX_MODEL = str(_args.get("codex_model") or "").strip()
 CLI_TIMEOUT_S = max(60, int(_args.get("cli_timeout_seconds", 900)))
 MAX_PARALLEL = max(1, int(_args.get("max_parallel", 3)))
@@ -104,6 +153,10 @@ _BACKEND_ALIASES = {
     "agy": "antigravity",
     "gemini": "antigravity",
     "native": "antigravity",
+    "antigravity-inherit": "antigravity-inherit",
+    "antigravity_inherit": "antigravity-inherit",
+    "inherit": "antigravity-inherit",
+    "gemini-inherit": "antigravity-inherit",
     "claude": "claude",
     "claude-code": "claude",
     "claude_code": "claude",
@@ -125,13 +178,13 @@ def _parse_backend_list(raw_val, default: list[str]) -> list[str]:
     for it in items:
         norm = _BACKEND_ALIASES.get(it.lower())
         if not norm:
-            raise ValueError(f"Backend không hợp lệ: '{it}'. Hỗ trợ: antigravity/gemini, claude, codex.")
+            raise ValueError(f"Backend không hợp lệ: '{it}'. Hỗ trợ: antigravity/gemini, antigravity-inherit, claude, codex.")
         if norm not in out:
             out.append(norm)
     return out or list(default)
 
 
-FALLBACK_BACKENDS = _parse_backend_list(_args.get("fallback_backends"), ["antigravity"])
+FALLBACK_BACKENDS = _parse_backend_list(_args.get("fallback_backends"), ["antigravity-inherit"])
 
 
 def _build_backend_chain(raw_val, default_primary: list[str]) -> list[str]:
@@ -142,12 +195,12 @@ def _build_backend_chain(raw_val, default_primary: list[str]) -> list[str]:
     return chain
 
 
-EXTRACTOR_CHAIN = _build_backend_chain(_args.get("extractor_backend"), ["antigravity"])
-WRITER_CHAIN = _build_backend_chain(_args.get("writer_backend"), ["antigravity"])
-AUDITOR_CHAIN = _build_backend_chain(_args.get("auditor_backend"), ["antigravity"])
+EXTRACTOR_CHAIN = _build_backend_chain(_args.get("extractor_backend"), _pdef.get("extractor_backend", ["antigravity"]))
+WRITER_CHAIN = _build_backend_chain(_args.get("writer_backend"), _pdef.get("writer_backend", ["antigravity"]))
+AUDITOR_CHAIN = _build_backend_chain(_args.get("auditor_backend"), _pdef.get("auditor_backend", ["antigravity"]))
 FIXER_CHAIN = _build_backend_chain(
     _args.get("fixer_backend") if _args.get("fixer_backend") is not None else _args.get("auditor_backend"),
-    AUDITOR_CHAIN,
+    _pdef.get("fixer_backend", AUDITOR_CHAIN),
 )
 
 
@@ -307,6 +360,7 @@ async def _invoke_with_fallback(
 ) -> tuple[str, str]:
     errors_seen: list[str] = []
     budget_exc = globals().get("BudgetExceeded")
+    tried_ag_models: set[str] = set()
 
     for idx, backend in enumerate(chain):
         dest_backup: bytes | None = None
@@ -318,29 +372,18 @@ async def _invoke_with_fallback(
                 src_backup = src_path.read_bytes()
 
         try:
-            if backend == "antigravity":
-                model_try_list = [ag_model] if ag_model == "inherit" else [ag_model, "inherit"]
-                last_ag_err: Exception | None = None
-                for m_try in model_try_list:
-                    try:
-                        res = str(await agent(
-                            ag_prompt,
-                            schema={"type": "string"},
-                            role=f"{role_prefix} ({m_try})",
-                            model=m_try,
-                        ))
-                        return res, f"antigravity:{m_try}"
-                    except Exception as exc:
-                        if budget_exc and isinstance(exc, budget_exc):
-                            raise
-                        last_ag_err = exc
-                        if m_try != model_try_list[-1]:
-                            note = f"{phase_label}: antigravity:{m_try} lỗi ({str(exc)[:120]}) → thử lại inherit"
-                            log(f"[FALLBACK] {note}")
-                            if fallback_events is not None:
-                                fallback_events.append(note)
-                assert last_ag_err is not None
-                raise last_ag_err
+            if backend in ("antigravity", "antigravity-inherit"):
+                m_try = "inherit" if backend == "antigravity-inherit" else ag_model
+                if m_try in tried_ag_models:
+                    continue
+                tried_ag_models.add(m_try)
+                res = str(await agent(
+                    ag_prompt,
+                    schema={"type": "string"},
+                    role=f"{role_prefix} ({m_try})",
+                    model=m_try,
+                ))
+                return res, f"antigravity:{m_try}"
 
             if backend == "claude":
                 raw_out = await _run_claude_cli(cli_prompt, mode=mode, cwd=cwd)
@@ -741,6 +784,7 @@ CONTINUITY DELTA GỐC:
         "chapter": ch_num,
         "outputFile": str(dest_path.relative_to(PROJ_DIR)),
         "prevSource": prev_source_rel,
+        "preset": PRESET or "(custom/default)",
         "srcName": src_path.name,
         "elapsedSeconds": round(time.monotonic() - t0, 1),
         "factSheetBytes": fs_bytes,
