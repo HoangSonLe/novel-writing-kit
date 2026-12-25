@@ -8,8 +8,8 @@ và bỏ qua hoàn toàn Pha A (`0` token).
 
 Ví dụ:
   py -3 tools/extract-fact-sheets-cli.py --project novels/01-ten-bo --start 1 --end 50 --status
-  py -3 tools/extract-fact-sheets-cli.py --project novels/01-ten-bo --start 1 --end 50 --workers 4 --model opus
-  py -3 tools/extract-fact-sheets-cli.py --project novels/01-ten-bo --start 1 --end 50 --config-dirs "$env:USERPROFILE\.claude-acc2,$env:USERPROFILE\.claude"
+  py -3 tools/extract-fact-sheets-cli.py --project novels/01-ten-bo --start 1 --end 50 --workers 4 --model opus --effort xhigh
+  py -3 tools/extract-fact-sheets-cli.py --project novels/01-ten-bo --start 1 --end 50 --effort xhigh --config-dirs "$env:USERPROFILE\.claude-acc2,$env:USERPROFILE\.claude"
 """
 from __future__ import annotations
 
@@ -210,6 +210,7 @@ def main() -> int:
     ap.add_argument("--chapters", default="", help="Danh sách tường minh, vd: '14,15,16' hoặc '14-22'")
     ap.add_argument("--workers", type=int, default=4, help="Số tiến trình claude -p chạy song song (mặc định: 4)")
     ap.add_argument("--model", default="opus", help="Model truyền vào `claude -p --model` (mặc định: opus)")
+    ap.add_argument("--effort", default="xhigh", help="Mức suy luận truyền vào `claude -p --effort` (mặc định: xhigh; rỗng = bỏ cờ)")
     ap.add_argument("--claude-bin", default="claude", help="Tên lệnh hoặc đường dẫn CLI Claude")
     ap.add_argument("--config-dirs", default="", help="Danh sách thư mục CLAUDE_CONFIG_DIR cách nhau bởi dấu phẩy để xoay vòng acc")
     ap.add_argument("--profiles", default="", help="Tên rút gọn acc (vd: 'acc2,acc1' -> ~/.claude-acc2, ~/.claude-acc1)")
@@ -322,6 +323,8 @@ def main() -> int:
             ]
             if args_ns.model:
                 cmd += ["--model", args_ns.model]
+            if args_ns.effort:
+                cmd += ["--effort", args_ns.effort]
 
             try:
                 with tempfile.TemporaryDirectory(prefix="fs-extract-") as td:

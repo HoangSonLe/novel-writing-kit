@@ -23,7 +23,7 @@ Args:
                           * "combo3" ("combo 3"/"3"): 100% thuần Antigravity (0 CLI ngoài) — Pha A Gemini High ·
                             Pha B inherit · Pha C/D Claude Opus native trên Antigravity (hết quota lùi inherit)
   - no_cli              : bool (mặc định False — bật True để tắt hoàn toàn CLI ngoài trên mọi combo)
-  - opus_antigravity_model : tên hiển thị Opus native trên Antigravity (mặc định "Claude Opus 5.5 (High)")
+  - opus_antigravity_model : tên hiển thị Opus native trên Antigravity (mặc định "Claude Opus 5.5 (XHigh)")
   - dry_run             : bool (mặc định True — xuất vào `chuong/_thu-nghiem/test-qX-cNN-v3.md`)
   - use_dry_run_prev    : bool (mặc định = dry_run — ưu tiên nối từ `test-qX-c(N-1)-v3.md` nếu đã có)
   - use_cached_fact_sheet : bool (mặc định True — nếu có sẵn `chuong/_thu-nghiem/_fact-sheets/fs-qX-cNN.md` thì bỏ qua Pha A, 0 token!)
@@ -40,6 +40,7 @@ Args:
   - fixer_backend       : mặc định = auditor_backend
   - fallback_backends   : list/chuỗi dự phòng nối đuôi (mặc định ["antigravity"])
   - claude_model        : model truyền vào `claude -p --model ...` (rỗng = mặc định CLI)
+  - claude_effort       : mức effort truyền vào `claude -p --effort ...` (mặc định "xhigh" ở combo1/combo2)
   - codex_model         : model truyền vào `codex exec -m ...` (rỗng = mặc định CLI)
   - cli_timeout_seconds : int (mặc định 900 giây mỗi lượt CLI ngoài)
   - max_parallel        : int (mặc định 3 — số chương chạy song song mỗi đợt để tránh quota 429)
@@ -105,7 +106,7 @@ SAVE_FACT_SHEET = bool(_args.get("save_fact_sheet", DRY_RUN))
 STOP_AFTER_WRITE = bool(_args.get("stop_after_write", False))
 NO_CLI = bool(_args.get("no_cli", False))
 EXTRA_NOTES = str(_args.get("extra_notes") or "").strip()
-OPUS_AG_MODEL = str(_args.get("opus_antigravity_model") or "Claude Opus 5.5 (High)").strip()
+OPUS_AG_MODEL = str(_args.get("opus_antigravity_model") or "Claude Opus 5.5 (XHigh)").strip()
 
 _PRESET_ALIASES = {
     "1": "combo1",
@@ -137,6 +138,7 @@ _PRESET_DEFAULTS: dict[str, dict] = {
         "auditor_backend": ["antigravity", "claude", "codex", "antigravity-inherit"],
         "fixer_backend": ["antigravity", "claude", "codex", "antigravity-inherit"],
         "claude_model": "opus",
+        "claude_effort": "xhigh",
     },
     "combo2": {
         "extractor_model": "Gemini Neon (High)",
@@ -148,6 +150,7 @@ _PRESET_DEFAULTS: dict[str, dict] = {
         "auditor_backend": ["antigravity-inherit"],
         "fixer_backend": ["antigravity-inherit"],
         "claude_model": "opus",
+        "claude_effort": "xhigh",
     },
     "combo3": {
         "extractor_model": "Gemini Neon (High)",
@@ -168,6 +171,7 @@ EXTRACTOR_MODEL = str(_args.get("extractor_model") or _pdef.get("extractor_model
 AUDITOR_MODEL = str(_args.get("auditor_model") or _pdef.get("auditor_model") or "inherit")
 FIXER_MODEL = str(_args.get("fixer_model") or _pdef.get("fixer_model") or AUDITOR_MODEL)
 CLAUDE_MODEL = str(_args.get("claude_model") if _args.get("claude_model") is not None else _pdef.get("claude_model", "")).strip()
+CLAUDE_EFFORT = str(_args.get("claude_effort") if _args.get("claude_effort") is not None else _pdef.get("claude_effort", "")).strip()
 CODEX_MODEL = str(_args.get("codex_model") or "").strip()
 CLI_TIMEOUT_S = max(60, int(_args.get("cli_timeout_seconds", 900)))
 MAX_PARALLEL = max(1, int(_args.get("max_parallel", 3)))
@@ -307,6 +311,8 @@ async def _run_claude_cli(prompt_text: str, *, mode: str, cwd: Path) -> str:
                 ]
                 if CLAUDE_MODEL:
                     cmd += ["--model", CLAUDE_MODEL]
+                if CLAUDE_EFFORT:
+                    cmd += ["--effort", CLAUDE_EFFORT]
                 return _run_cli_sync(cmd, prompt_text, Path(td), CLI_TIMEOUT_S)
 
         cmd = [
@@ -324,6 +330,8 @@ async def _run_claude_cli(prompt_text: str, *, mode: str, cwd: Path) -> str:
         ]
         if CLAUDE_MODEL:
             cmd += ["--model", CLAUDE_MODEL]
+        if CLAUDE_EFFORT:
+            cmd += ["--effort", CLAUDE_EFFORT]
         return _run_cli_sync(cmd, prompt_text, cwd, CLI_TIMEOUT_S)
 
     rc, out, err = await asyncio.to_thread(_exec_with_temp)
