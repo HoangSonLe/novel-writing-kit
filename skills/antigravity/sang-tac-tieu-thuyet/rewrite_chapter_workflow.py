@@ -20,6 +20,9 @@ Args:
                             (tự switch: Claude Antigravity → Claude Code CLI (opus) → Codex CLI → inherit)
                           * "combo2" ("combo 2"/"2"): Pha A Gemini High · Pha B Claude Opus
                             (tự switch: Claude Antigravity → Claude Code CLI (opus) → inherit) · Pha C/D inherit
+                          * "combo3" ("combo 3"/"3"): 100% thuần Antigravity (0 CLI ngoài) — Pha A Gemini High ·
+                            Pha B inherit · Pha C/D Claude Opus native trên Antigravity (hết quota lùi inherit)
+  - no_cli              : bool (mặc định False — bật True để tắt hoàn toàn CLI ngoài trên mọi combo)
   - opus_antigravity_model : tên hiển thị Opus native trên Antigravity (mặc định "Claude Opus 5.5 (High)")
   - dry_run             : bool (mặc định True — xuất vào `chuong/_thu-nghiem/test-qX-cNN-v3.md`)
   - use_dry_run_prev    : bool (mặc định = dry_run — ưu tiên nối từ `test-qX-c(N-1)-v3.md` nếu đã có)
@@ -94,6 +97,7 @@ else:
 
 DRY_RUN = bool(_args.get("dry_run", True))
 USE_DRY_RUN_PREV = bool(_args.get("use_dry_run_prev", DRY_RUN))
+NO_CLI = bool(_args.get("no_cli", False))
 EXTRA_NOTES = str(_args.get("extra_notes") or "").strip()
 OPUS_AG_MODEL = str(_args.get("opus_antigravity_model") or "Claude Opus 5.5 (High)").strip()
 
@@ -106,11 +110,15 @@ _PRESET_ALIASES = {
     "combo2": "combo2",
     "combo-2": "combo2",
     "combo_2": "combo2",
+    "3": "combo3",
+    "combo3": "combo3",
+    "combo-3": "combo3",
+    "combo_3": "combo3",
 }
 _raw_preset = re.sub(r"\s+", "", str(_args.get("preset") or "").strip().lower())
 PRESET = _PRESET_ALIASES.get(_raw_preset, "")
 if _raw_preset and not PRESET:
-    raise ValueError(f"Preset không hợp lệ: '{_args.get('preset')}'. Hỗ trợ: combo1 (combo 1), combo2 (combo 2).")
+    raise ValueError(f"Preset không hợp lệ: '{_args.get('preset')}'. Hỗ trợ: combo1 (combo 1), combo2 (combo 2), combo3 (combo 3).")
 
 _PRESET_DEFAULTS: dict[str, dict] = {
     "combo1": {
@@ -134,6 +142,17 @@ _PRESET_DEFAULTS: dict[str, dict] = {
         "auditor_backend": ["antigravity-inherit"],
         "fixer_backend": ["antigravity-inherit"],
         "claude_model": "opus",
+    },
+    "combo3": {
+        "extractor_model": "Gemini Neon (High)",
+        "writer_model": "inherit",
+        "auditor_model": OPUS_AG_MODEL,
+        "fixer_model": OPUS_AG_MODEL,
+        "extractor_backend": ["antigravity", "antigravity-inherit"],
+        "writer_backend": ["antigravity-inherit"],
+        "auditor_backend": ["antigravity", "antigravity-inherit"],
+        "fixer_backend": ["antigravity", "antigravity-inherit"],
+        "claude_model": "",
     },
 }
 _pdef = _PRESET_DEFAULTS.get(PRESET, {})
@@ -192,6 +211,8 @@ def _build_backend_chain(raw_val, default_primary: list[str]) -> list[str]:
     for fb in FALLBACK_BACKENDS:
         if fb not in chain:
             chain.append(fb)
+    if NO_CLI or PRESET == "combo3":
+        chain = [b for b in chain if b not in ("claude", "codex")] or ["antigravity-inherit"]
     return chain
 
 
