@@ -43,7 +43,7 @@ Làm theo thứ tự, mỗi bước dựa trên bước trước:
 3. `he-thong-the-luc.md` — phe phái, trục xung đột, thang chức danh ([03](./03-kien-truc-truong-thien.md) Mục 9).
 4. `lo-trinh-cac-arc.md` — tháp bí mật, lộ trình mở khóa, ma trận chống loãng, bi kịch ([03](./03-kien-truc-truong-thien.md) Mục 3, 4, 8).
 5. `ho-so-nhan-vat.md` — hồ sơ 5 chiều cho nhân vật xuyên truyện + Quyển 1; khung vai trò cho các Quyển sau ([03](./03-kien-truc-truong-thien.md) Mục 7).
-6. `dan-khung-q1-hoi1.md` — chia Chặng, đánh số chương, beats.
+6. `dan-khung-q1-hoi1.md` — chia Chặng, đánh số chương, beats và lập **Bảng Cấy Tài Sản World Bible Hồi (*Anti-Forgotten-Lore Gate*)** gồm `5–8` tài sản đã thiết kế trong World Bible (đặc trưng thế lực, địa danh, dị tượng, di vật, phương tiện, tầng lớp…) sẽ được cấy tự nhiên trên trang trong Hồi đó (chống điểm mù của quy trình ngữ cảnh `O(1)` khiến thiết lập đắt bị "chết trên giấy").
 7. Điền `novel-audit.config.json`: `loreLeaksByVolume`, `globalBannedTerms`, `immutableTraits`, `homophonePairs`, `trackedResources`, `worldRules`, `outlineAudit.milestoneChapters` và `lockedFacts`.
 8. Viết **đoạn văn mẫu khóa giọng** ([02](./02-ky-thuat-van-chuong.md) Mục 8) và dán vào `story-bible.md`.
 
@@ -215,6 +215,7 @@ novel-writing-kit/
 - [ ] Có lặp mô-típ trận hay mô-típ mở chương không?
 - [ ] **Chống vòng lặp cày–rèn–buff (*Anti-Treadmill*):** Chặng vừa qua có đổi phương thức giải quyết so với Chặng trước (không lặp công thức `gặp khó → rèn/buff → vượt ải`) và có thay đổi vĩnh viễn ít nhất 1 trục hiện trạng phi-chỉ-số (quan hệ / vị thế / tầng sự thật / cục diện phe) không?
 - [ ] **Ngưỡng chấp nhận thế giới quan (*Anti-Truman-Show*):** Có đoạn nào mang mùi "thế giới tự dọn sẵn kẻ địch đúng cấp / vật liệu / cơ duyên vừa lúc Main cần" không?
+- [ ] **Bảng Cấy Tài Sản World Bible (*Anti-Forgotten-Lore Gate*):** Các tài sản World Bible đã đăng ký ở đầu Hồi (`5–8` mục: di vật biểu tượng, dị tượng, đặc trưng thế lực/giai cấp, nhịp ngoài-Main) có thực sự lên trang tự nhiên chưa, hay đang bị "chết trên giấy" do thói quen chỉ nạp ngữ cảnh hẹp `O(1)`?
 - [ ] Nhân vật cảnh nền / biến số đúng ngân sách Hồi chưa?
 - [ ] *(Nếu là Tuyển tập Mở / Khép Cuốn):* Đếm lại quota thực tế trên bảng **Thẻ Khóa Sắc** (tỷ lệ phi-nhân-quả, ấm dị thật, điền dã/định dạng, nhịp giãn dư âm `50–60%`), kiểm `100%` Lời dẫn (`180–320`) & Hậu kiểm (`150–280`) đạt chuẩn, và rà tần suất motif bão hòa trong `crutchCaps`.
 

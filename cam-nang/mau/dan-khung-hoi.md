@@ -14,7 +14,9 @@
 > 5. *Đáp án nội bộ & phục bút:* bí ẩn nào mở, trả ở đâu 
 > 6. *Chống lặp vòng & đổi hiện trạng (Anti-Treadmill):* phương thức giải quyết từng Chặng (khác nhau, cấm lặp `gặp khó → rèn/buff → vượt ải`) + thay đổi hiện trạng phi-chỉ-số sau Hồi 
 >
-> **Mục tiêu đóng Hồi:** 
+> **Bảng cấy tài sản World Bible Hồi này (*Anti-Forgotten-Lore Gate* · 5–8 mục):** `<Ch. x>: <di vật / dị tượng / đặc trưng thế lực / phương tiện / lát cắt tầng lớp hoặc nhịp ngoài-Main sẽ lên trang tự nhiên trong Hồi này>`
+>
+> **Mục tiêu đóng Hồi (có ≥ 1 thắng thật ở tầm Main + 1 cái Mất rõ ràng):** 
 >
 > *(Mẫu: đổi tên file thành `dan-khung-q<X>-hoi<Y>.md` — Cổng 14 chỉ quét file khớp `dan-khung-*.md`. Đánh dấu `**ĐÃ VIẾT**` ngay sau khi chương qua kiểm định.)*
 
