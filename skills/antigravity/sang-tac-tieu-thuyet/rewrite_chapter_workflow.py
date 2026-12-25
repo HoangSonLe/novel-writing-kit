@@ -26,6 +26,9 @@ Args:
   - opus_antigravity_model : tên hiển thị Opus native trên Antigravity (mặc định "Claude Opus 5.5 (High)")
   - dry_run             : bool (mặc định True — xuất vào `chuong/_thu-nghiem/test-qX-cNN-v3.md`)
   - use_dry_run_prev    : bool (mặc định = dry_run — ưu tiên nối từ `test-qX-c(N-1)-v3.md` nếu đã có)
+  - use_cached_fact_sheet : bool (mặc định True — nếu có sẵn `chuong/_thu-nghiem/_fact-sheets/fs-qX-cNN.md` thì bỏ qua Pha A, 0 token!)
+  - save_fact_sheet     : bool (mặc định = dry_run — tự lưu Fact Sheet Pha A vào `_fact-sheets/fs-qX-cNN.md`)
+  - stop_after_write    : bool (mặc định False — dừng sau Pha B + Pre-Audit 14 cổng 0tk, bỏ qua Pha C/D)
   - extra_notes         : ghi chú bổ sung (tùy chọn)
   - writer_model        : "inherit" (mặc định — giữ model mạnh nhất; hỗ trợ truyền tên model native trên Antigravity)
   - extractor_model     : "inherit" (mặc định — trên Gemini Antigravity có thể truyền "Gemini Neon (High)")
@@ -97,6 +100,9 @@ else:
 
 DRY_RUN = bool(_args.get("dry_run", True))
 USE_DRY_RUN_PREV = bool(_args.get("use_dry_run_prev", DRY_RUN))
+USE_CACHED_FACT_SHEET = bool(_args.get("use_cached_fact_sheet", True))
+SAVE_FACT_SHEET = bool(_args.get("save_fact_sheet", DRY_RUN))
+STOP_AFTER_WRITE = bool(_args.get("stop_after_write", False))
 NO_CLI = bool(_args.get("no_cli", False))
 EXTRA_NOTES = str(_args.get("extra_notes") or "").strip()
 OPUS_AG_MODEL = str(_args.get("opus_antigravity_model") or "Claude Opus 5.5 (High)").strip()
@@ -656,19 +662,35 @@ Chia gọn đúng **5 mục**:
         f"{raw_old}\n"
     )
 
-    fact_sheet, backends_used["extractor"] = await _invoke_with_fallback(
-        phase_label=f"Ch.{ch_num} Pha A",
-        mode="extract",
-        chain=EXTRACTOR_CHAIN,
-        ag_prompt=extractor_ag_prompt,
-        cli_prompt=extractor_cli_prompt,
-        ag_model=EXTRACTOR_MODEL,
-        role_prefix=f"Extractor Ch.{ch_num}",
-        cwd=PROJ_DIR,
-        fallback_events=fallback_events,
-    )
-    fs_bytes = len(fact_sheet.encode("utf-8"))
-    log(f"Ch.{ch_num} · Pha A xong ({fs_bytes:,} bytes · backend={backends_used['extractor']} · prev={prev_source_rel})")
+    fact_sheet_path = test_dir / "_fact-sheets" / f"fs-{src_path.stem}.md"
+    cached_fs = ""
+    if USE_CACHED_FACT_SHEET and fact_sheet_path.is_file():
+        _cand_fs = fact_sheet_path.read_text(encoding="utf-8").strip()
+        if len(_cand_fs.encode("utf-8")) >= 900:
+            cached_fs = _cand_fs
+
+    if cached_fs:
+        fact_sheet = cached_fs
+        backends_used["extractor"] = f"cache:{fact_sheet_path.name}"
+        fs_bytes = len(fact_sheet.encode("utf-8"))
+        log(f"Ch.{ch_num} · Pha A SKIP (0 token — nạp cache `{fact_sheet_path.name}`, {fs_bytes:,} bytes · prev={prev_source_rel})")
+    else:
+        fact_sheet, backends_used["extractor"] = await _invoke_with_fallback(
+            phase_label=f"Ch.{ch_num} Pha A",
+            mode="extract",
+            chain=EXTRACTOR_CHAIN,
+            ag_prompt=extractor_ag_prompt,
+            cli_prompt=extractor_cli_prompt,
+            ag_model=EXTRACTOR_MODEL,
+            role_prefix=f"Extractor Ch.{ch_num}",
+            cwd=PROJ_DIR,
+            fallback_events=fallback_events,
+        )
+        fs_bytes = len(fact_sheet.encode("utf-8"))
+        if SAVE_FACT_SHEET and fs_bytes >= 900:
+            fact_sheet_path.parent.mkdir(parents=True, exist_ok=True)
+            fact_sheet_path.write_text(fact_sheet.rstrip() + "\n", encoding="utf-8")
+        log(f"Ch.{ch_num} · Pha A xong ({fs_bytes:,} bytes · backend={backends_used['extractor']} · prev={prev_source_rel})")
 
     extra_blk = f"\n## GHI CHÚ BỔ SUNG\n{EXTRA_NOTES}\n" if EXTRA_NOTES else ""
     novelist_common = f"""Bạn là Tiểu Thuyết Gia Việt Nam đang **VIẾT MỚI HOÀN TOÀN TỪ ĐẦU** `{old_title_line}` của bộ 《{cfg['novelTitle']}》.
@@ -722,6 +744,26 @@ Chia gọn đúng **5 mục**:
     pre_audit = _audit_with_real_name(dest_path, src_path.name, vol)
     pre_errs = pre_audit.get("errors", [])
     pre_act_warns = [w for w in pre_audit.get("warnings", []) if ("[g4" in w.lower() or "[g8" in w.lower())]
+    if STOP_AFTER_WRITE:
+        backends_used["auditor"] = "skipped(stop_after_write)"
+        new_stats = _stylometric_snapshot(dest_path.read_text(encoding="utf-8"))
+        return {
+            "chapter": ch_num,
+            "outputFile": str(dest_path.relative_to(PROJ_DIR)),
+            "prevSource": prev_source_rel,
+            "preset": PRESET or "(custom/default)",
+            "srcName": src_path.name,
+            "stoppedAfterWrite": True,
+            "elapsedSeconds": round(time.monotonic() - t0, 1),
+            "factSheetBytes": fs_bytes,
+            "backendsUsed": backends_used,
+            "fallbackEvents": fallback_events,
+            "oldStats": old_stats,
+            "newStats": new_stats,
+            "canonDiffNote": "Đã dừng sau Pha B + Pre-Audit (stop_after_write=True) chờ Pha C ngoài.",
+            "audit": {"wordsWithH1": pre_audit.get("wordsWithH1", 0), "errors": pre_errs, "warnings": pre_audit.get("warnings", []), "fixRounds": 0},
+            "sync": None,
+        }
     audit_pre_block = ""
     if pre_errs or pre_act_warns:
         audit_pre_block = (
