@@ -1,40 +1,41 @@
-"""V3.2 Fast Full-Original Blind Fresh Rewrite Pipeline (Standalone Novel Writing Kit · 0 `flash`).
+"""V3.3 Multi-Backend Full-Original Blind Fresh Rewrite Pipeline (Standalone Novel Writing Kit · 0 `flash`).
 
-Kiến trúc tối ưu tốc độ & token (giữ 0 `flash`, hỗ trợ phân tầng model & chạy song song theo lô):
-  - Pha A [Extractor · extractor_model] : Đọc chương N gốc + 5 đoạn cuối Ch. N-1 + 5 đoạn đầu Ch. N+1 + khóa config
-                                          → rút gọn thành Blind Fact Sheet **cô đọng <= 1.500 chữ (~6–9 KB)**
-                                          gồm 2 luồng tách biệt: (1) Sườn cảnh tự do diễn xuất để Pha B viết thoại
-                                          & hành động sống động tự nhiên; (2) Kho Chi Tiết Lớn Bắt Buộc Giữ +
-                                          Khóa Cấm Sai (ranh giới tri thức POV cả nhân vật phụ, tên riêng nối sang đầu Ch. N+1,
-                                          vũ khí/vật liệu, đại từ theo tuổi, từ hiện đại cần tẩy sạch).
-  - Pha B [Novelist · writer_model]     : **TUYỆT ĐỐI MÙ BẢN CŨ** (không đọc chương N gốc!), giữ mặc định `inherit`
-                                          để văn phong & đối thoại sống động tối đa, dệt đủ mọi chi tiết lớn,
-                                          cấm tự tô vẽ bối cảnh cho sự kiện đã diễn ra ở chương trước (*No Backstory Invention*).
-  - Pha B.5 [Python · 0 token]          : Ghép ngay `## Continuity Delta` gốc + chạy trước 14 cổng `audit-novel-chapter.py`
-                                          để gộp mọi lỗi đỏ / G4 / G8 vào thẳng Pha C (triệt tiêu Agent Fixer thừa).
-  - Pha C [Full Diff · auditor_model]   : Đối chiếu bản mới trực tiếp với **toàn văn chương N gốc** + 5 đoạn Ch. N-1/N+1
-                                          + lỗi 14 cổng từ Pha B.5: TUYỆT ĐỐI KHÔNG phá văn phong sống động của Pha B,
-                                          chỉ vá phẫu thuật để cấy trả chi tiết lớn bị rơi, chặn 100% lỗi canon/POV/vật lý
-                                          và dọn sạch lỗi 14 cổng trong cùng 1 lượt.
-  - Pha D [Python 0tk + dự phòng]       : Tái kiểm 14 cổng (0 token); chỉ gọi Fixer dự phòng nếu còn lỗi đỏ/G4/G8.
-  - Song song hóa `parallel(max_parallel)` theo lô (mặc định 3 chương/đợt), rồi chạy `sync-novel-chapter.py`
-    tuần tự ở cuối nếu `dry_run=False`.
+Kiến trúc V3.3 (tương thích ngược 100% V3.2 · hỗ trợ đa model native & CLI với fallback tự động):
+  - Hỗ trợ trộn **model native trên Antigravity** (Gemini / Claude native nếu tài khoản bật) lẫn **CLI cục bộ**
+    (**Claude Code** `claude -p` và **Codex CLI** `codex exec`) trong cùng 1 lệnh `run_workflow`.
+  - Chuỗi fallback tự động (`fallback_backends`, mặc định `["antigravity"]`): nếu CLI chưa cài, chưa đăng nhập,
+    đụng giới hạn 5 giờ hoặc timeout → tự lùi sang backend kế tiếp / Antigravity mà không gãy lô.
+  - Cách ly an toàn: Pha A/B chạy CLI ngoài trong thư mục tạm trống & khóa toàn bộ tool (`--disallowedTools` /
+    `--sandbox read-only`) để bảo đảm **100% mù bản cũ**; Pha C/D chụp bản sao giao dịch trước khi sửa, bảo vệ
+    bất biến `src_path` và tự rollback `dest_path` khi gặp lỗi trước khi fallback.
+  - Tự nối đuôi bản thử nghiệm (`use_dry_run_prev=True` khi `dry_run=True`): ưu tiên dùng `test-qX-c(N-1)-v3.md`
+    nếu đã có để giữ cầu nối liền mạch.
 
 Args:
-  - project         : tên thư mục bộ truyện trong `novels/` hoặc đường dẫn (bỏ trống = tự chọn nếu chỉ có 1 bộ)
-  - chapter_num     : int đơn lẻ (vd: 2)
-  - chapters        : list[int] tùy chọn (vd: [2, 3, 4, 5])
-  - dry_run         : bool (mặc định True — xuất vào `chuong/_thu-nghiem/test-qX-cNN-v3.md`)
-  - extra_notes     : ghi chú bổ sung (tùy chọn)
-  - writer_model    : "inherit" (mặc định — giữ model mạnh nhất cho viết văn)
-  - extractor_model : "inherit" (mặc định — trên Gemini Antigravity có thể truyền "Gemini Neon (High)" để tăng tốc)
-  - auditor_model   : "inherit" (mặc định — giữ model mạnh nhất cho Pha C đối chiếu toàn văn & vá gộp 14 cổng)
-  - fixer_model     : mặc định = auditor_model
-  - max_parallel    : int (mặc định 3 — số chương chạy song song mỗi đợt để tránh quota 429)
-  - max_fix_rounds  : int (mặc định 1 — vòng dự phòng sau Pha C)
+  - project             : tên thư mục bộ truyện trong `novels/` hoặc đường dẫn (bỏ trống = tự chọn nếu chỉ có 1 bộ)
+  - chapter_num         : int đơn lẻ (vd: 2)
+  - chapters            : list[int] tùy chọn (vd: [2, 3, 4, 5])
+  - dry_run             : bool (mặc định True — xuất vào `chuong/_thu-nghiem/test-qX-cNN-v3.md`)
+  - use_dry_run_prev    : bool (mặc định = dry_run — ưu tiên nối từ `test-qX-c(N-1)-v3.md` nếu đã có)
+  - extra_notes         : ghi chú bổ sung (tùy chọn)
+  - writer_model        : "inherit" (mặc định — giữ model mạnh nhất; hỗ trợ truyền tên model native trên Antigravity)
+  - extractor_model     : "inherit" (mặc định — trên Gemini Antigravity có thể truyền "Gemini Neon (High)")
+  - auditor_model       : "inherit" (mặc định — có thể truyền tên model native khác họ trên Antigravity để soi chéo)
+  - fixer_model         : mặc định = auditor_model
+  - extractor_backend   : "antigravity" (mặc định) | "claude" | "codex" | chuỗi/list fallback
+  - writer_backend      : "antigravity" (mặc định) | "claude" | "codex" | chuỗi/list fallback
+  - auditor_backend     : "antigravity" (mặc định) | "claude" | "codex" | chuỗi/list fallback (vd: ["claude", "codex", "antigravity"])
+  - fixer_backend       : mặc định = auditor_backend
+  - fallback_backends   : list/chuỗi dự phòng nối đuôi (mặc định ["antigravity"])
+  - claude_model        : model truyền vào `claude -p --model ...` (rỗng = mặc định CLI)
+  - codex_model         : model truyền vào `codex exec -m ...` (rỗng = mặc định CLI)
+  - cli_timeout_seconds : int (mặc định 900 giây mỗi lượt CLI ngoài)
+  - max_parallel        : int (mặc định 3 — số chương chạy song song mỗi đợt để tránh quota 429)
+  - max_fix_rounds      : int (mặc định 1 — vòng dự phòng sau Pha C)
 """
 from __future__ import annotations
 
+import asyncio
 import importlib.util
 import json
 import os
@@ -86,17 +87,325 @@ else:
     raise RuntimeError("Cần truyền `chapter_num` hoặc `chapters`.")
 
 DRY_RUN = bool(_args.get("dry_run", True))
+USE_DRY_RUN_PREV = bool(_args.get("use_dry_run_prev", DRY_RUN))
 EXTRA_NOTES = str(_args.get("extra_notes") or "").strip()
 WRITER_MODEL = str(_args.get("writer_model") or "inherit")
 EXTRACTOR_MODEL = str(_args.get("extractor_model") or "inherit")
 AUDITOR_MODEL = str(_args.get("auditor_model") or "inherit")
 FIXER_MODEL = str(_args.get("fixer_model") or AUDITOR_MODEL)
+CLAUDE_MODEL = str(_args.get("claude_model") or "").strip()
+CODEX_MODEL = str(_args.get("codex_model") or "").strip()
+CLI_TIMEOUT_S = max(60, int(_args.get("cli_timeout_seconds", 900)))
 MAX_PARALLEL = max(1, int(_args.get("max_parallel", 3)))
 MAX_FIX_ROUNDS = max(0, int(_args.get("max_fix_rounds", 1)))
 
+_BACKEND_ALIASES = {
+    "antigravity": "antigravity",
+    "agy": "antigravity",
+    "gemini": "antigravity",
+    "native": "antigravity",
+    "claude": "claude",
+    "claude-code": "claude",
+    "claude_code": "claude",
+    "claudecode": "claude",
+    "codex": "codex",
+    "gpt": "codex",
+    "openai": "codex",
+}
+
+
+def _parse_backend_list(raw_val, default: list[str]) -> list[str]:
+    if raw_val is None or raw_val == "":
+        items = list(default)
+    elif isinstance(raw_val, (list, tuple)):
+        items = [str(x).strip() for x in raw_val if str(x).strip()]
+    else:
+        items = [x.strip() for x in re.split(r"[,;\s>|]+", str(raw_val)) if x.strip()]
+    out: list[str] = []
+    for it in items:
+        norm = _BACKEND_ALIASES.get(it.lower())
+        if not norm:
+            raise ValueError(f"Backend không hợp lệ: '{it}'. Hỗ trợ: antigravity/gemini, claude, codex.")
+        if norm not in out:
+            out.append(norm)
+    return out or list(default)
+
+
+FALLBACK_BACKENDS = _parse_backend_list(_args.get("fallback_backends"), ["antigravity"])
+
+
+def _build_backend_chain(raw_val, default_primary: list[str]) -> list[str]:
+    chain = _parse_backend_list(raw_val, default_primary)
+    for fb in FALLBACK_BACKENDS:
+        if fb not in chain:
+            chain.append(fb)
+    return chain
+
+
+EXTRACTOR_CHAIN = _build_backend_chain(_args.get("extractor_backend"), ["antigravity"])
+WRITER_CHAIN = _build_backend_chain(_args.get("writer_backend"), ["antigravity"])
+AUDITOR_CHAIN = _build_backend_chain(_args.get("auditor_backend"), ["antigravity"])
+FIXER_CHAIN = _build_backend_chain(
+    _args.get("fixer_backend") if _args.get("fixer_backend") is not None else _args.get("auditor_backend"),
+    AUDITOR_CHAIN,
+)
+
+
+def _resolve_cli_bin(name: str) -> str | None:
+    found = shutil.which(name)
+    if found:
+        return found
+    home = Path.home()
+    appdata = Path(os.environ.get("APPDATA", ""))
+    localapp = Path(os.environ.get("LOCALAPPDATA", ""))
+    candidates = [
+        appdata / "npm" / f"{name}.cmd",
+        appdata / "npm" / name,
+        home / ".local" / "bin" / f"{name}.exe",
+        home / ".local" / "bin" / name,
+        home / f".{name}" / "local" / f"{name}.exe",
+        localapp / "Microsoft" / "WinGet" / "Links" / f"{name}.exe",
+    ]
+    for c in candidates:
+        if c and c.is_file():
+            return str(c)
+    return None
+
+
+def _strip_code_fences(text: str) -> str:
+    s = text.strip()
+    m = re.match(r"^```[a-zA-Z0-9_-]*\s*\r?\n(.*?)\r?\n```\s*$", s, flags=re.S)
+    return m.group(1).strip() if m else s
+
+
+def _extract_chapter_markdown(raw_out: str, expected_title: str) -> str:
+    cleaned = _strip_code_fences(raw_out)
+    m_h1 = re.search(r"(?m)^#\s+Chương\s+\d+.*$", cleaned) or re.search(r"(?m)^#\s+\S+.*$", cleaned)
+    if m_h1:
+        cleaned = cleaned[m_h1.start() :].strip()
+    elif not cleaned.startswith("# "):
+        cleaned = f"{expected_title}\n\n{cleaned}"
+    cleaned, _ = _split_body_delta(cleaned)
+    return cleaned.strip()
+
+
+def _run_cli_sync(cmd: list[str], prompt_text: str, cwd: Path, timeout_s: int) -> tuple[int, str, str]:
+    env = dict(os.environ)
+    env["PYTHONUTF8"] = "1"
+    proc = subprocess.run(
+        cmd,
+        input=prompt_text,
+        cwd=str(cwd),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=timeout_s,
+        env=env,
+    )
+    return proc.returncode, proc.stdout.strip(), proc.stderr.strip()
+
+
+async def _run_claude_cli(prompt_text: str, *, mode: str, cwd: Path) -> str:
+    bin_path = _resolve_cli_bin("claude")
+    if not bin_path:
+        raise FileNotFoundError("Không tìm thấy CLI `claude` trên PATH của user hiện tại.")
+
+    def _exec_with_temp() -> tuple[int, str, str]:
+        if mode in ("extract", "blind_write"):
+            with tempfile.TemporaryDirectory(prefix="agy-claude-blind-") as td:
+                cmd = [
+                    bin_path,
+                    "-p",
+                    "--disallowedTools",
+                    "Read,Write,Edit,MultiEdit,Bash,Glob,Grep,WebFetch,WebSearch,NotebookEdit,Agent,Task",
+                    "--permission-mode",
+                    "dontAsk",
+                    "--no-session-persistence",
+                    "--output-format",
+                    "text",
+                ]
+                if CLAUDE_MODEL:
+                    cmd += ["--model", CLAUDE_MODEL]
+                return _run_cli_sync(cmd, prompt_text, Path(td), CLI_TIMEOUT_S)
+
+        cmd = [
+            bin_path,
+            "-p",
+            "--tools",
+            "Read,Edit",
+            "--allowedTools",
+            "Read,Edit",
+            "--permission-mode",
+            "dontAsk",
+            "--no-session-persistence",
+            "--output-format",
+            "text",
+        ]
+        if CLAUDE_MODEL:
+            cmd += ["--model", CLAUDE_MODEL]
+        return _run_cli_sync(cmd, prompt_text, cwd, CLI_TIMEOUT_S)
+
+    rc, out, err = await asyncio.to_thread(_exec_with_temp)
+    if rc != 0:
+        detail = (err or out)[:320].replace("\n", " ")
+        raise RuntimeError(f"claude CLI exit={rc}: {detail}")
+    return out
+
+
+async def _run_codex_cli(prompt_text: str, *, mode: str, cwd: Path) -> str:
+    bin_path = _resolve_cli_bin("codex")
+    if not bin_path:
+        raise FileNotFoundError("Không tìm thấy CLI `codex` trên PATH của user hiện tại.")
+
+    def _exec_with_temp() -> tuple[int, str, str]:
+        with tempfile.TemporaryDirectory(prefix="agy-codex-run-") as td:
+            td_path = Path(td)
+            out_file = td_path / "last_message.txt"
+            sandbox = "read-only" if mode in ("extract", "blind_write") else "workspace-write"
+            run_cwd = td_path if mode in ("extract", "blind_write") else cwd
+            cmd = [
+                bin_path,
+                "exec",
+                "--sandbox",
+                sandbox,
+                "--skip-git-repo-check",
+                "-C",
+                str(run_cwd),
+                "-o",
+                str(out_file),
+            ]
+            if CODEX_MODEL:
+                cmd += ["-m", CODEX_MODEL]
+            cmd.append("-")
+            rc, out, err = _run_cli_sync(cmd, prompt_text, run_cwd, CLI_TIMEOUT_S)
+            msg = out_file.read_text(encoding="utf-8", errors="replace").strip() if out_file.exists() else out
+            return rc, msg, err
+
+    rc, out, err = await asyncio.to_thread(_exec_with_temp)
+    if rc != 0:
+        detail = (err or out)[:320].replace("\n", " ")
+        raise RuntimeError(f"codex CLI exit={rc}: {detail}")
+    return out
+
+
+async def _invoke_with_fallback(
+    *,
+    phase_label: str,
+    mode: str,
+    chain: list[str],
+    ag_prompt: str,
+    cli_prompt: str,
+    ag_model: str,
+    role_prefix: str,
+    cwd: Path,
+    dest_path: Path | None = None,
+    src_path: Path | None = None,
+    expected_title: str = "",
+    min_words: int = 800,
+    fallback_events: list[str] | None = None,
+) -> tuple[str, str]:
+    errors_seen: list[str] = []
+    budget_exc = globals().get("BudgetExceeded")
+
+    for idx, backend in enumerate(chain):
+        dest_backup: bytes | None = None
+        src_backup: bytes | None = None
+        if mode in ("diff_edit", "fix_edit"):
+            if dest_path and dest_path.exists():
+                dest_backup = dest_path.read_bytes()
+            if src_path and src_path.exists():
+                src_backup = src_path.read_bytes()
+
+        try:
+            if backend == "antigravity":
+                model_try_list = [ag_model] if ag_model == "inherit" else [ag_model, "inherit"]
+                last_ag_err: Exception | None = None
+                for m_try in model_try_list:
+                    try:
+                        res = str(await agent(
+                            ag_prompt,
+                            schema={"type": "string"},
+                            role=f"{role_prefix} ({m_try})",
+                            model=m_try,
+                        ))
+                        return res, f"antigravity:{m_try}"
+                    except Exception as exc:
+                        if budget_exc and isinstance(exc, budget_exc):
+                            raise
+                        last_ag_err = exc
+                        if m_try != model_try_list[-1]:
+                            note = f"{phase_label}: antigravity:{m_try} lỗi ({str(exc)[:120]}) → thử lại inherit"
+                            log(f"[FALLBACK] {note}")
+                            if fallback_events is not None:
+                                fallback_events.append(note)
+                assert last_ag_err is not None
+                raise last_ag_err
+
+            if backend == "claude":
+                raw_out = await _run_claude_cli(cli_prompt, mode=mode, cwd=cwd)
+                tag = f"claude:{CLAUDE_MODEL or 'default'}"
+            elif backend == "codex":
+                raw_out = await _run_codex_cli(cli_prompt, mode=mode, cwd=cwd)
+                tag = f"codex:{CODEX_MODEL or 'default'}"
+            else:
+                raise ValueError(f"Unsupported backend: {backend}")
+
+            if mode == "extract":
+                cleaned = _strip_code_fences(raw_out)
+                if len(cleaned) < 400:
+                    raise RuntimeError(f"{tag} trả về Fact Sheet quá ngắn ({len(cleaned)} ký tự).")
+                return cleaned, tag
+
+            if mode == "blind_write":
+                assert dest_path is not None
+                chapter_md = _extract_chapter_markdown(raw_out, expected_title)
+                w_cnt = len(chapter_md.split())
+                if w_cnt < min_words:
+                    raise RuntimeError(f"{tag} trả về bản viết quá ngắn ({w_cnt} < {min_words} chữ).")
+                dest_path.write_text(chapter_md.rstrip() + "\n", encoding="utf-8")
+                return f"Đã viết mới bằng {tag} ({w_cnt} chữ)", tag
+
+            if mode in ("diff_edit", "fix_edit"):
+                assert dest_path is not None
+                if src_path and src_backup is not None and src_path.read_bytes() != src_backup:
+                    src_path.write_bytes(src_backup)
+                    log(f"[GUARD] {phase_label}: {tag} chạm vào file gốc `{src_path.name}` → đã tự khôi phục nguyên bản!")
+                if not dest_path.exists():
+                    raise RuntimeError(f"{tag} làm mất file đích `{dest_path}`.")
+                after_txt = dest_path.read_text(encoding="utf-8")
+                after_words = len(after_txt.split())
+                prev_words = len(dest_backup.decode("utf-8", errors="replace").split()) if dest_backup else 0
+                if "# " not in after_txt[:200] or after_words < max(800, int(prev_words * 0.5)):
+                    raise RuntimeError(f"{tag} làm hỏng cấu trúc hoặc cắt cụt `{dest_path.name}` ({prev_words} → {after_words} chữ).")
+                return (raw_out or f"Đã vá phẫu thuật bằng {tag}"), tag
+
+            return raw_out, tag
+
+        except Exception as exc:
+            if budget_exc and isinstance(exc, budget_exc):
+                raise
+            if mode in ("diff_edit", "fix_edit"):
+                if src_path and src_backup is not None and src_path.exists() and src_path.read_bytes() != src_backup:
+                    src_path.write_bytes(src_backup)
+                if dest_path and dest_backup is not None:
+                    dest_path.write_bytes(dest_backup)
+            err_msg = f"{backend} lỗi: {str(exc)[:180]}"
+            errors_seen.append(err_msg)
+            if idx < len(chain) - 1:
+                next_be = chain[idx + 1]
+                note = f"{phase_label}: {err_msg} → fallback sang `{next_be}`"
+                log(f"[FALLBACK] {note}")
+                if fallback_events is not None:
+                    fallback_events.append(note)
+            else:
+                raise RuntimeError(f"{phase_label} thất bại trên mọi backend ({'; '.join(errors_seen)})") from exc
+
+    raise RuntimeError(f"{phase_label}: chuỗi backend rỗng.")
+
 
 def _load_audit_mod():
-    spec = importlib.util.spec_from_file_location("audit_mod_v32_pub", str(AUDIT_PY))
+    spec = importlib.util.spec_from_file_location("audit_mod_v33_pub", str(AUDIT_PY))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -223,7 +532,13 @@ async def _process_one_chapter(ch_num: int) -> dict:
     old_stats = _stylometric_snapshot(raw_old)
 
     prev_path = ch_by_num.get(ch_num - 1)
+    if prev_path and USE_DRY_RUN_PREV:
+        dry_prev = test_dir / f"test-{prev_path.stem}-v3.md"
+        if dry_prev.exists():
+            prev_path = dry_prev
     prev_ending = _last_n_paragraphs(prev_path.read_text(encoding="utf-8"), n=5) if prev_path else ""
+    prev_source_rel = str(prev_path.relative_to(PROJ_DIR)) if prev_path else "(none)"
+
     next_path = ch_by_num.get(ch_num + 1)
     next_opening = _first_n_paragraphs(next_path.read_text(encoding="utf-8"), n=5) if next_path else ""
     pronoun_locks = _extract_pronoun_locks(PROJ_DIR, raw_old)
@@ -248,9 +563,12 @@ async def _process_one_chapter(ch_num: int) -> dict:
         hi = min(soft_max_w, max(lo + 500, old_stats["words"]))
         target_range = f"{lo}–{hi} chữ"
 
-    extractor_prompt = f"""Bạn là Thư Ký Trích Xuất Dữ Kiện Canon cho bộ 《{cfg['novelTitle']}》.
+    fallback_events: list[str] = []
+    backends_used: dict[str, str] = {}
 
-Đọc duy nhất `{src_path}` và trả về một **Blind Fact Sheet SIÊU CÔ ĐỌNG (`800–1.500` chữ, TỐI ĐA `<= 8 KB`)** bằng gạch đầu dòng sắc gọn (KHÔNG viết bài phân tích dài dòng, KHÔNG lặp ý, KHÔNG chép lại 5 đoạn Ch. {ch_num - 1}/{ch_num + 1}).
+    extractor_common = f"""Bạn là Thư Ký Trích Xuất Dữ Kiện Canon cho bộ 《{cfg['novelTitle']}》.
+
+Trả về duy nhất một **Blind Fact Sheet SIÊU CÔ ĐỌNG (`800–1.500` chữ, TỐI ĐA `<= 8 KB`)** bằng gạch đầu dòng sắc gọn (KHÔNG viết bài phân tích dài dòng, KHÔNG lặp ý, KHÔNG chép lại 5 đoạn Ch. {ch_num - 1}/{ch_num + 1}).
 
 CẤM chép câu mô tả bản gốc (chỉ trích nguyên văn nếu là bài kinh, mật thư, hoặc 1–2 câu thoại/câu chửi đặc trưng làm nên linh hồn nhân vật).
 
@@ -267,14 +585,31 @@ Chia gọn đúng **5 mục**:
 5 ĐOẠN ĐẦU CHƯƠNG {ch_num + 1}:
 {next_opening or '(chương cuối hiện có)'}
 """
-    fact_sheet = str(await agent(extractor_prompt, schema={"type": "string"}, role=f"Extractor Ch.{ch_num}", model=EXTRACTOR_MODEL))
+    extractor_ag_prompt = f"Đọc duy nhất `{src_path}` rồi thực hiện đúng hướng dẫn sau:\n\n{extractor_common}"
+    extractor_cli_prompt = (
+        f"{extractor_common}\n\n"
+        f"---\n## TOÀN VĂN CHƯƠNG {ch_num} GỐC ĐỂ TRÍCH XUẤT (CHỈ TRẢ VỀ FACT SHEET, KHÔNG LỜI DẪN):\n"
+        f"{raw_old}\n"
+    )
+
+    fact_sheet, backends_used["extractor"] = await _invoke_with_fallback(
+        phase_label=f"Ch.{ch_num} Pha A",
+        mode="extract",
+        chain=EXTRACTOR_CHAIN,
+        ag_prompt=extractor_ag_prompt,
+        cli_prompt=extractor_cli_prompt,
+        ag_model=EXTRACTOR_MODEL,
+        role_prefix=f"Extractor Ch.{ch_num}",
+        cwd=PROJ_DIR,
+        fallback_events=fallback_events,
+    )
     fs_bytes = len(fact_sheet.encode("utf-8"))
-    log(f"Ch.{ch_num} · Pha A xong ({fs_bytes:,} bytes · model={EXTRACTOR_MODEL})")
+    log(f"Ch.{ch_num} · Pha A xong ({fs_bytes:,} bytes · backend={backends_used['extractor']} · prev={prev_source_rel})")
 
     extra_blk = f"\n## GHI CHÚ BỔ SUNG\n{EXTRA_NOTES}\n" if EXTRA_NOTES else ""
-    novelist_prompt = f"""Bạn là Tiểu Thuyết Gia Việt Nam đang **VIẾT MỚI HOÀN TOÀN TỪ ĐẦU** `{old_title_line}` của bộ 《{cfg['novelTitle']}》.
+    novelist_common = f"""Bạn là Tiểu Thuyết Gia Việt Nam đang **VIẾT MỚI HOÀN TOÀN TỪ ĐẦU** `{old_title_line}` của bộ 《{cfg['novelTitle']}》.
 
-- **MÙ BẢN CŨ 100%:** TUYỆT ĐỐI KHÔNG đọc `{src_path}`, Sổ Cái hay cẩm nang. Chỉ viết từ Bản Lõi Nóng & Fact Sheet bên dưới vào `{dest_path}` (`write_file`, `Overwrite=True`; KHÔNG cần viết `## Continuity Delta`).
+- **MÙ BẢN CŨ 100%:** TUYỆT ĐỐI KHÔNG đọc `{src_path}`, Sổ Cái hay cẩm nang. Chỉ viết từ Bản Lõi Nóng & Fact Sheet bên dưới.
 - **TỰ DO DIỄN XUẤT THOẠI & HÀNH ĐỘNG TỰ NHIÊN:** Mạnh dạn viết đối thoại qua lại sống động, linh động như người thật; dệt đủ 100% Mục 3 (`MUST-KEEP BIG DETAILS`) và tôn trọng tuyệt đối Mục 4–5 (`CANON LOCKS`).
 - **CẤM TÔ VẼ CẢNH ĐÃ QUA Ở CHƯƠNG TRƯỚC (*No Backstory Invention*):** Khi nhắc lại sự kiện đã diễn ra ở chương cũ (`Ch. N-2, N-3…`) mà Fact Sheet không ghi chi tiết địa điểm hay lời thoại cụ thể, CHỈ nhắc gọn đúng phạm vi Fact Sheet — TUYỆT ĐỐI KHÔNG tự bịa thêm bối cảnh/động tác/thoại kẻo mâu thuẫn chương trước!
 - **GIỮ SẠCH NẠNG TỪ & TỪ LẠC THỜI:** Kìm `khẽ / gọn <= 6` lần/chương; tẩy sạch từ khoa học hiện đại lạc thời.
@@ -290,7 +625,30 @@ Chia gọn đúng **5 mục**:
 ---
 {fact_sheet}
 """
-    await agent(novelist_prompt, schema={"type": "string"}, role=f"Blind Novelist Ch.{ch_num}", model=WRITER_MODEL)
+    novelist_ag_prompt = (
+        f"{novelist_common}\n\n"
+        f"Lưu toàn văn (KHÔNG cần viết `## Continuity Delta`) vào `{dest_path}` (`write_file`, `Overwrite=True`)."
+    )
+    novelist_cli_prompt = (
+        f"{novelist_common}\n\n"
+        f"YÊU CẦU ĐẦU RA: Trả về TRỰC TIẾP toàn văn chương bắt đầu bằng `{old_title_line}` "
+        f"(KHÔNG lời mở đầu, KHÔNG lời kết báo cáo, KHÔNG bọc trong ```markdown, KHÔNG viết `## Continuity Delta`)."
+    )
+
+    _, backends_used["writer"] = await _invoke_with_fallback(
+        phase_label=f"Ch.{ch_num} Pha B",
+        mode="blind_write",
+        chain=WRITER_CHAIN,
+        ag_prompt=novelist_ag_prompt,
+        cli_prompt=novelist_cli_prompt,
+        ag_model=WRITER_MODEL,
+        role_prefix=f"Blind Novelist Ch.{ch_num}",
+        cwd=PROJ_DIR,
+        dest_path=dest_path,
+        expected_title=old_title_line,
+        min_words=max(1000, int(min_w * 0.55)),
+        fallback_events=fallback_events,
+    )
 
     cur_txt = dest_path.read_text(encoding="utf-8")
     cur_body, cur_delta = _split_body_delta(cur_txt)
@@ -309,9 +667,9 @@ Chia gọn đúng **5 mục**:
         )
 
     diff_prompt = f"""Bạn là Biên Tập Viên Đối Chiếu Toàn Văn (Full-Original Surgical Diff Auditor).
-Đọc **CẢ 2 FILE**: bản mới `{dest_path}` VÀ bản gốc `{src_path}`.
+Đọc **CHỈ 2 FILE NÀY** (tuyệt đối KHÔNG sửa `{src_path}`): bản mới (FILE DUY NHẤT ĐƯỢC SỬA) `{dest_path}` VÀ bản gốc (CHỈ ĐỌC) `{src_path}`.
 
-LUẬT SẮT: **TUYỆT ĐỐI KHÔNG PHÁ VĂN PHONG, NHỊP ĐOẠN VÀ THOẠI SỐNG ĐỘNG CỦA `{dest_path}`!** Giữ nguyên `## Continuity Delta` cuối file. Chỉ dùng `edit_file` vá phẫu thuật trên `{dest_path}`:
+LUẬT SẮT: **TUYỆT ĐỐI KHÔNG PHÁ VĂN PHONG, NHỊP ĐOẠN VÀ THOẠI SỐNG ĐỘNG CỦA `{dest_path}`!** Giữ nguyên `## Continuity Delta` cuối file. Chỉ vá phẫu thuật trực tiếp trên `{dest_path}`:
 1. **Cấy trả CHI TIẾT LỚN / ĐẮT GIÁ bị rơi so với `{src_path}`:** hồi tưởng lớn, câu thoại/khẩu khí đặc trưng nhân vật, ẩn dụ tâm lý đắt giá, tên tháng dân gian kèm ngoặc số tháng, vật phẩm quan trọng — cấy bằng chính giọng văn linh động của `{dest_path}`.
 2. **Chặn 100% lỗi Canon, POV Nhân Vật Phụ, Hồi Tưởng Chương Trước, Vật Lý & Nối Chương:**
    - Ranh giới tri thức POV (cả Main lẫn nhân vật phụ đang ẩn náu/bị giam — cấm nghe tin đồn ngoài phố hay biết bí mật chỉ Main thấy!).
@@ -330,7 +688,19 @@ CONTINUITY DELTA GỐC:
 5 ĐOẠN ĐẦU CHƯƠNG {ch_num + 1}:
 {next_opening or '(chương cuối)'}
 """
-    diff_note = str(await agent(diff_prompt, schema={"type": "string"}, role=f"Full Diff Ch.{ch_num}", model=AUDITOR_MODEL))
+    diff_note, backends_used["auditor"] = await _invoke_with_fallback(
+        phase_label=f"Ch.{ch_num} Pha C",
+        mode="diff_edit",
+        chain=AUDITOR_CHAIN,
+        ag_prompt=diff_prompt + "\n(Sửa bằng `edit_file` rồi gọi `finish`.)",
+        cli_prompt=diff_prompt,
+        ag_model=AUDITOR_MODEL,
+        role_prefix=f"Full Diff Ch.{ch_num}",
+        cwd=PROJ_DIR,
+        dest_path=dest_path,
+        src_path=src_path,
+        fallback_events=fallback_events,
+    )
 
     cur_txt2 = dest_path.read_text(encoding="utf-8")
     cur_body2, cur_delta2 = _split_body_delta(cur_txt2)
@@ -347,20 +717,35 @@ CONTINUITY DELTA GỐC:
             break
         fix_rounds += 1
         r_model = WRITER_MODEL if r_idx > 0 else FIXER_MODEL
-        await agent(
-            f"Sửa phẫu thuật sạch lỗi sau trên `{dest_path}` bằng `edit_file` (không phá văn phong linh động):\nErrors: {json.dumps(errs, ensure_ascii=False)}\nG4/G8: {json.dumps(act_warns, ensure_ascii=False)}",
-            schema={"type": "string"},
-            role=f"Fixer Ch.{ch_num} R{fix_rounds}",
-            model=r_model,
+        fix_prompt = (
+            f"Sửa phẫu thuật sạch lỗi sau trực tiếp trên `{dest_path}` (không phá văn phong linh động, giữ nguyên `## Continuity Delta`, không đụng `{src_path}`):\n"
+            f"Errors: {json.dumps(errs, ensure_ascii=False)}\n"
+            f"G4/G8: {json.dumps(act_warns, ensure_ascii=False)}"
+        )
+        _, backends_used[f"fixer_r{fix_rounds}"] = await _invoke_with_fallback(
+            phase_label=f"Ch.{ch_num} Fixer R{fix_rounds}",
+            mode="fix_edit",
+            chain=FIXER_CHAIN,
+            ag_prompt=fix_prompt + "\n(Sửa bằng `edit_file` rồi gọi `finish`.)",
+            cli_prompt=fix_prompt,
+            ag_model=r_model,
+            role_prefix=f"Fixer Ch.{ch_num} R{fix_rounds}",
+            cwd=PROJ_DIR,
+            dest_path=dest_path,
+            src_path=src_path,
+            fallback_events=fallback_events,
         )
 
     new_stats = _stylometric_snapshot(dest_path.read_text(encoding="utf-8"))
     return {
         "chapter": ch_num,
         "outputFile": str(dest_path.relative_to(PROJ_DIR)),
+        "prevSource": prev_source_rel,
         "srcName": src_path.name,
         "elapsedSeconds": round(time.monotonic() - t0, 1),
         "factSheetBytes": fs_bytes,
+        "backendsUsed": backends_used,
+        "fallbackEvents": fallback_events,
         "oldStats": old_stats,
         "newStats": new_stats,
         "canonDiffNote": diff_note[:240],
@@ -373,7 +758,10 @@ t_batch_start = time.monotonic()
 results_all: list[dict] = []
 for i in range(0, len(CHAPTER_LIST), MAX_PARALLEL):
     batch = CHAPTER_LIST[i : i + MAX_PARALLEL]
-    phase(f"Đợt song song {batch} (max_parallel={MAX_PARALLEL})")
+    phase(
+        f"Đợt song song {batch} (max_parallel={MAX_PARALLEL} · "
+        f"A={EXTRACTOR_CHAIN[0]}({EXTRACTOR_MODEL}) · B={WRITER_CHAIN[0]}({WRITER_MODEL}) · C={AUDITOR_CHAIN[0]}({AUDITOR_MODEL}))"
+    )
     if len(batch) == 1:
         results_all.append(await _process_one_chapter(batch[0]))
     else:
