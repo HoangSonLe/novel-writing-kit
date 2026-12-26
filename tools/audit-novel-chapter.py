@@ -373,7 +373,7 @@ def extract_delta_date(delta: str, max_day: int, fallback_year: int = 400) -> tu
             time_line = line
             break
     target = time_line or delta[:300]
-    matches = list(re.finditer(r"\b(\d{1,2})/(\d{1,2})(?:/(\d{2,4}))?\b", target))
+    matches = list(re.finditer(r"\b(\d{1,2})/(\d{1,2})(?:/(\d{2,5}))?\b", target))
     if not matches:
         return None
     # Lấy mốc cuối cùng trên dòng Thời gian (mốc kết chương nếu có khoảng "từ ... đến ...")
@@ -672,6 +672,28 @@ def audit_chapter(
                 warnings.append(
                     f"[G8 · Lặp chữ? · L{line_no}] '{m.group(0)}' trong: {line[max(0, m.start()-20):m.end()+20].strip()}"
                 )
+        # Chống lặp cụm 2 chữ giữa tên riêng/biệt danh (viết Hoa) và từ thường ngay sát nhau trong cùng 1 vế câu
+        narr_line = re.sub(r"“[^”]*”", " . ", line)
+        for clause in re.split(r"[,.;?!…—:()]+", narr_line):
+            raw_ws = re.findall(r"[A-Za-zÀ-ỹ]+", clause)
+            if len(raw_ws) < 4:
+                continue
+            low_ws = [w.lower() for w in raw_ws]
+            seen_bg: set[str] = set()
+            for idx_i in range(len(raw_ws) - 1):
+                bg_low = f"{low_ws[idx_i]} {low_ws[idx_i + 1]}"
+                if bg_low in seen_bg or len(low_ws[idx_i]) < 2 or len(low_ws[idx_i + 1]) < 2:
+                    continue
+                is_cap_i = raw_ws[idx_i][0].isupper() and raw_ws[idx_i + 1][0].isupper()
+                for idx_j in range(idx_i + 2, min(len(raw_ws) - 1, idx_i + 7)):
+                    if low_ws[idx_j] == low_ws[idx_i] and low_ws[idx_j + 1] == low_ws[idx_i + 1]:
+                        is_cap_j = raw_ws[idx_j][0].isupper() and raw_ws[idx_j + 1][0].isupper()
+                        if is_cap_i != is_cap_j:
+                            seen_bg.add(bg_low)
+                            warnings.append(
+                                f"[G8 · Lặp tên/từ sát vế · L{line_no}] '{raw_ws[idx_i]} {raw_ws[idx_i + 1]}' đụng '{raw_ws[idx_j]} {raw_ws[idx_j + 1]}' trong: {clause.strip()[:90]}"
+                            )
+                            break
 
     # --- GATE 9: Immutable Character Traits, Knowledge Isolation & TTS Homophone Guards ---
     for line_no, line in enumerate(body_lines, start=2):
@@ -788,10 +810,44 @@ def audit_chapter(
             consecutive_count = 0
 
     body_low = body.lower()
-    for phrase, cap in crutch_caps.items():
-        cnt = body_low.count(phrase.lower())
-        if cnt > int(cap):
-            warnings.append(f"[G12 · Nạng từ] Cụm '{phrase}' lặp {cnt} lần trong chương (ngưỡng: <= {cap})")
+    for phrase, cap_spec in crutch_caps.items():
+        if isinstance(cap_spec, dict):
+            cap_val = int(cap_spec.get("max", 999))
+            from_ch = int(cap_spec.get("fromChapter", 1))
+        else:
+            cap_val = int(cap_spec)
+            from_ch = 1
+        if ch_num >= from_ch:
+            cnt = body_low.count(phrase.lower())
+            if cnt > cap_val:
+                warnings.append(f"[G12 · Nạng từ] Cụm '{phrase}' lặp {cnt} lần trong chương (ngưỡng: <= {cap_val})")
+
+    ex_from_ch = int(style_cfg.get("exclamationCheckFromChapter", 1))
+    max_ex = int(style_cfg.get("maxExclamations", -1))
+    max_dex = int(style_cfg.get("maxDoubleExclamations", -1))
+    if ch_num >= ex_from_ch:
+        if max_ex >= 0:
+            ex_cnt = body.count("!")
+            if ex_cnt > max_ex:
+                warnings.append(f"[G12 · Bội thực dấu !] Chương dùng {ex_cnt} dấu '!' (ngưỡng <= {max_ex} — hạ nhiệt giữ độ trầm lạnh)")
+        if max_dex >= 0:
+            dex_cnt = body.count("!!")
+            if dex_cnt > max_dex:
+                warnings.append(f"[G12 · Bội thực dấu !!] Chương dùng {dex_cnt} cụm '!!' (ngưỡng <= {max_dex})")
+
+    oc_from_ch = int(style_cfg.get("overCapitalizedFromChapter", 1))
+    oc_patterns = style_cfg.get("overCapitalizedPatterns", [])
+    if ch_num >= oc_from_ch and oc_patterns:
+        for line_no, line in enumerate(body_lines, start=2):
+            s_ln = line.strip()
+            if not s_ln or s_ln.startswith("#") or s_ln in ("---", "***", "* * *"):
+                continue
+            for oc_pat in oc_patterns:
+                m_oc = re.search(oc_pat, s_ln)
+                if m_oc:
+                    warnings.append(
+                        f"[G8 · Viết hoa tùy tiện · L{line_no}] Cụm '{m_oc.group(0)}' nên viết thường chuẩn tiếng Việt (chỉ viết hoa danh từ riêng)"
+                    )
 
     day_num_pat = (
         r"(?:hai\s+mươi\s+(?:mốt|hai|ba|bốn|tư|năm|lăm|sáu|bảy|tám|chín)|hai\s+mươi|ba\s+mươi|"
@@ -857,6 +913,9 @@ def audit_chapter(
 
     max_dlg_dates = int(style_cfg.get("maxDialogueCalendarDates", -1))
     max_body_dates = int(style_cfg.get("maxBodyCalendarDates", -1))
+    strict_body_from = int(style_cfg.get("strictBodyCalendarFromChapter", 0))
+    if strict_body_from > 0 and ch_num >= strict_body_from:
+        max_body_dates = int(style_cfg.get("strictMaxBodyCalendarDates", 0))
     if max_dlg_dates >= 0 or max_body_dates >= 0:
         official_doc_rx = re.compile(
             r"(?i)(?:biên bản|công văn|sắc lệnh|cáo thị|bảng gỗ|niêm yết|lệnh đóng băng|thông báo chính thức|hồ sơ|kể từ ngày|lễ mở cổng|mùng một đầu năm|mùng một tháng giêng)"
