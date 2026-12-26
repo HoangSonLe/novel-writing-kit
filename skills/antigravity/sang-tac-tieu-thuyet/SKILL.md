@@ -70,9 +70,10 @@ Skill điều phối quy trình viết truyện `O(1)` cho **Antigravity (`run_w
 
 ### Dự phòng thủ công (Claude Code / Cursor / Codex / CLI)
 
-1. Chạy `py -3 tools/audit-novel-chapter.py --project novels/<ten-bo> --context-pack` và chỉ đọc `skills/ban-loi-nong-o1.md`.
-2. Viết `chuong/qX-cNN.md`, chạy `py -3 tools/audit-novel-chapter.py --project novels/<ten-bo> --latest` và sửa sạch lỗi/cảnh báo.
-3. Cập nhật `so-cai-nhat-quan.md` và chạy:
+1. **Lên / rà dàn khung chương chưa viết (Dual-Gate Auto-Next — Claude Fable + Gemini Neon XHigh):** khi người dùng nói *"dual-gate dàn khung tiếp"*, *"lên dàn khung tiếp"* hoặc *"next dàn khung"*, làm đúng [`runbook-dan-khung-dual-gate.md`](runbook-dan-khung-dual-gate.md) cùng thư mục + `tools/dual-gate-outline.py` (`next` / `pack` / `critique` / `approve`).
+2. Chạy `py -3 tools/audit-novel-chapter.py --project novels/<ten-bo> --context-pack` và chỉ đọc `skills/ban-loi-nong-o1.md`.
+3. Viết `chuong/qX-cNN.md`, chạy `py -3 tools/audit-novel-chapter.py --project novels/<ten-bo> --latest` và sửa sạch lỗi/cảnh báo.
+4. Cập nhật `so-cai-nhat-quan.md` và chạy:
    `py -3 tools/sync-novel-chapter.py --project novels/<ten-bo> --latest --audit-gate --meta-json <patch.json> --extra-updated "so-cai-nhat-quan.md"`
 
 ---
