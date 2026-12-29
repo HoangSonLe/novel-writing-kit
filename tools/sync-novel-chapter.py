@@ -253,7 +253,8 @@ def update_progress_json(
 
     meta = data.setdefault("meta", {})
     meta["chuongDaViet"] = len(chapters)
-    meta["quyenHienTai"] = vol_num
+    # Quyển hiện tại = quyển của chương mới nhất; sync lại chương cũ ở quyển trước không được kéo lùi
+    meta["quyenHienTai"] = max(vol_num, _sort_key(chapters[-1])[0])
 
     # meta.giaiDoan: nhận bản viết lại từ --meta-json (nếu có), rồi luôn đếm lại bộ đếm "Tổng N chương · X chữ"
     giai_doan_stale = False
