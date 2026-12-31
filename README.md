@@ -68,6 +68,7 @@ novel-writing-kit/
 ├── tools/                                 ← Công cụ Python thuần chuẩn (không cần cài thêm thư viện ngoài)
 │   ├── audit-novel-chapter.py             ← 14 cổng kiểm định · --context-pack · --audit-outline · --init-config --scaffold
 │   ├── sync-novel-chapter.py              ← Đồng bộ 0-token hậu kỳ (tien-do.json · ĐÃ VIẾT · --audit-gate · --sync-check)
+│   ├── polish-dialogue-hybrid.py          ← PA1 Chuốt thoại `“...”` lai đa model (Claude Opus + Gemini High Diff-Guard, 0% trộn giọng văn kể)
 │   └── build-novel-ebook.py               ← Đóng gói file .epub chuẩn đọc điện thoại & nghe TTS tiếng Việt
 ├── novels/                                ← Nơi đặt các bộ truyện của bạn (vd: novels/01-ten-bo/)
 └── exports/                               ← Nơi xuất file .epub

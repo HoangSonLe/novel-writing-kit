@@ -1,8 +1,12 @@
-"""V3.3 Multi-Backend Full-Original Blind Fresh Rewrite Pipeline (Standalone Novel Writing Kit · 0 `flash`).
+"""V3.4 Multi-Backend Full-Original Blind Fresh Rewrite Pipeline + PA1 Opus Dialogue Polish (Standalone Novel Writing Kit · 0 `flash`).
 
-Kiến trúc V3.3 (tương thích ngược 100% V3.2 · hỗ trợ đa model native & CLI với fallback tự động):
+Kiến trúc V3.4 (tương thích ngược 100% V3.3 · hỗ trợ đa model native & CLI, PA1 chuốt thoại Opus + Diff-Guard Gemini High & fallback tự động):
   - Hỗ trợ trộn **model native trên Antigravity** (Gemini / Claude native nếu tài khoản bật) lẫn **CLI cục bộ**
     (**Claude Code** `claude -p` và **Codex CLI** `codex exec`) trong cùng 1 lệnh `run_workflow`.
+  - **Pha B.2 MỚI (PA1 Chuốt Thoại · mặc định BẬT khi Pha B không do Opus viết, tự tắt ở `combo2`):**
+    Khóa cứng span `“...”` (0% trộn giọng văn kể) → **Claude Opus** chuốt riêng thoại đời thực →
+    **Gemini Neon (High) Diff-Guard** soát diff `old → claude` (`KEEP_CLAUDE | MERGE | KEEP_OLD` theo 3 lỗi cứng)
+    ngay trước Pha B.5 Pre-Audit & Pha C.
   - Chuỗi fallback tự động (`fallback_backends`, mặc định `["antigravity"]`): nếu CLI chưa cài, chưa đăng nhập,
     đụng giới hạn 5 giờ hoặc timeout → tự lùi sang backend kế tiếp / Antigravity mà không gãy lô.
   - Cách ly an toàn: Pha A/B chạy CLI ngoài trong thư mục tạm trống & khóa toàn bộ tool (`--disallowedTools` /
@@ -12,18 +16,22 @@ Kiến trúc V3.3 (tương thích ngược 100% V3.2 · hỗ trợ đa model nat
     nếu đã có để giữ cầu nối liền mạch.
 
 Args:
-  - project             : tên thư mục bộ truyện trong `novels/` hoặc đường dẫn (bỏ trống = tự chọn nếu chỉ có 1 bộ)
-  - chapter_num         : int đơn lẻ (vd: 2)
-  - chapters            : list[int] tùy chọn (vd: [2, 3, 4, 5])
-  - preset              : lệnh tắt đa model tùy chọn:
-                          * "combo1" ("combo 1"/"1"): Pha A Gemini High · Pha B inherit · Pha C/D Claude Opus
-                            (tự switch: Claude Antigravity → Claude Code CLI (opus) → Codex CLI → inherit)
-                          * "combo2" ("combo 2"/"2"): Pha A Gemini High · Pha B Claude Opus
-                            (tự switch: Claude Antigravity → Claude Code CLI (opus) → inherit) · Pha C/D inherit
-                          * "combo3" ("combo 3"/"3"): 100% thuần Antigravity (0 CLI ngoài) — Pha A Gemini High ·
-                            Pha B inherit · Pha C/D Claude Opus native trên Antigravity (hết quota lùi inherit)
-  - no_cli              : bool (mặc định False — bật True để tắt hoàn toàn CLI ngoài trên mọi combo)
-  - opus_antigravity_model : tên hiển thị Opus native trên Antigravity (mặc định "Claude Opus 5.5 (XHigh)")
+  - project               : tên thư mục bộ truyện trong `novels/` hoặc đường dẫn (bỏ trống = tự chọn nếu chỉ có 1 bộ)
+  - chapter_num           : int đơn lẻ (vd: 2)
+  - chapters              : list[int] tùy chọn (vd: [2, 3, 4, 5])
+  - preset                : lệnh tắt đa model tùy chọn:
+                            * "combo1" ("combo 1"/"1"): Pha A Gemini High · Pha B inherit · Pha B.2 PA1 Opus thoại + Gemini High Diff-Guard · Pha C/D Claude Opus
+                            * "combo2" ("combo 2"/"2"): Pha A Gemini High · Pha B Claude Opus (tự tắt Pha B.2) · Pha C/D inherit
+                            * "combo3" ("combo 3"/"3"): 100% thuần Antigravity (0 CLI ngoài) — Pha A Gemini High · Pha B inherit · Pha B.2 PA1 Opus native + Diff-Guard · Pha C/D Opus native
+  - no_cli                : bool (mặc định False — bật True để tắt hoàn toàn CLI ngoài trên mọi combo)
+  - skip_dialogue_polish  : bool (mặc định False, tự True ở `combo2` — bật True để tắt Pha B.2 PA1)
+  - skip_dialogue_guard   : bool (mặc định False — bật True để tắt Diff-Guard Gemini High)
+  - dialogue_backend      : list/str (mặc định `["claude", "antigravity"]`, hoặc `["antigravity"]` khi `no_cli`/`combo3`)
+  - dialogue_claude_model : str (mặc định `"opus"`)
+  - dialogue_claude_effort: str (mặc định `"high"`)
+  - dialogue_opus_ag_model: str (mặc định `"Claude Opus 5.5 (High)"`)
+  - dialogue_guard_model  : str (mặc định `"Gemini Neon (High)"`)
+  - opus_antigravity_model : tên hiển thị Opus native trên Antigravity (mặc định "Claude Opus 5.5 (High)")
   - dry_run             : bool (mặc định True — xuất vào `chuong/_thu-nghiem/test-qX-cNN-v3.md`)
   - use_dry_run_prev    : bool (mặc định = dry_run — ưu tiên nối từ `test-qX-c(N-1)-v3.md` nếu đã có)
   - use_cached_fact_sheet : bool (mặc định True — nếu có sẵn `chuong/_thu-nghiem/_fact-sheets/fs-qX-cNN.md` thì bỏ qua Pha A, 0 token!)
@@ -65,6 +73,7 @@ WS_ROOT = Path(WORKSPACES[0]) if ("WORKSPACES" in globals() and WORKSPACES) else
 TOOLS_DIR = WS_ROOT / "tools"
 AUDIT_PY = TOOLS_DIR / "audit-novel-chapter.py"
 SYNC_PY = TOOLS_DIR / "sync-novel-chapter.py"
+DIALOGUE_POLISH_PY = TOOLS_DIR / "polish-dialogue-hybrid.py"
 CORE_RULES_PATH = WS_ROOT / "skills" / "ban-loi-nong-o1.md"
 NOVELS_ROOT = WS_ROOT / "novels"
 
@@ -106,7 +115,7 @@ SAVE_FACT_SHEET = bool(_args.get("save_fact_sheet", DRY_RUN))
 STOP_AFTER_WRITE = bool(_args.get("stop_after_write", False))
 NO_CLI = bool(_args.get("no_cli", False))
 EXTRA_NOTES = str(_args.get("extra_notes") or "").strip()
-OPUS_AG_MODEL = str(_args.get("opus_antigravity_model") or "Claude Opus 5.5 (XHigh)").strip()
+OPUS_AG_MODEL = str(_args.get("opus_antigravity_model") or "Claude Opus 5.5 (High)").strip()
 
 _PRESET_ALIASES = {
     "1": "combo1",
@@ -176,6 +185,23 @@ CODEX_MODEL = str(_args.get("codex_model") or "").strip()
 CLI_TIMEOUT_S = max(60, int(_args.get("cli_timeout_seconds", 900)))
 MAX_PARALLEL = max(1, int(_args.get("max_parallel", 3)))
 MAX_FIX_ROUNDS = max(0, int(_args.get("max_fix_rounds", 1)))
+
+_raw_skip_dp = _args.get("skip_dialogue_polish")
+SKIP_DIALOGUE_POLISH = (PRESET == "combo2") if _raw_skip_dp is None else bool(_raw_skip_dp)
+SKIP_DIALOGUE_GUARD = bool(_args.get("skip_dialogue_guard", False))
+DIALOGUE_CLAUDE_MODEL = str(_args.get("dialogue_claude_model") or "opus").strip()
+DIALOGUE_CLAUDE_EFFORT = str(_args.get("dialogue_claude_effort") or "high").strip()
+DIALOGUE_OPUS_AG_MODEL = str(_args.get("dialogue_opus_ag_model") or "Claude Opus 5.5 (High)").strip()
+DIALOGUE_GUARD_MODEL = str(_args.get("dialogue_guard_model") or "Gemini Neon (High)").strip()
+_raw_dlg_be = _args.get("dialogue_backend")
+if isinstance(_raw_dlg_be, (list, tuple)) and _raw_dlg_be:
+    DIALOGUE_BACKEND_CHAIN = [str(x).strip().lower() for x in _raw_dlg_be if str(x).strip()]
+elif isinstance(_raw_dlg_be, str) and _raw_dlg_be.strip():
+    DIALOGUE_BACKEND_CHAIN = [x.strip().lower() for x in _raw_dlg_be.replace(",", " ").split() if x.strip()]
+else:
+    DIALOGUE_BACKEND_CHAIN = ["antigravity"] if (NO_CLI or PRESET == "combo3") else ["claude", "antigravity"]
+if NO_CLI or PRESET == "combo3":
+    DIALOGUE_BACKEND_CHAIN = [b for b in DIALOGUE_BACKEND_CHAIN if b != "claude"] or ["antigravity"]
 
 _BACKEND_ALIASES = {
     "antigravity": "antigravity",
@@ -744,6 +770,81 @@ Chia gọn đúng **5 mục**:
         fallback_events=fallback_events,
     )
 
+    # Pha B.2: PA1 Chuốt Thoại riêng `“...”` (Claude Opus + Gemini High Diff-Guard, 0% trộn giọng kể)
+    dialogue_polish_res: dict = {"status": "skipped", "reason": "skip_dialogue_polish"}
+    if not SKIP_DIALOGUE_POLISH and DIALOGUE_POLISH_PY.is_file():
+        spec_dp = importlib.util.spec_from_file_location("polish_dialogue_hybrid_kit_v34", str(DIALOGUE_POLISH_PY))
+        dp_mod = importlib.util.module_from_spec(spec_dp)
+        spec_dp.loader.exec_module(dp_mod)
+
+        async def _dp_opus_runner(prompt_text: str) -> tuple[str, str]:
+            errs_dp: list[str] = []
+            for idx_b, be in enumerate(DIALOGUE_BACKEND_CHAIN):
+                try:
+                    if be in ("claude", "claude-code", "claude_code"):
+                        out = await asyncio.to_thread(
+                            dp_mod._call_claude_cli_sync,
+                            prompt_text,
+                            model=DIALOGUE_CLAUDE_MODEL,
+                            effort=DIALOGUE_CLAUDE_EFFORT,
+                            timeout_s=min(CLI_TIMEOUT_S, 420),
+                        )
+                        return out, f"claude:{DIALOGUE_CLAUDE_MODEL}({DIALOGUE_CLAUDE_EFFORT})"
+                    if be in ("antigravity", "agy", "native"):
+                        out = str(await agent(
+                            prompt_text,
+                            schema={"type": "string"},
+                            role=f"Opus Dialogue Polish Ch.{ch_num} ({DIALOGUE_OPUS_AG_MODEL})",
+                            model=DIALOGUE_OPUS_AG_MODEL,
+                        ))
+                        return out, f"antigravity:{DIALOGUE_OPUS_AG_MODEL}"
+                except Exception as exc:
+                    err_s = f"{be}: {str(exc)[:140]}"
+                    errs_dp.append(err_s)
+                    if idx_b < len(DIALOGUE_BACKEND_CHAIN) - 1:
+                        note = f"Ch.{ch_num} Pha B.2 (Opus): {err_s} → fallback sang `{DIALOGUE_BACKEND_CHAIN[idx_b + 1]}`"
+                        log(f"[FALLBACK] {note}")
+                        fallback_events.append(note)
+            raise RuntimeError("; ".join(errs_dp) or "Không có backend Opus hợp lệ.")
+
+        async def _dp_guard_runner(prompt_text: str) -> tuple[str, str]:
+            out = str(await agent(
+                prompt_text,
+                schema={"type": "string"},
+                role=f"Dialogue Diff-Guard Ch.{ch_num} ({DIALOGUE_GUARD_MODEL})",
+                model=DIALOGUE_GUARD_MODEL,
+            ))
+            return out, f"antigravity:{DIALOGUE_GUARD_MODEL}"
+
+        try:
+            dialogue_polish_res = await dp_mod.polish_chapter_dialogue_async(
+                chapter_path=dest_path,
+                proj_dir=PROJ_DIR,
+                dry_run=False,
+                skip_guard=SKIP_DIALOGUE_GUARD,
+                opus_runner=_dp_opus_runner,
+                guard_runner=None if SKIP_DIALOGUE_GUARD else _dp_guard_runner,
+            )
+            backends_used["dialogueOpus"] = str(dialogue_polish_res.get("opusBackend", "skipped"))
+            backends_used["dialogueGuard"] = str(dialogue_polish_res.get("guardBackend", "skipped"))
+            if dialogue_polish_res.get("status") == "completed":
+                log(
+                    f"Ch.{ch_num} · Pha B.2 PA1 xong ({backends_used['dialogueOpus']} + {backends_used['dialogueGuard']}): "
+                    f"{dialogue_polish_res.get('applied', 0)}/{dialogue_polish_res.get('totalDialogues', 0)} thoại "
+                    f"(Opus={dialogue_polish_res.get('keptClaude', 0)}, Lai={dialogue_polish_res.get('merged', 0)}, "
+                    f"Gốc={dialogue_polish_res.get('keptOld', 0)})"
+                )
+        except Exception as exc:
+            note = f"Ch.{ch_num} Pha B.2 PA1 lỗi ({str(exc)[:160]}) → giữ nguyên bản Pha B"
+            log(f"[FALLBACK] {note}")
+            fallback_events.append(note)
+            dialogue_polish_res = {"status": "fallback_skipped", "error": str(exc)[:220]}
+            backends_used["dialogueOpus"] = "fallback_skipped"
+            backends_used["dialogueGuard"] = "skipped"
+    else:
+        backends_used["dialogueOpus"] = "skipped"
+        backends_used["dialogueGuard"] = "skipped"
+
     cur_txt = dest_path.read_text(encoding="utf-8")
     cur_body, cur_delta = _split_body_delta(cur_txt)
     if old_delta and not cur_delta:
@@ -765,6 +866,7 @@ Chia gọn đúng **5 mục**:
             "elapsedSeconds": round(time.monotonic() - t0, 1),
             "factSheetBytes": fs_bytes,
             "backendsUsed": backends_used,
+            "dialoguePolish": {k: v for k, v in dialogue_polish_res.items() if k not in ("changes", "rejectedDetails")},
             "fallbackEvents": fallback_events,
             "oldStats": old_stats,
             "newStats": new_stats,
@@ -861,6 +963,7 @@ CONTINUITY DELTA GỐC:
         "elapsedSeconds": round(time.monotonic() - t0, 1),
         "factSheetBytes": fs_bytes,
         "backendsUsed": backends_used,
+        "dialoguePolish": {k: v for k, v in dialogue_polish_res.items() if k not in ("changes", "rejectedDetails")},
         "fallbackEvents": fallback_events,
         "oldStats": old_stats,
         "newStats": new_stats,

@@ -1,8 +1,10 @@
-# Runbook — Hybrid V3.3 trên Claude Code (Gemini Neon XHigh viết mù và vá · Opus High chỉ soát)
+# Runbook — Hybrid V3.4 trên Claude Code (Gemini Neon XHigh viết mù & vá · Pha B.2 Opus chuốt riêng thoại `“...”` + Gemini High Diff-Guard · Opus High chỉ soát Pha C)
 
-> Dùng khi người dùng nói ngắn kiểu: **"V3.3 chương 14-16"**, **"chạy V3.3 cho chương 17, 18"** *(tự chọn nếu `novels/` chỉ có 1 bộ, hoặc kèm tên bộ / `--project <ten-bo>`)*.
-> Đây là bản chuyển thể của `rewrite_chapter_workflow.py` (preset `combo1`) để chạy trong Claude Code không có `run_workflow`. Mặc định **dry_run**: chỉ sinh bản nháp trong `chuong/_thu-nghiem/`.
-> **Khác code ở Pha C/D:** Opus KHÔNG sửa file. Opus chỉ đọc và trả danh sách lỗi; Gemini vá bằng giọng văn của chính nó qua các cặp "đoạn cũ → đoạn mới". Lý do: Opus sửa thẳng sẽ trộn giọng Opus vào bản Gemini.
+> Dùng khi người dùng nói ngắn kiểu: **"V3.3 chương 14-16"**, **"V3.4 chương 14-16"**, **"chạy V3.3 cho chương 17, 18"** *(tự chọn nếu `novels/` chỉ có 1 bộ, hoặc kèm tên bộ / `--project <ten-bo>`)*.
+> Đây là bản chuyển thể của `rewrite_chapter_workflow.py` (preset `combo1` + PA1 Dialogue Polish) để chạy trong Claude Code không có `run_workflow`. Mặc định **dry_run**: chỉ sinh bản nháp trong `chuong/_thu-nghiem/`.
+> **Phân tách Văn Kể vs Lời Thoại:**
+> - **Văn kể (narration):** Opus KHÔNG sửa file văn kể, chỉ đọc ở Pha C1 và trả danh sách lỗi; Gemini vá bằng giọng văn của chính nó ở Pha C2 để không trộn giọng kể.
+> - **Lời thoại (`“...”` — Pha B.2):** chạy `tools/polish-dialogue-hybrid.py` ngay sau Pha B và trước B.5/C1. Script khóa cứng span bên trong ngoặc `“...”` (0% đụng 1 ký tự văn kể nào): **Claude Opus** (`--model opus --effort high`, 0 tool) chuốt khẩu ngữ thoại → **Gemini Neon High Diff-Guard** chỉ đọc bảng diff `old → claude` (`KEEP_CLAUDE | MERGE | KEEP_OLD` theo 3 lỗi cứng: mất dữ kiện/giác quan, lệch tính cách, sai xưng hô/POV) → Python áp ngược theo offset. *(Nếu người dùng dặn "tắt chuốt thoại" thì bỏ qua Pha B.2.)*
 > **Mục tiêu viết lại:** bản cũ thường bị chê mùi AI vì áp quá nhiều luật. Vì vậy Gemini viết thoải mái, chỉ giữ cốt truyện và vài chi tiết đắt của bản gốc. Pha C chỉ bắt lỗi làm gãy truyện, cộng tối đa 3 chi tiết đắt bị rơi và mọi câu răn đời (bắt hết, gồm cả câu nói đúc dùng làm lý lẽ và câu người kể tóm hộ ý nghĩa cảnh; luật "Gồng triết lý" đã có ở [`cam-nang/02-ky-thuat-van-chuong.md`](../../../cam-nang/02-ky-thuat-van-chuong.md)). Pha C không chuốt câu chữ theo luật. Cảnh, chi tiết Gemini tự thêm ngoài gốc thì **đúng là giữ**, chỉ vá khi sai (xem [`cam-nang/04-quy-trinh-va-checklist.md`](../../../cam-nang/04-quy-trinh-va-checklist.md), Chế độ 2).
 > **Opus và Gemini trao đổi trước khi vá:** Opus bắt lỗi thì Gemini được phản bác, nhưng phải kèm bằng chứng. Mục đã thống nhất thì Gemini vá ngay. Tranh luận tối đa 2 vòng; hết 2 vòng mà còn bất đồng thì KHÔNG vá, báo người dùng chốt (mục 4, C2).
 
@@ -12,6 +14,7 @@
 
 - `WF` = `skills/antigravity/sang-tac-tieu-thuyet/rewrite_chapter_workflow.py`
 - `AUDIT` = `tools/audit-novel-chapter.py`
+- `POLISH` = `tools/polish-dialogue-hybrid.py`
 - `CORE` = `skills/ban-loi-nong-o1.md`
 - `TEST` = `PROJ/chuong/_thu-nghiem`
 - `SCR` = thư mục scratchpad của phiên. Mọi script, prompt, log và state tạm đều ở đây, KHÔNG ghi vào thư mục bộ truyện.
@@ -28,12 +31,12 @@
   - Chương gốc chỉ được đọc trong script Python 0-token, không in toàn văn ra context.
   - Prompt gửi Gemini chỉ chứa đúng các trường mà mẫu `novelist_cli_prompt` cho phép.
 - Mọi prompt (novelist / diff / fix) phải dựng NGUYÊN VĂN từ mẫu trong WF. Không diễn giải lại.
-- Model: Pha B, Pha C2 và Fixer dùng `gemini-4-neon-xhigh`. Pha C1 (soát) dùng Opus **effort high** (không dùng xhigh), chỉ có quyền Read.
-- Opus không bao giờ có quyền Edit/Write trong runbook này. Mọi chữ trong bản V3 đều do Gemini viết.
+- Model: Pha B, Pha C2 và Fixer dùng `gemini-4-neon-xhigh`. Pha B.2 (PA1 chuốt thoại) dùng Opus `effort high` (qua `POLISH`, 0 tool) + `gemini-4-neon-high` Diff-Guard. Pha C1 (soát) dùng Opus **effort high** (không dùng xhigh), chỉ có quyền Read.
+- Opus không bao giờ có quyền Edit/Write trong runbook này. Văn kể do Gemini viết 100%; ở Pha B.2, `POLISH` chỉ thay đúng nội dung trong ngoặc `“...”` sau khi qua Python TTS Guard và Gemini High Diff-Guard.
 
 ## 0) Preflight (0 token)
 
-a) Chạy `AGY models` một lần. Xác nhận có id `gemini-4-neon-xhigh`; không có thì DỪNG và báo.
+a) Chạy `AGY models` một lần. Xác nhận có cả `gemini-4-neon-xhigh` lẫn `gemini-4-neon-high`; thiếu thì DỪNG và báo.
 
 b) Chạy `claude --version` và xác nhận có các cờ `--effort`, `--tools`, `--allowedTools`.
 
@@ -128,6 +131,17 @@ Kiểm tra đầu ra (parse từng dòng JSON):
 - Độ lệch `dev = chữ bản mới / chữ gốc − 1`. `|dev| ≤ 20%` thì nhận luôn. Lệch hơn thì viết lại 1 lần, rồi giữ bản có `|dev|` nhỏ hơn.
 - Hỏng (bị loại hoặc quá ngắn) thì thử lại; hỏng 2 lần thì DỪNG, không chạy các chương sau, và báo lỗi.
 - Đạt thì lưu thành `TEST/test-qV-cNN-v3.md`.
+
+**Pha B.2 — PA1 Chuốt Thoại (Claude Opus + Gemini High Diff-Guard)**
+
+Chạy ngay sau khi lưu `TEST/test-qV-cNN-v3.md` (trước khi ghép Delta/Pre-Audit và trước Pha C1 để Opus C1 tự đỡ luôn rủi ro chi tiết đắt/canon; bỏ qua chỉ khi người dùng yêu cầu rõ "tắt chuốt thoại"):
+
+```
+py -3 "tools/polish-dialogue-hybrid.py" --project "<PROJ>" --chapter "<TEST/test-qV-cNN-v3.md>" --claude-model opus --claude-effort high --gemini-model gemini-4-neon-high --backup-dir "<TEST/_bak>" --report-json "<SCR/thoai-cNN.json>"
+```
+
+- Lỗi (rc ≠ 0, rate-limit hoặc timeout): ghi vào `fallbackEvents` và giữ nguyên bản Pha B đi tiếp sang B.5, KHÔNG làm gãy cụm.
+- Lưu thống kê `totalDialogues / opusEdited / applied / keptClaude / merged / keptOld` từ `SCR/thoai-cNN.json` vào state để báo cáo.
 
 **Pha B.5 (0 token)**
 
@@ -362,7 +376,8 @@ Một bảng, mỗi chương một dòng, gồm các cột:
 - G4/G8 (B.5 → cuối).
 - Cảnh báo khác.
 - `khẽ/gọn`, `lập tức` (đếm riêng bằng regex), `trái/phải`, la bàn, em-dash, ghi dạng gốc → V3.
-- Backend đã dùng ở B / C1 / C2 / D.
+- Backend đã dùng ở B / B.2 / C1 / C2 / D.
+- Pha B.2 Chuốt Thoại (PA1): số thoại sửa / tổng thoại (`Giữ Opus` / `Lai MERGE` / `Giữ gốc`).
 - Số mục `CẦN VÁ` của Opus, tách (a) gãy truyện / (b) chi tiết đắt / (c) răn đời; số patch Gemini áp được / bị bỏ.
 - Trao đổi C2: số mục Gemini phản bác / Opus rút / còn bất đồng, số vòng đã chạy.
 - KIỂM BẢN VÁ: số mục ĐẠT / CHƯA ĐẠT, số lỗi mới do bản vá.
@@ -376,5 +391,5 @@ Cuối cùng liệt kê:
 
 - Các file V3.
 - Các file backup trong `TEST/_bak/`.
-- Các file `SCR/agy-cNN.jsonl`, `SCR/issues-cNN.txt`, `SCR/patches-cNN*.json`, `SCR/xet-cNN-v*.txt`, `SCR/kiem-cNN.txt`, `SCR/bat-dong-cNN.json`.
+- Các file `SCR/agy-cNN.jsonl`, `SCR/thoai-cNN.json`, `SCR/issues-cNN.txt`, `SCR/patches-cNN*.json`, `SCR/xet-cNN-v*.txt`, `SCR/kiem-cNN.txt`, `SCR/bat-dong-cNN.json`.
 - Kết quả kiểm SHA256.

@@ -24,14 +24,23 @@ Kiến trúc Vùng Xanh — Tăng tốc ~35–45%, GIỮ NGUYÊN 100% chất lư
 
 Args (tất cả tùy chọn):
   - project (str): Tên thư mục bộ truyện trong `novels/` hoặc đường dẫn. Nếu bỏ trống và `novels/` chỉ có 1 bộ → tự chọn.
-  - count (int): Số chương viết liên tiếp trong 1 lần chạy. Mặc định: 1
-  - next_chapter (int | None): Ép số chương bắt đầu. Mặc định: chương mới nhất + 1
-  - extra_notes (str): Ghi chú bổ sung của tác giả. Mặc định: ""
-  - fix_warnings (bool): Tự sửa luôn cảnh báo 14 cổng. Mặc định: True
-  - max_fix_rounds (int): Số vòng hậu kiểm sửa thêm tối đa sau lượt sửa gộp. Mặc định: 2
-  - pipeline (bool): Bật gối đầu Pha 3 (Ch. N) || Pha 1 (Ch. N+1) khi count > 1. Mặc định: True
+  - `count` (int): Số chương viết liên tiếp trong 1 lần chạy. Mặc định: 1
+  - `next_chapter` (int | None): Ép số chương bắt đầu. Mặc định: chương mới nhất + 1
+  - `extra_notes` (str): Ghi chú bổ sung của tác giả. Mặc định: ""
+  - `fix_warnings` (bool): Tự sửa luôn cảnh báo 14 cổng. Mặc định: True
+  - `max_fix_rounds` (int): Số vòng hậu kiểm sửa thêm tối đa sau lượt sửa gộp. Mặc định: 2
+  - `pipeline` (bool): Bật gối đầu Pha 3 (Ch. N) || Pha 1 (Ch. N+1) khi count > 1. Mặc định: True
+  - `skip_dialogue_polish` (bool): Bật True để tắt Pha PA1 (Claude Opus chuốt riêng thoại `“...”` + Gemini High Diff-Guard). Mặc định: False
+  - `skip_dialogue_guard` (bool): Bật True để bỏ qua Diff-Guard Gemini High. Mặc định: False
+  - `dialogue_backend` (list/str): Chuỗi backend cho Opus chuốt thoại. Mặc định: `["claude", "antigravity"]` (hoặc `["antigravity"]` khi `no_cli=True`)
+  - `dialogue_claude_model` / `dialogue_claude_effort`: mặc định `"opus"` / `"high"`
+  - `dialogue_opus_ag_model`: mặc định `"Claude Opus 5.5 (High)"`
+  - `dialogue_guard_model`: mặc định `"Gemini Neon (High)"`
+  - `no_cli` (bool): Bật True để không gọi `claude` CLI ngoài. Mặc định: False
 """
 
+import asyncio
+import importlib.util
 import json
 import os
 import re
@@ -96,6 +105,7 @@ def resolve_paths(project_arg: str) -> dict:
         "cfg": cfg,
         "audit_script": ws_root / "tools" / "audit-novel-chapter.py",
         "sync_script": ws_root / "tools" / "sync-novel-chapter.py",
+        "dialogue_polish_script": ws_root / "tools" / "polish-dialogue-hybrid.py",
         "hot_card": ws_root / "skills" / "ban-loi-nong-o1.md",
         "ledger": proj_dir / ledger_name,
     }
@@ -495,6 +505,7 @@ async def review_and_repair_chapter(
     ch_filename: str,
     fix_warnings: bool,
     max_fix_rounds: int,
+    dp_cfg: dict,
 ) -> dict:
     """Phase 2 + 2B Unified: 0-token 14-gate audit + Parallel Dual Critics (100% inherit) -> 1 unified repair."""
     phase(f"Pha 2+2B · Kiểm định 14 cổng & Phản biện song song Chương {ch_num}")
@@ -622,6 +633,19 @@ Sửa xong gọi `finish`.
 """
         await writer(unified_fix_prompt, WRITER_SCHEMA)
 
+    # Step 3.5: PA1 Dialogue Polish (Claude Opus span-locked `“...”` + Gemini High Diff-Guard)
+    dp_res = await run_pa1_dialogue_polish(paths, ch_abs_path, ch_num, dp_cfg)
+    dp_changed = dp_res.get("status") == "completed" and int(dp_res.get("applied", 0)) > 0
+    if dp_res.get("status") == "completed":
+        log(
+            f"PA1 Chuốt Thoại Ch.{ch_num} ({dp_res.get('opusBackend')} + {dp_res.get('guardBackend')}): "
+            f"{dp_res.get('applied', 0)}/{dp_res.get('totalDialogues', 0)} thoại "
+            f"(Opus={dp_res.get('keptClaude', 0)}, Lai={dp_res.get('merged', 0)}, Gốc={dp_res.get('keptOld', 0)})"
+        )
+    elif dp_res.get("status") == "fallback_skipped":
+        log(f"PA1 Chuốt Thoại Ch.{ch_num} bỏ qua an toàn: {dp_res.get('error')}")
+
+    if combined_sections or dp_changed:
         # Step 4: 0-token post-repair 14-gate verification (with bounded targeted fallback)
         audit_passed = False
         for re_attempt in range(max_fix_rounds + 1):
@@ -665,7 +689,74 @@ Sửa xong gọi `finish`.
         "words_h1": audit_info["words_h1"],
         "logic_issues_fixed": len(logic_issues),
         "craft_issues_fixed": len(craft_issues),
+        "dialogue_polish": {k: v for k, v in dp_res.items() if k not in ("changes", "rejectedDetails")},
     }
+
+
+async def run_pa1_dialogue_polish(paths: dict, ch_abs_path: Path, ch_num: int, dp_cfg: dict) -> dict:
+    """PA1: Khóa span `“...”` cho Claude Opus chuốt riêng thoại + Gemini High Diff-Guard (0% trộn giọng kể)."""
+    if dp_cfg.get("skip"):
+        return {"status": "skipped", "reason": "skip_dialogue_polish"}
+    script_path: Path = paths["dialogue_polish_script"]
+    if not script_path.is_file():
+        return {"status": "skipped", "reason": "module_not_found"}
+    spec = importlib.util.spec_from_file_location("polish_dialogue_hybrid_kit", str(script_path))
+    dp_mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(dp_mod)
+
+    chain = dp_cfg["backend_chain"]
+    cl_model = dp_cfg["claude_model"]
+    cl_effort = dp_cfg["claude_effort"]
+    opus_ag = dp_cfg["opus_ag_model"]
+    guard_model = dp_cfg["guard_model"]
+    timeout_s = dp_cfg["timeout_s"]
+    skip_guard = dp_cfg["skip_guard"]
+
+    async def _opus_runner(prompt_text: str) -> tuple[str, str]:
+        errs: list[str] = []
+        for be in chain:
+            try:
+                if be in ("claude", "claude-code", "claude_code"):
+                    out = await asyncio.to_thread(
+                        dp_mod._call_claude_cli_sync,
+                        prompt_text,
+                        model=cl_model,
+                        effort=cl_effort,
+                        timeout_s=timeout_s,
+                    )
+                    return out, f"claude:{cl_model}({cl_effort})"
+                if be in ("antigravity", "agy", "native"):
+                    out = str(await agent(
+                        prompt_text,
+                        schema={"type": "string"},
+                        role=f"Opus Dialogue Polish Ch.{ch_num} ({opus_ag})",
+                        model=opus_ag,
+                    ))
+                    return out, f"antigravity:{opus_ag}"
+            except Exception as exc:
+                errs.append(f"{be}: {str(exc)[:140]}")
+        raise RuntimeError("; ".join(errs) or "Không có backend Opus hợp lệ.")
+
+    async def _guard_runner(prompt_text: str) -> tuple[str, str]:
+        out = str(await agent(
+            prompt_text,
+            schema={"type": "string"},
+            role=f"Dialogue Diff-Guard Ch.{ch_num} ({guard_model})",
+            model=guard_model,
+        ))
+        return out, f"antigravity:{guard_model}"
+
+    try:
+        return await dp_mod.polish_chapter_dialogue_async(
+            chapter_path=ch_abs_path,
+            proj_dir=paths["proj_dir"],
+            dry_run=False,
+            skip_guard=skip_guard,
+            opus_runner=_opus_runner,
+            guard_runner=None if skip_guard else _guard_runner,
+        )
+    except Exception as exc:
+        return {"status": "fallback_skipped", "error": str(exc)[:220]}
 
 
 async def sync_chapter_phase3(
@@ -814,6 +905,26 @@ extra_notes_arg = str(args.get("extra_notes", ""))
 fix_warnings_arg = bool(args.get("fix_warnings", True))
 max_fix_rounds_arg = max(0, int(args.get("max_fix_rounds", 2)))
 pipeline_enabled = bool(args.get("pipeline", True))
+_no_cli = bool(args.get("no_cli", False))
+_raw_dlg_be = args.get("dialogue_backend")
+if isinstance(_raw_dlg_be, (list, tuple)) and _raw_dlg_be:
+    _dlg_chain = [str(x).strip().lower() for x in _raw_dlg_be if str(x).strip()]
+elif isinstance(_raw_dlg_be, str) and _raw_dlg_be.strip():
+    _dlg_chain = [x.strip().lower() for x in _raw_dlg_be.replace(",", " ").split() if x.strip()]
+else:
+    _dlg_chain = ["antigravity"] if _no_cli else ["claude", "antigravity"]
+if _no_cli:
+    _dlg_chain = [b for b in _dlg_chain if b != "claude"] or ["antigravity"]
+dp_cfg = {
+    "skip": bool(args.get("skip_dialogue_polish", False)),
+    "skip_guard": bool(args.get("skip_dialogue_guard", False)),
+    "backend_chain": _dlg_chain,
+    "claude_model": str(args.get("dialogue_claude_model") or "opus").strip(),
+    "claude_effort": str(args.get("dialogue_claude_effort") or "high").strip(),
+    "opus_ag_model": str(args.get("dialogue_opus_ag_model") or "Claude Opus 5.5 (High)").strip(),
+    "guard_model": str(args.get("dialogue_guard_model") or "Gemini Neon (High)").strip(),
+    "timeout_s": max(60, int(args.get("dialogue_timeout_seconds", 420))),
+}
 
 paths = resolve_paths(project_arg)
 hot_card_text = paths["hot_card"].read_text(encoding="utf-8")
@@ -859,6 +970,7 @@ try:
             ch_filename=cur_fname,
             fix_warnings=fix_warnings_arg,
             max_fix_rounds=max_fix_rounds_arg,
+            dp_cfg=dp_cfg,
         )
 
         if is_last:
